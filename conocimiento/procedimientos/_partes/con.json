@@ -1,0 +1,1750 @@
+[
+  {
+    "nombre": "dbo.con_AsentarCMPPeriodo",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Asienta masivamente los comprobantes del período en estado 4: vuelca sus pases a con_saldo/cos_saldo (y las variantes de moneda extranjera con_saldoMO/cos_saldomo), marca cada comprobante en estado 5 (asentado) y registra el usuario que asentó.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_pase",
+      "con_periodo",
+      "con_registroanexo",
+      "con_saldo",
+      "con_saldoMO"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ExportarConso",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Genera el paquete de consolidación (saldos acumulados por cuenta, centro y subelemento) excluyendo las cuentas intercompañía de la lista fija (696,168,218,219,437,221,225,226,220,222,923,451,515,516); base para consolidar unidades/empresas.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_cuentanatur",
+      "con_pase",
+      "con_registroanexo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ExportarERP",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Exporta los saldos acumulados por cuenta y centro para su importación en un ERP externo (filtra por unidad, fecha de corte y período de cierre).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_pase",
+      "con_registroanexo",
+      "cos_centro"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ExportarERPSaldo",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Variante de la exportación de saldos al ERP: extrae saldos de cuentas por unidad y fecha de corte (con soporte de período de cierre).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_registroanexo",
+      "cos_centro",
+      "cos_cuentaproceso"
+    ]
+  },
+  {
+    "nombre": "dbo.con_GetFilasTalon",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Devuelve las filas de un talón (plantilla de cálculo de informes).",
+    "tablas_principales": [
+      "con_filatalon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_InvertirSaldosUnidad",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Genera el comprobante que invierte los saldos de una unidad (cambia el signo de los saldos); exige que no existan cuentas controladas con saldo.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_operador",
+      "con_pase",
+      "con_periodo",
+      "con_registroanexo",
+      "con_saldo",
+      "con_subsistemacta"
+    ]
+  },
+  {
+    "nombre": "dbo.con_OprCeldaCalculada",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "CRUD de celdas calculadas de talón: inserta, modifica o elimina la celda con su expresión de cálculo y sus dependencias.",
+    "tablas_principales": [
+      "con_celdaCalculada"
+    ]
+  },
+  {
+    "nombre": "dbo.con_OprCeldaFila",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "CRUD de celdas asociadas a fila de talón (tipo de celda por fila/columna).",
+    "tablas_principales": [
+      "con_celdatalon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_OprColTalon",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "CRUD de columnas de un talón (número, descripción, tipo y orden).",
+    "tablas_principales": [
+      "con_columnatalon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_OprFilaTalon",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "CRUD de filas de un talón (número, descripción, orden).",
+    "tablas_principales": [
+      "con_filatalon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_OprFilaTalonCalculado",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "CRUD de filas de talón calculado (filas con fórmulas por columna).",
+    "tablas_principales": [
+      "con_filataloncalculado"
+    ]
+  },
+  {
+    "nombre": "dbo.con_OprTalon",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "CRUD de talones: crea, modifica o elimina la plantilla de cálculo/informe.",
+    "tablas_principales": [
+      "con_Talon",
+      "con_talon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_OprTalonCalculado",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "CRUD de talones calculados: asocia un talón a un período, una unidad y su definición de columnas.",
+    "tablas_principales": [
+      "con_taloncalculado"
+    ]
+  },
+  {
+    "nombre": "dbo.con_OtrasoperacionesCierre",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Genera el comprobante de 'Otras operaciones de cierre' según la configuración de con_operacioncierre: traspasa los saldos de las cuentas origen a las cuentas destino, aplicando la condición 'cuando' (solo si el saldo es deudor o acreedor).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuentanat",
+      "con_operacioncierre",
+      "con_pase",
+      "con_periodo",
+      "con_saldo",
+      "gen_periodo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ReconstruirSaldosCentro",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Recalcula desde cero los saldos de centros de costo (cos_saldo) agregando todos los pases de comprobantes asentados (sin tocar los períodos).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_pase",
+      "con_registroanexo",
+      "cos_pasecentro",
+      "cos_saldo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ReconstruirSaldosCentroMO",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Recalcula desde cero los saldos de centros de costo en moneda extranjera (cos_saldomo).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_pase",
+      "con_registroanexo",
+      "cos_pasecentro",
+      "cos_saldoMO"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ReconstruirSaldosCuenta",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Recalcula desde cero los saldos de cuentas (con_saldo) agregando todos los pases de comprobantes asentados (utilidad de mantenimiento ante descuadres).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_periodoprocesado",
+      "con_saldo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ReconstruirSaldosCuentaMO",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Recalcula desde cero los saldos de cuentas en moneda extranjera (con_saldoMO).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_saldoMO"
+    ]
+  },
+  {
+    "nombre": "dbo.con_RegistrarDiferenciasRedondeo",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Calcula la diferencia de redondeo de un comprobante (pases de gasto vs. anexos) y la registra automáticamente en las cuentas de ingreso/gasto por fluctuación de redondeo configuradas.",
+    "tablas_principales": [
+      "con_configcuentasRedondeo",
+      "con_operador",
+      "con_pase",
+      "con_registroanexo",
+      "cos_pasecentro",
+      "cos_pasesubelemento",
+      "cos_registrogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.con_Reversionvaluacionunidad",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Revierte la valuación de una unidad: genera el comprobante inverso del asiento de valuación registrado y enlaza el nuevo comprobante al registro de con_comprobantevaluacion.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_comprobantevaluacion",
+      "con_pase",
+      "con_periodo",
+      "gen_periodo",
+      "gen_subsistema"
+    ]
+  },
+  {
+    "nombre": "dbo.con_SPGrupocuenta",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Crea un grupo de cuentas (con_grupocuenta) definido por un rango de claves inicio/fin bajo un grupo padre, para agregaciones y reportes.",
+    "tablas_principales": [
+      "con_Grupocuenta",
+      "con_grupocuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.con_SelCeldaCalculada",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Consulta las celdas calculadas de un talón.",
+    "tablas_principales": [
+      "con_celdacalculada"
+    ]
+  },
+  {
+    "nombre": "dbo.con_SelCeldaFila",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Consulta las celdas de una fila de talón (opcionalmente por base de datos).",
+    "tablas_principales": [
+      "con_celdatalon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_SelColTalon",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Consulta las columnas de un talón.",
+    "tablas_principales": [
+      "con_columnatalon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_SelFilaTalon",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Consulta las filas de un talón.",
+    "tablas_principales": [
+      "con_FilaTalon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_SelFilaTalonCalculado",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Consulta las filas de un talón calculado.",
+    "tablas_principales": [
+      "con_filataloncalculado"
+    ]
+  },
+  {
+    "nombre": "dbo.con_SelTalon",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Consulta los talones definidos en el sistema.",
+    "tablas_principales": [
+      "con_Talon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_SelTalonCalculado",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Consulta los talones calculados.",
+    "tablas_principales": [
+      "con_taloncalculado"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ValuarSaldosUnidad",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Valúa (reexpresa) los saldos por variación de la tasa de cambio: calcula la diferencia (tasa anterior − 1) sobre los saldos de cuentas y de gastos por centro, generando el comprobante de valuación contra las cuentas de fluctuación.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_operador",
+      "con_pase",
+      "con_periodo",
+      "con_registroanexo",
+      "con_saldo",
+      "con_subsistemacta"
+    ]
+  },
+  {
+    "nombre": "dbo.con_asientoautom_mod",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida los asientos automáticos al insertar/actualizar: exige criterio o cuenta, prohíbe operaciones idénticas en ambas cuentas y verifica que las dos cuentas estén entre las permitidas por con_asientocta.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_asientocta",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.con_balancecomprobacion",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Balance de comprobación de saldos: débitos/créditos del período y acumulados por cuenta de una unidad, con totales de control como parámetros de salida.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.con_balancecomprobacionunidades",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Balance de comprobación de saldos agregado de varias unidades (multi-unidad).",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cambiarfecha",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Cambia la fecha de procesamiento del período contable vigente (con_periodo).",
+    "tablas_principales": [
+      "con_periodo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cerrarperiodo",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Cierra el período contable: registra el período procesado en con_periodoprocesado, pone en cero el flag 'procesado' de los subsistemas y avanza con_periodo/cos_periodo al período siguiente (o vacía si no hay ejercicio).",
+    "tablas_principales": [
+      "con_periodo",
+      "con_periodoprocesado",
+      "con_subsistema",
+      "cos_periodo",
+      "gen_periodo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_chequearsaldocuenta",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Devuelve el saldo de una cuenta a partir de su clave (en moneda base o extranjera).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_periodo",
+      "con_saldo",
+      "con_saldoMO"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cierrecuentasnom",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Cierre de cuentas nominales de fin de ejercicio: genera el comprobante que salda las cuentas de ingresos/egresos (con_cuentasganper) contra la cuenta de resultados (con_configcomp.idcuentares), con anexos de gasto por centro de costo y subelementos de MN y MLC; valida y opcionalmente asienta el comprobante.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_configcomp",
+      "con_cuenta",
+      "con_cuentamoneda",
+      "con_cuentasganper",
+      "con_operador",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.con_claveagr",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Resuelve la clave de agregación de una cuenta: busca la cuenta agregadora por prefijo y, para cuentas controladas por Inventarios, la redirige a la cuenta de traducción (con_transagr) — mecanismo de traducción inter-subsistemas.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "con_subsistemacta",
+      "con_transagr",
+      "gen_subsistema"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cobropago",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Reporte de documentos de cobro y pago del subsistema de Finanzas (fin_documento) con sus asientos asociados, en un rango de fechas.",
+    "tablas_principales": [
+      "fin_asiento",
+      "fin_asientoentidad",
+      "fin_asientooperant",
+      "fin_asientotrabajador",
+      "fin_documento",
+      "fin_obligacion",
+      "fin_operacion",
+      "fin_operaciondoc"
+    ]
+  },
+  {
+    "nombre": "dbo.con_compararsaldoscuenta",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Compara los saldos de cuentas entre el saldo de apertura y el período actual a una fecha de corte.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentanat",
+      "con_pase",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.con_comprobante_chequeo",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Valida un comprobante (combinaciones cuenta/centro/subelemento, anexos de gasto) y deja el estado resultante y el mensaje en con_comprobanteoperacion (usado antes de asentar).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_periodo",
+      "con_registroanexo",
+      "cos_centro",
+      "cos_pasecentro"
+    ]
+  },
+  {
+    "nombre": "dbo.con_comprobante_imprimir",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Recupera los datos completos de un comprobante para su impresión.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_pase",
+      "con_registroanexo",
+      "cos_centro",
+      "cos_pasecentro"
+    ]
+  },
+  {
+    "nombre": "dbo.con_comprobante_inscmt",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Añade un comentario al comprobante: concatena el texto al campo comentario de con_comprobanteoperacion (máximo 6990 caracteres).",
+    "tablas_principales": [
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.con_comprobante_sumactrl",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Calcula las sumas de control del comprobante: checksum de las claves de cuenta por posición de máscara y totales de débito/crédito; no asienta comprobantes ya asentados.",
+    "tablas_principales": [
+      "con_clasificador",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_registroanexo",
+      "cos_centro",
+      "cos_clasificador"
+    ]
+  },
+  {
+    "nombre": "dbo.con_comprobante_vista",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Listado de comprobantes filtrados por moneda, operaciones de cierre, período, unidad, empresa y rango de fechas.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobante_enedicion",
+      "con_comprobanteoperacion",
+      "con_estadocomprobante",
+      "gen_ejercicio",
+      "gen_periodo",
+      "gen_subsistema"
+    ]
+  },
+  {
+    "nombre": "dbo.con_comprobanteagregacionRedondeo",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Detecta diferencias de redondeo al agregar comprobantes con tasa de cambio (para la exportación/agregación).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_configcuentasRedondeo",
+      "con_operador",
+      "con_pase",
+      "con_registroanexo",
+      "cos_pasecentro",
+      "cos_pasesubelemento",
+      "cos_registrogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.con_copyconfmonedaytasa",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Copia la configuración de monedas y tasas de cambio de un ejercicio al siguiente (apertura de ejercicio).",
+    "tablas_principales": [
+      "con_MonedaEjercicioUnidad",
+      "con_MonedaEjerciciotasaconstante",
+      "gen_ejercicio",
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ctagastocentroconsaldo",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Reporte de cuentas de gasto con saldo, desglosado por centro de costo.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_registroanexo",
+      "Cos_centro",
+      "cos_cuentaproceso"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ctagastoconsaldo",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Reporte de cuentas de gasto con saldo por cuenta.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_registroanexo",
+      "cos_cuentaproceso",
+      "cos_etapa"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentaanalisis",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Lista las cuentas (de una selección) que tienen análisis asociados y sus elementos.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_cuentanatur"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentabalance",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Balance de una cuenta: saldo y movimientos con opción de moneda extranjera.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_periodo",
+      "con_saldo",
+      "con_saldoMO"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentacambiarclave",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Cambia la clave de una cuenta y propaga el cambio a su elemento de análisis, validando que no exista duplicidad.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_cuenta",
+      "con_cuentanat"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentacentrosaldoinv",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Reporte de saldos de cuentas por centro de costo con los saldos invertidos (deudores↔acreedores).",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_cuentanatur",
+      "con_pase",
+      "con_periodo",
+      "con_registroanexo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentaconanalisis",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Lista las cuentas que utilizan un análisis determinado.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturaelemanalisis",
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "con_cuentadescrip"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentadescrip",
+    "tipo": "view",
+    "modulo": "con",
+    "descripcion": "Vista con la descripción de las cuentas (clave + descripción) para listados.",
+    "tablas_principales": [
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_cuentanat",
+      "con_elementoalmacen",
+      "con_elementocustodio",
+      "con_elementodescon",
+      "con_elementoentidad",
+      "con_elementotrabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentaelementosaldoinv",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Reporte de saldos de cuentas por elemento de análisis con saldos invertidos.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_cuentanatur",
+      "con_pase",
+      "con_periodo",
+      "con_registroanexo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentanatur",
+    "tipo": "view",
+    "modulo": "con",
+    "descripcion": "Vista de cuentas con su naturaleza contable (deudora/acreedora).",
+    "tablas_principales": [
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "con_cuentanat"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentaoperaciones",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Operaciones (pases) de una cuenta en un rango de fechas: detalle para el mayor analítico.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentanatur",
+      "con_pase",
+      "con_saldo",
+      "con_saldoMO"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentareport",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Reporte del plan de cuentas de la unidad (con descripciones y análisis).",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_cuentanat",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentareportsinanalisis",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Reporte del plan de cuentas de la unidad sin el detalle de análisis.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_cuenta",
+      "con_cuentanat",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentasaldo",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Devuelve el saldo de una cuenta en un parámetro de salida (moneda base o extranjera).",
+    "tablas_principales": [
+      "con_cuenta",
+      "con_saldo",
+      "con_saldoMO",
+      "gen_unidadcontable"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentasaldoinv",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Reporte de saldos de cuentas con los saldos invertidos (útil para cuentas de naturaleza contraria).",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_configgeneral",
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_cuentadescrip"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentasaltrans",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Lista las cuentas transitorias configuradas en con_cuentatrans que tienen saldo distinto de cero (base para el cierre de cuentas transitorias, p. ej. la 699).",
+    "tablas_principales": [
+      "con_apertura",
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_cuentanatur",
+      "con_cuentatrans"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentascontroladas",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Lista las cuentas controladas por otros subsistemas (con_subsistemacta) con sus saldos actuales.",
+    "tablas_principales": [
+      "Con_comprobanteMO",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_cuentanat",
+      "con_elementoAlmacen",
+      "con_elementocustodio"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentasmayornew",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Libro Mayor de cuentas entre dos períodos (movimientos y saldos).",
+    "tablas_principales": [
+      "Con_comprobanteMO",
+      "con_clasificador",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_cuentanat",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentasoperper",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Operaciones de una lista de cuentas dentro de un período.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_cuentanatur",
+      "con_pase",
+      "con_saldo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentassaldos",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Saldos de una lista de cuentas por área, rango de fechas y período.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_areacuenta",
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_cuentanatur"
+    ]
+  },
+  {
+    "nombre": "dbo.con_cuentassaldosagregacion",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Saldos de cuentas agregados por grupo de unidades.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_cuenta",
+      "con_saldo",
+      "gen_mascara",
+      "gen_unidadagrupada"
+    ]
+  },
+  {
+    "nombre": "dbo.con_elementodescon_del",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Al eliminar un elemento desconocido de análisis, borra en cascada su registro en con_elementoanalisis.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_elim_aperturasubordinada",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar una apertura subordinada si tiene cuentas o movimientos asociados.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_elim_comprobanteoperacion",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Protege los comprobantes: impide eliminar comprobantes asentados (idestado=5); al borrar uno no asentado elimina su comprobante base, sus importes de agregación y libera el flag en uso del período.",
+    "tablas_principales": [
+      "con_comprobanteoperacion",
+      "con_comprobantevaluacion",
+      "gen_periodo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_elim_cuenta",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar una cuenta con saldos, pases o aperturas subordinadas asociadas.",
+    "tablas_principales": [
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.con_elim_cuentaanal",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar la relación cuenta-análisis si tiene movimientos.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_elim_cuentanat",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar los datos naturales de una cuenta con movimientos o análisis.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_elim_elementoalmacen",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar un elemento de análisis por almacén usado en cuentas activas.",
+    "tablas_principales": [
+      "gen_almacen"
+    ]
+  },
+  {
+    "nombre": "dbo.con_elim_elementocustodio",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar un elemento de análisis por custodio usado en cuentas activas.",
+    "tablas_principales": [
+      "gen_custodio"
+    ]
+  },
+  {
+    "nombre": "dbo.con_elim_elementoentidad",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar un elemento de análisis por entidad usado en cuentas activas.",
+    "tablas_principales": [
+      "gen_entidad"
+    ]
+  },
+  {
+    "nombre": "dbo.con_elim_elementotrabajador",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar un elemento de análisis por trabajador usado en cuentas activas.",
+    "tablas_principales": [
+      "gen_trabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.con_elim_monedaejerciciotasaconstante",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar o modificar tasas de un ejercicio cuyas versiones no estén en etapa de Anteproyecto.",
+    "tablas_principales": [
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.con_elim_pase",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar pases de comprobantes asentados (idestado=5).",
+    "tablas_principales": [
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.con_elim_saldo",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar registros de saldo directamente (los saldos solo se modifican vía asientos).",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_elim_saldoMO",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide eliminar registros de saldo en moneda extranjera directamente.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_eliminarAnalisis",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Elimina un análisis y sus elementos desconocidos asociados (con_elementoanalisis/con_elementodescon).",
+    "tablas_principales": [
+      "con_elementoanalisis",
+      "con_elementodescon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_exportar_web_para_agregacion",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Exporta los datos contables para su agregación vía web por grupo de unidades a una fecha de corte.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.con_gananciaoperdida",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Estado de Ganancias y Pérdidas: ingresos y egresos del período y acumulados hasta el período, por cuenta y nivel.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_areacuenta",
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_cuentanatur"
+    ]
+  },
+  {
+    "nombre": "dbo.con_grupocriterios_mod",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida los grupos de criterios: un criterio solo puede pertenecer a un tipo de comprobante.",
+    "tablas_principales": [
+      "con_grupo",
+      "con_grupocriterios"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_Periodo",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Al registrar el período de procesamiento, fija las tasas de cambio pendientes (fechacambio=0) con la fecha de fin del período.",
+    "tablas_principales": [
+      "gen_periodo",
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_apertura",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida las aperturas de cuentas/análisis: el nivel debe pertenecer al formato del clasificador y solo admite tipos 1 (cuentas) y 2 (análisis).",
+    "tablas_principales": [
+      "con_clasificador",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_aperturaelemanalisis",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida las aperturas de elementos de análisis: tipo 2 y longitud de código dentro del nivel.",
+    "tablas_principales": [
+      "con_analisis",
+      "con_apertura",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_aperturasubordinada",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida las aperturas subordinadas: el nivel debe ser mayor al de la cuenta padre y solo una apertura por cuenta y unidad.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_saldo",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_clasificador",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide crear más de un clasificador contable y valida que la apertura inicial no esté subordinada.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_clasificador",
+      "gen_formato",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_comprobanteoperacion",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida cada comprobante al insertarlo: la fecha debe estar en el período de procesamiento o posterior, el número no puede duplicarse por unidad y período, y respeta las autorizaciones de usuario.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_periodo",
+      "gen_ejercicio",
+      "gen_nivelacceso",
+      "gen_periodo",
+      "gen_subsistema",
+      "gen_usuariopermiso"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_con_clasificador",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Refuerza que solo puede existir un clasificador contable.",
+    "tablas_principales": [
+      "con_clasificador"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_con_configcuentasfluctuacionAP",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide configurar como cuenta de fluctuación de activos/pasivos una cuenta que esté configurada para valuarse.",
+    "tablas_principales": [
+      "con_cuenta",
+      "con_cuentasValuarAP"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_cuenta",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida las cuentas al crearlas: impide claves duplicadas entre unidades y verifica la apertura.",
+    "tablas_principales": [
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_cuentaanal",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida la relación cuenta-análisis: la cuenta debe ser de análisis y el elemento debe pertenecer al análisis de la apertura.",
+    "tablas_principales": [
+      "con_aperturaelemanalisis",
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "con_cuentamoneda",
+      "con_cuentanat",
+      "con_elementoanalisis"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_cuentanat",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida los datos naturales de la cuenta: impide duplicar una cuenta de análisis y claves repetidas.",
+    "tablas_principales": [
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_cuentanat",
+      "gen_usuario"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_cuentasValuar",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida la configuración de cuentas a valuar (efectivo): no pueden coincidir con las de valuación de activos/pasivos.",
+    "tablas_principales": [
+      "con_cuentasValuarAP"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_cuentasValuarAP",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida la configuración de cuentas a valuar (activos/pasivos): no pueden coincidir con las de efectivo ni con cuentas de fluctuación.",
+    "tablas_principales": [
+      "con_configcuentasfluctuacionAP",
+      "con_cuenta",
+      "con_cuentasValuar"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_elementodescon",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida los elementos desconocidos de análisis: clave única por análisis y longitud de código dentro del límite.",
+    "tablas_principales": [
+      "con_analisis",
+      "con_elementoanalisis",
+      "con_elementodescon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_elim_gen_grupounidad",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Sincroniza/mantiene la integridad de los grupos de unidades (gen_grupounidad) frente a la agregación.",
+    "tablas_principales": [
+      "con_grupounidad"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_grupocuenta",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida los grupos de cuentas: rangos de claves válidos y sin intersecciones.",
+    "tablas_principales": [
+      "con_grupocuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_nodotraspaso",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida los nodos de traspaso de centros: centros y cuentas deben pertenecer a la unidad de la secuencia.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "cos_apertura",
+      "cos_aperturasub",
+      "cos_centro",
+      "cos_secuencia",
+      "cos_traspaso"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_pase",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida cada pase al insertar/actualizar: prohíbe cuentas inactivas, exige que la cuenta pertenezca a la unidad del comprobante e impide cualquier cambio en comprobantes ya asentados (idestado=5).",
+    "tablas_principales": [
+      "con_apertura",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "con_subsistemacta"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_pasecentro",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida los pases por centro de costo: centros de la unidad del comprobante e impide modificar anexos de comprobantes asentados.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_pase",
+      "con_registroanexo",
+      "cos_apertura",
+      "cos_aperturasub",
+      "cos_centro",
+      "cos_registrogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_pasesubelemento",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Exige que el subelemento esté activo al registrar pases por subelemento.",
+    "tablas_principales": [
+      "cos_subelementogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_registrogasto",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide modificar el registro de gastos anexo de comprobantes asentados.",
+    "tablas_principales": [
+      "con_comprobanteoperacion",
+      "con_pase",
+      "con_registroanexo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_saldo",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Restringe los saldos manuales: solo cuentas de último nivel y movimientos que cuadren débito=crédito.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "con_saldo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_saldoMO",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Restringe los saldos manuales en moneda extranjera: solo cuentas de último nivel y movimientos cuadrados.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "con_saldoMO"
+    ]
+  },
+  {
+    "nombre": "dbo.con_ins_traspasosubelemento",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Exige que el subelemento esté activo en los traspasos de subelementos.",
+    "tablas_principales": [
+      "cos_subelementogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.con_insmod_clavecuenta",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide cambiar la clave de una cuenta a una clave ya existente.",
+    "tablas_principales": [
+      "con_apertura",
+      "gen_usuario"
+    ]
+  },
+  {
+    "nombre": "dbo.con_insmod_elementoalmacen",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida que el elemento de análisis por almacén referencie un almacén existente (gen_almacen).",
+    "tablas_principales": [
+      "gen_almacen"
+    ]
+  },
+  {
+    "nombre": "dbo.con_insmod_elementocustodio",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida que el elemento de análisis por custodio referencie un custodio existente.",
+    "tablas_principales": [
+      "gen_custodio"
+    ]
+  },
+  {
+    "nombre": "dbo.con_insmod_elementoentidad",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida que el elemento de análisis por entidad referencie una entidad existente.",
+    "tablas_principales": [
+      "gen_entidad"
+    ]
+  },
+  {
+    "nombre": "dbo.con_insmod_elementotrabajador",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida que el elemento de análisis por trabajador referencie un trabajador existente.",
+    "tablas_principales": [
+      "gen_trabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.con_insupd_cuentaredondeo",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida la configuración de cuentas de redondeo: no pueden ser cuentas que se valúan.",
+    "tablas_principales": [
+      "con_cuentasvaluar"
+    ]
+  },
+  {
+    "nombre": "dbo.con_insupd_cuentavaluar",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida la configuración de cuentas a valuar: no pueden ser cuentas de fluctuación.",
+    "tablas_principales": [
+      "con_configcuentasRedondeo",
+      "con_configcuentasfluctuacion"
+    ]
+  },
+  {
+    "nombre": "dbo.con_mod_EstadoAlmacen",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide inactivar un almacén que se analiza en una cuenta activa.",
+    "tablas_principales": [
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_elementoAlmacen",
+      "con_elementoanalisis"
+    ]
+  },
+  {
+    "nombre": "dbo.con_mod_EstadoEntidad",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide inactivar una entidad que se analiza en una cuenta activa.",
+    "tablas_principales": [
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_elementoEntidad",
+      "con_elementoanalisis"
+    ]
+  },
+  {
+    "nombre": "dbo.con_mod_EstadoUnidadContable",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide inactivar una unidad contable que tenga comprobantes sin asentar.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.con_mod_Estadocustodio",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide inactivar un custodio que se analiza en una cuenta activa.",
+    "tablas_principales": [
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_elementoanalisis",
+      "con_elementocustodio"
+    ]
+  },
+  {
+    "nombre": "dbo.con_mod_Estadotrabajador",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide inactivar un trabajador que se analiza en una cuenta activa.",
+    "tablas_principales": [
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_elementoanalisis",
+      "con_elementotrabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.con_mod_apertura",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide modificar el nivel y el tipo de una apertura ya creada.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_comprobante",
+      "con_cuenta",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.con_mod_aperturaelemanalisis",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide modificar las aperturas de elementos de análisis.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_mod_aperturasubordinada",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide modificar las aperturas subordinadas.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_mod_comprobante",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Impide modificar los datos del comprobante una vez asentado.",
+    "tablas_principales": [
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.con_mod_comprobanteoperacion",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Valida la modificación de comprobantes: autoriza al usuario, exige fecha dentro del período de procesamiento y bloquea comprobantes asentados.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_periodo",
+      "gen_nivelacceso",
+      "gen_periodo",
+      "gen_usuariopermiso"
+    ]
+  },
+  {
+    "nombre": "dbo.con_mod_elementodescon",
+    "tipo": "trigger",
+    "modulo": "con",
+    "descripcion": "Al cambiar la clave de un elemento desconocido, valida la longitud contra la máscara del formato y propaga la coherencia con las claves de cuenta.",
+    "tablas_principales": [
+      "con_analisis",
+      "con_apertura",
+      "con_clasificador",
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_elementoanalisis",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.con_nuevacuentaautm",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Crea automáticamente una subcuenta bajo una cuenta padre: genera la apertura subordinada según la máscara de nivel siguiente, calcula la clave jerárquica y hereda naturaleza y moneda.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "con_cuentamoneda",
+      "con_cuentanat",
+      "con_cuentanatur",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.con_operaciones",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Operaciones (pases) asentadas de una unidad en un rango de fechas, con opción de incluir comprobantes en otros estados y de moneda extranjera.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_clasificador",
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip"
+    ]
+  },
+  {
+    "nombre": "dbo.con_operacionesagr",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Operaciones agregadas de un grupo de unidades entre períodos/fechas.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_clasificador",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.con_operacionesagr_desglosado",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Operaciones agregadas de un grupo de unidades con desglose por unidad.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_clasificador",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.con_operacionesagregacion",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Operaciones agregadas combinando grupos desglosados y unidos entre períodos/fechas.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_operacionescierreperiodoautomaticas",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Cierre automático de cuentas transitorias: genera el comprobante 'Cerrando cuentas transitorias con saldo' que salda las cuentas de con_cuentatrans (p. ej. 699) y registra la diferencia en las cuentas de redondeo/fluctuación configuradas.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_configcuentasRedondeo",
+      "con_cuentanat",
+      "con_operador",
+      "con_pase",
+      "con_periodo",
+      "con_registroanexo"
+    ]
+  },
+  {
+    "nombre": "dbo.con_resumenCtasMA",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Resumen de cuentas de mayor análisis con sus saldos por moneda.",
+    "tablas_principales": [
+      "con_cuenta",
+      "con_cuentamoneda",
+      "con_saldo",
+      "gen_unidadcontable"
+    ]
+  },
+  {
+    "nombre": "dbo.con_saldoApertura",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "REVISAR: procedimiento de prueba/demostración con saldos de apertura hardcodeados en el código (contiene datos reales de ejemplo: caja, banco, cuentas por cobrar). No es lógica de producción.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_saldosagr",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Saldos agregados de un grupo de unidades a un período.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_clasificador",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.con_saldosagr_desglosado",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Saldos agregados de un grupo de unidades con desglose por unidad.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_clasificador",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.con_saldosagregacion",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Saldos agregados combinando grupos desglosados y unidos a un período.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.con_salvarElemDescon",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Inserta o actualiza un elemento desconocido de análisis (con_elementodescon): crea el elemento de análisis si no existe y guarda su clave/descripción.",
+    "tablas_principales": [
+      "con_elementoanalisis",
+      "con_elementodescon"
+    ]
+  },
+  {
+    "nombre": "dbo.con_submayores",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Submayores de una lista de cuentas en un rango de fechas (detalle analítico de pases).",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_comprobante",
+      "con_comprobanteMO",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "gen_ejercicio"
+    ]
+  },
+  {
+    "nombre": "dbo.con_validacionesagregacion",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Validaciones previas a la agregación de saldos/operaciones entre grupos de unidades (coherencia de períodos y posiciones).",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_cuenta",
+      "con_pase",
+      "gen_grupounidad",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.con_valuacionunidad",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Orquesta la valuación de una unidad: obtiene la tasa de cierre de gen_tasacambio (o tasa plan) y las cuentas de fluctuación configuradas, y genera el comprobante de valuación del período.",
+    "tablas_principales": [
+      "con_MonedaEjercicioUnidad",
+      "con_MonedaEjerciciotasaconstante",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_comprobantevaluacion",
+      "con_configcuentasfluctuacion",
+      "con_configgeneral",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.con_valuacionunidadejercicio",
+    "tipo": "procedure",
+    "modulo": "con",
+    "descripcion": "Valuación de ejercicio: genera el comprobante de valuación de activos y pasivos (con_configcuentasfluctuacionAP) usando la tasa del ejercicio próximo.",
+    "tablas_principales": [
+      "con_MonedaEjercicioUnidad",
+      "con_MonedaEjerciciotasaconstante",
+      "con_comprobante",
+      "con_comprobanteoperacion",
+      "con_comprobantevaluacion",
+      "con_configcuentasfluctuacionAP",
+      "con_configgeneral",
+      "con_cuenta"
+    ]
+  }
+]

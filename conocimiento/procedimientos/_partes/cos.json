@@ -1,0 +1,1342 @@
+[
+  {
+    "nombre": "dbo.cos_OperacionesCentroCuentaPeriodo",
+    "tipo": "function",
+    "modulo": "cos",
+    "descripcion": "Devuelve el total de operaciones (pases de gasto) de un centro y cuenta en el período, sumando por jerarquía de claves.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ReporteSaldoCero",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Reporte de los centros-cuentas marcados para saldo cero que quedaron con saldo distinto de cero en el período.",
+    "tablas_principales": [
+      "cos_saldocero",
+      "cos_centro",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_SaldoCentroCuenta",
+    "tipo": "function",
+    "modulo": "cos",
+    "descripcion": "Devuelve el saldo contable de un centro y cuenta a la fecha de cierre del período (saldos menos operaciones).",
+    "tablas_principales": [
+      "cos_saldo",
+      "cos_pasecentro"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_SaldoCentroPeriodo",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Calcula débito, crédito y saldo de un centro y cuenta en el período, separados en MN y MLC (parámetros de salida).",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "cos_pasesubelemento",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_SaldoCentroSecuencia",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Calcula el saldo de un centro y cuenta dentro de una secuencia de ejecución de comprobantes.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "cos_ejecucioncomprob"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_SaldoSubelemPeriodo",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Calcula el saldo de un subelemento de gasto en un centro, cuenta y período.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "cos_pasesubelemento"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_CierreProceso",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Obtiene los saldos de las cuentas de proceso (etapas de la cuenta 700) en MN y MLC del centro del producto para el período activo.",
+    "tablas_principales": [
+      "cos_ac_productounidad",
+      "cos_etapa"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_CostoUnitarioProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CALCULA el costo unitario del producto (MN y MLC) dividiendo los importes de las cuentas de proceso entre la producción equivalente (producción terminada + existencias + destinos).",
+    "tablas_principales": [
+      "cos_ac_productounidad",
+      "cos_ac_productocostounitario"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_InsertDestConceptoInv",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Al crear un concepto de inventario en un destino, lo replica automáticamente en todos los productos-destino de ese destino.",
+    "tablas_principales": [
+      "cos_ac_destinoconceptinv",
+      "cos_ac_productodestinoconcepto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_InsertProdDestino",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Al asociar un producto a un destino, copia los conceptos de inventario del destino al producto-destino.",
+    "tablas_principales": [
+      "cos_ac_productodestino",
+      "cos_ac_productodestinoconcepto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_SelProductoUnidad",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Lista los productos-unidad de la unidad con su costo unitario y cuenta de proceso del período activo.",
+    "tablas_principales": [
+      "cos_ac_productounidad",
+      "cos_ac_productocostounitario"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_SelProductoUnidadAjuste",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Lista los productos-unidad pendientes de ajuste (no ajustados) que tienen registro de cierre en el período.",
+    "tablas_principales": [
+      "cos_ac_productounidad",
+      "cos_ac_cierreregistroproducto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_existeDocInventario",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Verifica si existe un documento de inventario no cerrado para el concepto en el almacén y fecha dados.",
+    "tablas_principales": [
+      "inv_documento",
+      "inv_documentoalm"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_existeDocInventarioRegAjuste",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Verifica los documentos de inventario asociados a un registro de ajuste.",
+    "tablas_principales": [
+      "inv_documento",
+      "cos_ac_registroajustedocinventario"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_insertExistAlmacen",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Al crear una existencia por almacén, genera automáticamente su fila de existencia del período activo.",
+    "tablas_principales": [
+      "cos_ac_existalmacen",
+      "cos_ac_existperiodo"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_insertExistencia",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Al crear una existencia de producción del ejercicio, genera las filas por almacén para cada producto del surtido.",
+    "tablas_principales": [
+      "cos_ac_existencias",
+      "cos_ac_existalmacen"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_insertaNuevoEjercicio",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Al abrir el ejercicio: actualiza la configuración, crea las existencias de producción y reinicia la marca de ajustado.",
+    "tablas_principales": [
+      "cos_ac_configuracion",
+      "cos_ac_existencias"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_insertaNuevoPeriodo",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Al abrir el período: crea las existencias del período activo y las filas de costo unitario, y reinicia la marca de ajustado.",
+    "tablas_principales": [
+      "cos_ac_configuracion",
+      "cos_ac_existperiodo",
+      "cos_ac_productocostounitario"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprAjustCancAlmacen",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de los almacenes de un ajuste/cancelación de producto para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_ajustcancalmacen"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprAjustCancDestino",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de los destinos de un ajuste/cancelación para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_ajustcancdestino"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprAjustCancProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de los productos de un ajuste/cancelación (con cascada a sus almacenes) para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_ajustcancproducto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprCierreRegistroDestino",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de las líneas de cierre por destino para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_cierreregistrodestino"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprCierreRegistroProdDest",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de las cabeceras de registro de cierre producto-destino para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_cierreregistroproddest"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprCierreRegistroProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de las líneas de cierre por producto: producción equivalente y ajustes MN/MLC (con cascada a destinos) para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_cierreregistroproducto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprConfigCuentaProceso",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de las cuentas de proceso de la configuración del cierre para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_configcuentaproceso"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprConfiguracion",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de la configuración del cierre: ejercicio/período activo y conceptos de ajuste (con cascada a cuentas de proceso) para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_configuracion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprDestino",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de los destinos de producción; al insertar replica el destino en todas las unidades contables para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_destino",
+      "cos_ac_destinounidad"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprDestinoConceptInv",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de los conceptos de inventario de un destino para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_destinoconceptinv"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprDestinoCuentaProceso",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de las cuentas de proceso de un destino para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_destinocuentaproceso"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprDestinoUnidad",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de la relación destino-unidad contable para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_destinounidad"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprExistAlmacen",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de las existencias de producción por almacén para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_existalmacen"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprExistPeriodo",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de las existencias de producción por período para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_existperiodo"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprExistencias",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de las existencias de producción en proceso del ejercicio para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_existencias"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprGrupoProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de los grupos de producto para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_grupoproducto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de los productos (con cascada a dependencias y producto-unidad) para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_producto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprProductoCostoUnitario",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de el costo unitario del producto por período para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_productocostounitario"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprProductoDependencia",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de las dependencias entre productos para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_productodependencia"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprProductoDestino",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de la relación producto-destino para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_productodestino"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprProductoInventario",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de las cuentas contables del producto: inventario, gasto MN/MLC, centro de registro y producción terminada para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_productoinventario"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprProductoSurtido",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de el surtido de productos que componen un producto para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_productosurtido"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprProductoUnidad",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de la relación producto-unidad (producto × grupo de producto) para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_productounidad"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprProductoUnidadCosto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de los centros de costo vinculados a un producto-unidad para el cálculo de costo para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_productounidadcosto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprRegistroAjustCanc",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CRUD (insertar/modificar/eliminar con cascada) de la cabecera del registro de ajuste/cancelación: observaciones, operación, período y unidad para el módulo de cierre.",
+    "tablas_principales": [
+      "cos_ac_registroajustcanc"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcOprRegistroProductoInventario",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Vincula documentos de inventario a un registro de ajuste (insertar), los consulta o los desvincula.",
+    "tablas_principales": [
+      "cos_ac_registroajustedocinventario",
+      "inv_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelAjustCancAlmacen",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los almacenes vinculados a un ajuste/cancelación de producto.",
+    "tablas_principales": [
+      "cos_ac_ajustcancalmacen"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelAjustCancDestino",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los destinos vinculados a un ajuste/cancelación.",
+    "tablas_principales": [
+      "cos_ac_ajustcancdestino"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelAjustCancProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los productos-unidad de un registro de ajuste/cancelación.",
+    "tablas_principales": [
+      "cos_ac_ajustcancproducto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelCierreDestinoProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Resume el cierre de un producto-unidad en el período: volumen por destino con su cuenta, centro y subelementos MN/MLC.",
+    "tablas_principales": [
+      "cos_ac_productounidad",
+      "cos_ac_productodestino",
+      "cos_ac_destinocuentaproceso"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelCierreRegistroDestino",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los registros de cierre por destino.",
+    "tablas_principales": [
+      "cos_ac_cierreregistrodestino"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelCierreRegistroProdDest",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los registros de cierre producto-destino del período y unidad.",
+    "tablas_principales": [
+      "cos_ac_cierreregistroproddest"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelCierreRegistroProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista las líneas de cierre de un registro (producción equivalente y ajustes MN/MLC); por id muestra el ajuste neto respecto al período anterior.",
+    "tablas_principales": [
+      "cos_ac_cierreregistroproducto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelConceptoInventario",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista un concepto de inventario.",
+    "tablas_principales": [
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelConfigCuentaProceso",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista las cuentas de proceso de una configuración.",
+    "tablas_principales": [
+      "cos_ac_configcuentaproceso"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelConfiguracion",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista la configuración del cierre: ejercicio/período activo y conceptos de ajuste.",
+    "tablas_principales": [
+      "cos_ac_configuracion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelDatosAlmacen",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los datos de un almacén.",
+    "tablas_principales": [
+      "gen_almacen"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelDatosCentro",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los datos de un centro de costo.",
+    "tablas_principales": [
+      "cos_centro"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelDatosConceptoInv",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los datos de un concepto de inventario.",
+    "tablas_principales": [
+      "inv_concepto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelDatosCuenta",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los datos de una cuenta contable con sus aperturas y naturaleza.",
+    "tablas_principales": [
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelDatosProductoInventario",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los datos de un producto de inventario con su unidad de medida.",
+    "tablas_principales": [
+      "gen_producto",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelDatosSubelemento",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los datos de un subelemento de gasto.",
+    "tablas_principales": [
+      "cos_subelementogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelDestino",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los datos de un destino de producción.",
+    "tablas_principales": [
+      "cos_ac_destino"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelDestinoConceptInv",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los conceptos de inventario asociados a un destino.",
+    "tablas_principales": [
+      "cos_ac_destinoconceptinv"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelDestinoCuentaProceso",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista las cuentas de proceso asociadas a un destino.",
+    "tablas_principales": [
+      "cos_ac_destinocuentaproceso"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelDestinoUnidad",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista la relación destino-unidad contable.",
+    "tablas_principales": [
+      "cos_ac_destinounidad"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelExistAlmacen",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista las existencias de producción por almacén del período activo.",
+    "tablas_principales": [
+      "cos_ac_existalmacen"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelExistCierreProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta las existencias del cierre de un producto-unidad: cantidad e importes MN/MLC por almacén.",
+    "tablas_principales": [
+      "cos_ac_productosurtido",
+      "inv_existencia"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelExistPeriodo",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista las existencias de producción por período.",
+    "tablas_principales": [
+      "cos_ac_existperiodo"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelExistencias",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista las existencias de producción en proceso del ejercicio para un producto-unidad.",
+    "tablas_principales": [
+      "cos_ac_existencias"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelGrupoProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los grupos de producto de la unidad contable.",
+    "tablas_principales": [
+      "cos_ac_grupoproducto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelProducto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista el catálogo de productos del cierre: código, descripción y unidad de medida.",
+    "tablas_principales": [
+      "cos_ac_producto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelProductoCostoUnitario",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista el costo unitario MN/MLC y la producción equivalente de un producto en el período.",
+    "tablas_principales": [
+      "cos_ac_productocostounitario"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelProductoDependencia",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista las dependencias entre productos (qué producto depende de cuál).",
+    "tablas_principales": [
+      "cos_ac_productodependencia"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelProductoDestino",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los productos asociados a un destino-unidad.",
+    "tablas_principales": [
+      "cos_ac_productodestino"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelProductoInventario",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista las cuentas contables vinculadas al producto: inventario, gasto MN/MLC y producción terminada.",
+    "tablas_principales": [
+      "cos_ac_productoinventario"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelProductoSurtido",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista el surtido de productos de inventario que componen un producto.",
+    "tablas_principales": [
+      "cos_ac_productosurtido"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelProductoUnidad",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Lista los productos-unidad de la unidad con su costo unitario y cuenta de proceso del período activo (pantalla principal del cierre).",
+    "tablas_principales": [
+      "cos_ac_productounidad",
+      "cos_ac_productocostounitario",
+      "cos_ac_grupoproducto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelProductoUnidadCosto",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los centros de costo vinculados a un producto-unidad para el cálculo.",
+    "tablas_principales": [
+      "cos_ac_productounidadcosto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ac_prcSelRegistroAjustCanc",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta de mantenimiento del cierre: lista los datos de un registro de ajuste/cancelación.",
+    "tablas_principales": [
+      "cos_ac_registroajustcanc"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_agr_EditarGrupos",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Inserta, actualiza o elimina el grupo de subelementos agregados de un subelemento.",
+    "tablas_principales": [
+      "cos_agr_gruposubelemento"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_asoccentros",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Devuelve los centros de costo asociados a una cuenta de proceso dada (centros de las etapas de la cuenta).",
+    "tablas_principales": [
+      "cos_cuentasasociadas",
+      "cos_centro",
+      "cos_cuentaproceso"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_centro_ult_nivel",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Lista los centros de último nivel (hoja) de la unidad, que no tienen aperturas subordinadas.",
+    "tablas_principales": [
+      "cos_centro",
+      "cos_apertura",
+      "cos_aperturasub"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_centrocambiarclave",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Cambia la clave de un centro de costo propagando el cambio a las claves de sus centros descendientes.",
+    "tablas_principales": [
+      "cos_centro"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_centrooperaciones",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Suma las operaciones (pases de gasto) de un centro y cuenta en un rango de fechas y estados.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_centros_ultNiveles",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Devuelve los centros de último nivel asociados a una cuenta de proceso.",
+    "tablas_principales": [
+      "cos_centro",
+      "cos_cuentasasociadas"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_centrosaldo",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Devuelve el saldo total de un centro (incluyendo descendientes por jerarquía de clave) en la unidad.",
+    "tablas_principales": [
+      "cos_saldo",
+      "cos_centro"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_centroultnivelunidades",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Verifica si un centro tiene aperturas subordinadas en alguna unidad (devuelve 0 si las tiene).",
+    "tablas_principales": [
+      "cos_centro",
+      "cos_aperturasub"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_cierrecuentasproc",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "CIERRE DE EJERCICIO de las cuentas de proceso: genera el comprobante que traslada los saldos de las cuentas-etapa de producción en proceso a sus cuentas destino (MN y MLC), con registros de gasto anexos; valida y opcionalmente asienta.",
+    "tablas_principales": [
+      "cos_saldo",
+      "con_comprobante",
+      "con_pase",
+      "cos_registrogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_clasificador_del",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Al eliminar el clasificador de centros, marca su formato como no en uso.",
+    "tablas_principales": [
+      "cos_clasificador",
+      "gen_formato"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_claveagr",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Resuelve la clave agregada de un centro buscando en los agregadores de centros.",
+    "tablas_principales": [
+      "cos_centro",
+      "cos_agr_centroagregador"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_costoventas",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Reporte del costo de ventas del período por subelemento de gasto (columna del período y acumulado del ejercicio), por área/unidad/grupo, con tasa de conversión.",
+    "tablas_principales": [
+      "cos_pasesubelemento",
+      "cos_pasecentro",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_costoventaspartidas",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Igual que el anterior pero agrupado por partida de gasto.",
+    "tablas_principales": [
+      "cos_pasesubelemento",
+      "cos_subelementogasto",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_elim_aperturasub",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Cascada al borrar una apertura subordinada: elimina la apertura asociada.",
+    "tablas_principales": [
+      "cos_aperturasub",
+      "cos_apertura"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_elim_centro",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Cascada al borrar un centro: elimina sus aperturas subordinadas y aperturas huérfanas (salvo la inicial).",
+    "tablas_principales": [
+      "cos_centro",
+      "cos_aperturasub",
+      "cos_apertura"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_elim_cuentagasto",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Cascada al borrar una cuenta: elimina su entrada de saldocero y su etapa de gasto.",
+    "tablas_principales": [
+      "con_cuenta",
+      "cos_etapa",
+      "cos_saldocero"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_elim_destinos",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Cascada al borrar un destino de traspaso: elimina sus nodos de traspaso.",
+    "tablas_principales": [
+      "cos_destinotraspaso",
+      "cos_nodotraspaso"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_elim_origenesydestinos",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Cascada al borrar un origen de traspaso: elimina sus nodos de traspaso.",
+    "tablas_principales": [
+      "cos_origentraspaso",
+      "cos_nodotraspaso"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_elim_pasecentro",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Prohíbe borrar pases de centro pertenecientes a comprobantes ya asentados.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_elim_pasesubelemento",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Cascada al borrar un pase de subelemento: elimina el pase de centro asociado.",
+    "tablas_principales": [
+      "cos_pasesubelemento",
+      "cos_pasecentro"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_elim_registrogasto",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Prohíbe borrar registros de gasto de comprobantes asentados; si no lo está, elimina en cascada el registro anexo contable.",
+    "tablas_principales": [
+      "cos_registrogasto",
+      "con_registroanexo"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_elim_saldo",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Prohíbe eliminar saldos de centros que tengan débito, crédito o saldo distinto de cero.",
+    "tablas_principales": [
+      "cos_saldo"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_elim_saldoMO",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Igual que el anterior pero para saldos en moneda original.",
+    "tablas_principales": [
+      "cos_saldomo"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_estadodeproceso",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Reporte pivote 'estado del proceso': una columna por etapa de la cuenta de proceso y una fila por centro de costo, con saldos y operaciones (SQL dinámico).",
+    "tablas_principales": [
+      "cos_saldo",
+      "cos_pasecentro",
+      "cos_etapa"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_gastopartidas",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Reporte de gastos del período por partida de gasto (cuenta-centro-subelemento).",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "cos_pasesubelemento"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_gastosubelem",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Reporte de gastos del período por subelemento de gasto.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "cos_pasesubelemento"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_gastosubelemconfig",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Reporte de gastos configurable por idreporte: filtra centros, partidas, elementos, subelementos y unidades predefinidos.",
+    "tablas_principales": [
+      "cos_configreppartida",
+      "cos_configrepelemento",
+      "cos_configrepsubelemento"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_gpcentro",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Calcula saldos por unidad, centro y cuenta en el período usando una CTE con funciones de ventana.",
+    "tablas_principales": [
+      "con_comprobante",
+      "con_pase",
+      "cos_centrocuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ins_apertura",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Valida que el nivel de la apertura de centros pertenezca al formato del clasificador.",
+    "tablas_principales": [
+      "cos_apertura",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ins_aperturasub",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Valida que la apertura subordinada tenga nivel mayor que el del centro y que no exista más de una por centro y unidad.",
+    "tablas_principales": [
+      "cos_aperturasub",
+      "cos_apertura"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ins_aperturasub_activos",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Prohíbe subordinar un centro que tenga activos fijos asociados en el módulo de medios básicos.",
+    "tablas_principales": [
+      "cos_aperturasub",
+      "mb_activo"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ins_aperturasub_ctagasto",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Prohíbe subordinar aperturas a cuentas de gasto más allá del segundo nivel de la máscara.",
+    "tablas_principales": [
+      "con_aperturasubordinada",
+      "cos_etapa"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ins_clasificador",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Exige que exista un único clasificador de centros, con apertura inicial no subordinada y sin unidad asignada.",
+    "tablas_principales": [
+      "cos_clasificador"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ins_etapa_aperturasub",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Una cuenta no puede declararse etapa de gasto si tiene apertura subordinada; si no, registra la asociación etapa-centro agregador.",
+    "tablas_principales": [
+      "cos_etapa",
+      "con_aperturasubordinada",
+      "cos_cuentasasociadas"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ins_saldo",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Solo permite guardar saldos de centros de último nivel (los saldos se capturan en los centros hoja).",
+    "tablas_principales": [
+      "cos_saldo",
+      "cos_centro"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ins_saldoMO",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Igual que el anterior para saldos en moneda original.",
+    "tablas_principales": [
+      "cos_saldomo",
+      "cos_centro"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_ins_traspaso",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Valida las reglas de un traspaso: subelementos activos, del elemento de traspaso, MN en moneda nacional y MLC en convertible, y porciento no negativo.",
+    "tablas_principales": [
+      "cos_traspaso",
+      "cos_subelementogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_insert_DestinoUnidad",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Al asociar un destino a una unidad, crea automáticamente la relación de todos los productos-unidad de la unidad con ese destino.",
+    "tablas_principales": [
+      "cos_ac_destinounidad",
+      "cos_ac_productodestino"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_insertaGrupoporUnidad",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Crea el grupo de producto '01' por defecto en cada unidad contable que no tenga grupo.",
+    "tablas_principales": [
+      "cos_ac_grupoproducto",
+      "gen_unidadcontable"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_mod_apertura",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Prohíbe cambiar el nivel de una apertura o moverla de unidad cuando ya tiene centros con aperturas subordinadas.",
+    "tablas_principales": [
+      "cos_apertura",
+      "cos_aperturasub"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_mod_aperturasub",
+    "tipo": "trigger",
+    "modulo": "cos",
+    "descripcion": "Bloquea totalmente cualquier modificación de una apertura subordinada.",
+    "tablas_principales": [
+      "cos_aperturasub"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_operaciones",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Reporte base de operaciones de costos: movimientos de gasto del período agregados por cuenta (jerarquía de máscara), centro y subelemento.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_operacionesagr",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Variante agregada del reporte de operaciones de costos (por unidad de agrupación).",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_operacionesagr_desglosado",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Operaciones de costos agregadas con desglose por cada unidad del grupo.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_operacionesagregacion",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Operaciones de costos en formato de tabla de agregación por grupo de unidades.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_oprcentrocuenta",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Inserta o actualiza la relación centro-cuenta (marcando ingreso si la cuenta empieza con 9); si no se pasa cuenta, la elimina.",
+    "tablas_principales": [
+      "cos_centrocuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_registrogasto_act",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Registra o acumula el pase de gasto de un centro en un registro, asignando su subelemento.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "cos_pasesubelemento"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_registrogasto_asentar",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Al asentar el comprobante de gastos, traslada los pases de gasto a los saldos por centro-cuenta-unidad (cos_saldo y cos_saldoMO en moneda original).",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "cos_saldo",
+      "cos_saldomo"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_saldocentrocuentaproceso",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta los saldos de las etapas de las cuentas de proceso por centro.",
+    "tablas_principales": [
+      "cos_saldo",
+      "cos_cuentasasociadas",
+      "cos_cuentaproceso"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_saldoproceso",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Reporte de saldos del proceso (cuenta 700) por centro de primer nivel y etapa en el período.",
+    "tablas_principales": [
+      "cos_saldo",
+      "cos_centro",
+      "cos_etapa"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_saldosagr",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Reporte de saldos agregados por cuenta, centro y subelemento con jerarquía de máscara del clasificador.",
+    "tablas_principales": [
+      "cos_saldo",
+      "cos_pasecentro"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_saldosagr_desglosado",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Saldos agregados desglosados por cada unidad del grupo.",
+    "tablas_principales": [
+      "cos_saldo",
+      "cos_pasecentro"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_saldosagregacion",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Saldos de costos en formato de tabla de agregación por grupo de unidades.",
+    "tablas_principales": [
+      "cos_saldo",
+      "cos_pasecentro"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_subelementoperaciones",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Operaciones y saldos por subelemento de gasto en el ejercicio: saldo inicial más movimientos del período.",
+    "tablas_principales": [
+      "cos_pasecentro",
+      "cos_pasesubelemento"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_subelmagr",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Resuelve el subelemento agregador para una clave de subelemento dada.",
+    "tablas_principales": [
+      "cos_subelementogasto",
+      "cos_agr_gruposubelemento"
+    ]
+  },
+  {
+    "nombre": "dbo.cos_traspasoelementopuro",
+    "tipo": "procedure",
+    "modulo": "cos",
+    "descripcion": "Consulta los pases de traspaso de un centro y cuenta en el período, por subelemento e importe.",
+    "tablas_principales": [
+      "cos_pasesubelemento",
+      "cos_pasecentro",
+      "con_pase"
+    ]
+  },
+  {
+    "nombre": "dbo.pdv_ventas_para_agregacion",
+    "tipo": "procedure",
+    "modulo": "pdv",
+    "descripcion": "Reporte de ventas del punto de venta (productos y servicios) por unidad, registradora, fecha, precio y cantidad, para agregación.",
+    "tablas_principales": [
+      "pdv_ventas",
+      "pdv_ventasproductos"
+    ]
+  },
+  {
+    "nombre": "dbo.prd_SetOrdenesFactura",
+    "tipo": "procedure",
+    "modulo": "prd",
+    "descripcion": "Vincula una lista de órdenes (separadas por comas) a una factura.",
+    "tablas_principales": [
+      "prd_ordenesfactura"
+    ]
+  },
+  {
+    "nombre": "dbo.prd_TomarOrdenesFacturarCliente",
+    "tipo": "procedure",
+    "modulo": "prd",
+    "descripcion": "Toma las órdenes facturables pendientes de un cliente (estados 2-3, no vinculadas a factura).",
+    "tablas_principales": [
+      "prd_ordenes",
+      "prd_ordencliente"
+    ]
+  },
+  {
+    "nombre": "dbo.prd_TomarServiciosOrdenes",
+    "tipo": "procedure",
+    "modulo": "prd",
+    "descripcion": "Consolida servicios y cantidades de una lista de órdenes para armar la factura.",
+    "tablas_principales": [
+      "prd_ordenes",
+      "prd_ordenservicio"
+    ]
+  }
+]

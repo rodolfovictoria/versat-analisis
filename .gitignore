@@ -1,0 +1,19 @@
+# Archivos que nunca van a este repo
+*.zip
+*.rar
+*.7z
+*.exe
+*.dll
+*.ocx
+*.chm
+*.pdf
+*.bak
+*.db
+*.sqlite
+*.pfx
+*.pem
+*.key
+*.env
+.DS_Store
+__pycache__/
+node_modules/

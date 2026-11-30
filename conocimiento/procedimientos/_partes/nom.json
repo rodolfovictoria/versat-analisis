@@ -1,0 +1,5031 @@
+[
+  {
+    "nombre": "dbo.nom_Colab_FechaAltOK",
+    "tipo": "function",
+    "modulo": "nom",
+    "descripcion": "Indica si la fecha de un movimiento de colaborador cae dentro del mismo período de pago que la fecha de alta.",
+    "tablas_principales": [
+      "gen_periodo"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_Colab_NroEnvio",
+    "tipo": "function",
+    "modulo": "nom",
+    "descripcion": "Calcula el próximo número de envío disponible para las acciones de colaboradores (máximo entre pendientes e histórico + 1).",
+    "tablas_principales": [
+      "nom_Trab_acciones",
+      "nom_trab_acciones_historico"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_Concepto_ImpEmpresariales",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Muestra, por línea de pago, el devengado y el importe de cada impuesto empresarial aplicable según su destino y cuentas configuradas.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "nom_concepto_impemp",
+      "nom_destinoimpuesto",
+      "nom_impuestos_empresariales",
+      "nom_impuestos_empresariales_unidad",
+      "nom_trabajadores",
+      "nom_documento",
+      "nom_concepto_otracuentadeb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_ExistTrabInfo",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Valida que el trabajador exista en la ficha de nómina; lanza error si no existe.",
+    "tablas_principales": [
+      "nom_trabajadores"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_FichImport_Fecha",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los ficheros de importación de colaboradores cuyo nombre codifica una fecha dentro del rango dado.",
+    "tablas_principales": [
+      "nom_Fich_Importados"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_GetAjustRecpDocsCode",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Propone el próximo código numérico y su longitud para un documento de ajuste de recepción (tipos 10, 11, 13).",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_Ins_Trab_accionesAF",
+    "tipo": "trigger",
+    "modulo": "nom",
+    "descripcion": "Impide registrar una acción de colaborador de 'Ayuda Familiar' si no es el movimiento de apertura (borra la fila insertada).",
+    "tablas_principales": [
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_actividad",
+      "nom_Trab_acciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_Listado_ministro",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera el listado de colaboradores por actividad para el banco/ministro: consecutivo por banco y unidad, con CI y datos bancarios.",
+    "tablas_principales": [
+      "nom_tipo_actividad",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "gen_unidadcontable",
+      "nom_configuracion_unidad",
+      "gen_clasifbanco",
+      "orden"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_Listado_ministroAF",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante del listado de colaboradores que incluye los datos de hasta dos suplementarios (familiares) por trabajador.",
+    "tablas_principales": [
+      "nom_tipo_actividad",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "gen_unidadcontable",
+      "nom_configuracion_unidad",
+      "gen_clasifbanco",
+      "nom_suplementarios",
+      "orden"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_Suplement_X_Trab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Devuelve los suplementarios (familiares) registrados de un trabajador con su municipio.",
+    "tablas_principales": [
+      "nom_suplementarios",
+      "gen_area"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_act_periodospago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Avanza el período de pago activo de la unidad al siguiente, bloqueando si hay documentos sin confirmar o no existe período posterior.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento",
+      "nom_periodopago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_actualizar_salarios",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Recalcula el salario de todos los puestos desde la escala de categorías OCP y deriva la tarifa salarial (salario / fondo de tiempo).",
+    "tablas_principales": [
+      "nom_puestos_trb",
+      "nom_categoria_ocp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_AdjustVac",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Registra un ajuste manual de acumulación de vacaciones (tiempo e importe) para un trabajador en la fecha de procesamiento.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_subvacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_BonificacionTrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reemplaza en bloque las bonificaciones asignadas a un trabajador (recibe listas separadas por ';').",
+    "tablas_principales": [
+      "nom_trabajador_bonificacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_CtasTrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reemplaza en bloque las cuentas bancarias (tarjetas) por moneda de un trabajador.",
+    "tablas_principales": [
+      "nom_trabajador_tarjeta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_DescuentosTrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reemplaza en bloque los descuentos asignados a un trabajador.",
+    "tablas_principales": [
+      "nom_trabajador_descuentos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_ImpSalTrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reemplaza en bloque los impuestos salariales asignados a un trabajador.",
+    "tablas_principales": [
+      "nom_trabajador_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_PenalizacionTrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reemplaza en bloque las penalizaciones asignadas a un trabajador.",
+    "tablas_principales": [
+      "nom_trabajador_penalizacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_PrgRetenciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea un programa de retenciones (cronograma de descuentos) para la unidad.",
+    "tablas_principales": [
+      "nom_prgretenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_RetencionTrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reemplaza en bloque las retenciones asignadas a un trabajador, conservando las que ya están en la lista.",
+    "tablas_principales": [
+      "nom_retenciones",
+      "nom_trabajador_retencion",
+      "nom_trabajadorretencion_imp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_bonificacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta una bonificación en el catálogo (valor, base de cálculo, aplicación y subelemento de gasto).",
+    "tablas_principales": [
+      "nom_bonificaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_canormal",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta una condición anormal en el catálogo.",
+    "tablas_principales": [
+      "nom_canormales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_canormalpttrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reemplaza en bloque las condiciones anormales (tarifas) asociadas a un puesto de trabajo.",
+    "tablas_principales": [
+      "nom_puestostrb_canormales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_categoriaocp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta una categoría ocupacional (OCP) para la unidad.",
+    "tablas_principales": [
+      "nom_categoria_ocp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_conceptoajuste",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea un concepto de ajuste de vacaciones y su criterio de contabilización en Contabilidad.",
+    "tablas_principales": [
+      "gen_subsistema",
+      "nom_tipo_documento",
+      "con_criterio",
+      "nom_concepto_ajustevacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_conceptospago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea un concepto de pago con su configuración completa: débito, vacaciones, impuestos, obligaciones y criterios contables por tipo de documento.",
+    "tablas_principales": [
+      "nom_tipo_documento",
+      "nom_conceptos_pago",
+      "nom_concepto_eledebito",
+      "nom_concepto_otracuentadeb",
+      "nom_concepto_vacaciones",
+      "nom_concepto_oblignom",
+      "gen_unidadcontable",
+      "gen_subsistema",
+      "tipodocumento_cursor",
+      "con_criterio",
+      "nom_concepto_criteriocontabilizacion",
+      "nom_concepto_impemp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_descargadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea la cabecera de un documento de descarga de retenciones con fecha de procesamiento y tasa de cambio vigente.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "gen_tasacambio",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_descuentos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta un descuento en el catálogo (porciento).",
+    "tablas_principales": [
+      "nom_descuentos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_detail_vacaciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Inserta una entrada de acumulación de vacaciones (tiempo/importe) en el submayor de vacaciones del trabajador.",
+    "tablas_principales": [
+      "nom_documento_detalle_subvacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_docajuste",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea la cabecera de un documento de ajuste del tipo indicado.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "gen_tasacambio",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_impempresarial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta un impuesto empresarial en el catálogo (porciento).",
+    "tablas_principales": [
+      "nom_impuestos_empresariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_impempresarialunidad",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta un impuesto empresarial y su parametrización contable (cuentas, subelemento, contrapartida, transitoria) para la unidad.",
+    "tablas_principales": [
+      "nom_impuestos_empresariales_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_impsalarial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta un impuesto salarial con su cuenta de crédito, contrapartida, transitoria, base imponible y tipo de cálculo.",
+    "tablas_principales": [
+      "nom_impuestos_salariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_nominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea la cabecera de un documento de nómina (tipo 1) con fecha de procesamiento y tasa de cambio vigente.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "gen_tasacambio",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_ocup_simplificado",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta un puesto de trabajo en modo simplificado, resolviendo jornada, fondo de tiempo, tarifa y concepto de pago por actividad.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_conceptos_pago",
+      "nom_config_actividad_conceptopago",
+      "nom_operaciones",
+      "nom_puestos_trb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_pagoindebido",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera el reintegro de un pago indebido: duplica la línea de pago con todos los importes en negativo y criterio de ajuste.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento_detalle_bonificacion",
+      "nom_documento_detalle_canormales",
+      "nom_documento_detalle_penalizacion",
+      "nom_documento_detalle_descuentos",
+      "nom_documento_detalle_retencion",
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_subdetalle_impsalarial",
+      "nom_documento_subdetalle_rangos_impsalarial",
+      "nom_documento_detalle_impempresarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_penalizaciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta una penalización en el catálogo.",
+    "tablas_principales": [
+      "nom_penalizaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_periodospago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea un período de pago (año, identificador, fechas, programa de retenciones, coeficiente salarial, horas laborables).",
+    "tablas_principales": [
+      "nom_periodopago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_prenominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea la cabecera de un documento de pre-nómina (tipo 4).",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "gen_tasacambio",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_puestostrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta un puesto de trabajo con salario, jornada, fondo de tiempo, tarifa y concepto de pago.",
+    "tablas_principales": [
+      "nom_puestos_trb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_retencion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta una retención en el catálogo.",
+    "tablas_principales": [
+      "nom_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_retencionunidad",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta una retención y su configuración por unidad (cuenta, tipo); si es tipo 2 crea los criterios contables de los documentos 5 y 6.",
+    "tablas_principales": [
+      "nom_retenciones_unidad",
+      "nom_tipo_documento",
+      "gen_subsistema",
+      "tipodocumento_cursor",
+      "con_criterio",
+      "nom_retencion_criteriocontabilizacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_tipoactividad",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta un tipo de actividad (con moneda y código) para la unidad.",
+    "tablas_principales": [
+      "nom_tipo_actividad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_add_trabajador",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Da de alta un trabajador: crea la ficha general (gen_trabajador) y la ficha de nómina (puesto, contrato, actividad, cuentas) en una transacción.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_trabajadores"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_ajuste_jornalero",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Recalcula una línea de pago de un jornalero dentro de un documento de ajuste, aplicando bonificaciones, penalizaciones, retenciones e impuestos.",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_bonificacion",
+      "nom_trabajador_bonificacion",
+      "nom_bonificaciones",
+      "nom_documento_Bonificaciones",
+      "nom_documento_detalle_penalizacion",
+      "nom_trabajador_penalizacion",
+      "nom_documento_penalizacion",
+      "nom_configuracion_unidad",
+      "nom_periodopago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_ajuste_pago_libre",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Recalcula una línea de pago libre dentro de un documento de ajuste con la misma lógica que el ajuste de jornalero.",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_bonificacion",
+      "nom_trabajador_bonificacion",
+      "nom_bonificaciones",
+      "nom_documento_Bonificaciones",
+      "nom_documento_detalle_penalizacion",
+      "nom_trabajador_penalizacion",
+      "nom_documento_penalizacion",
+      "nom_configuracion_unidad",
+      "nom_periodopago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_ajuste_retencion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Registra un ajuste manual a una retención de un trabajador en un documento, con su criterio contable y conversión a moneda contable.",
+    "tablas_principales": [
+      "nom_documento",
+      "gen_tasacambio",
+      "nom_retencion_criteriocontabilizacion",
+      "nom_retenciones_unidad",
+      "nom_documento_ajuste_retenciones",
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_ajuste_sueldista",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Recalcula una línea de pago de un sueldista dentro de un documento de ajuste (bonificaciones, penalizaciones, retenciones, impuestos empresariales y vacaciones).",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_bonificacion",
+      "nom_trabajador_bonificacion",
+      "nom_bonificaciones",
+      "nom_documento_Bonificaciones",
+      "nom_documento_detalle_penalizacion",
+      "nom_trabajador_penalizacion",
+      "nom_documento_penalizacion",
+      "nom_configuracion_unidad",
+      "nom_periodopago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_applyprogram",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Aplica a una línea de pago las retenciones programadas del trabajador (modo interactivo): inserta o acumula el importe propuesto por programa.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_tasacambio",
+      "crs_trabret_prg",
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchBonAdd",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Asigna en masa una bonificación a los trabajadores que cumplan el filtro WHERE dado (sentencia dinámica).",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador",
+      "nom_Trabajador_bonificacion",
+      "nom_Trabajador_Bonificacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchBonDel",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina en masa una bonificación de los trabajadores que cumplan el filtro dado.",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador",
+      "nom_Trabajador_Bonificacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchBonUpd",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Actualiza en masa una bonificación de los trabajadores que cumplan el filtro dado (SET dinámico).",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador",
+      "nom_Trabajador_Bonificacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchCAnormalAdd",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Asigna en masa una condición anormal a los puestos que cumplan el filtro dado.",
+    "tablas_principales": [
+      "nom_puestos_trb",
+      "nom_categoria_ocp",
+      "nom_base_tiempo",
+      "nom_conceptos_pago",
+      "nom_puestostrb_canormales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchCAnormalDel",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina en masa una condición anormal de los puestos que cumplan el filtro dado.",
+    "tablas_principales": [
+      "nom_puestos_trb",
+      "nom_categoria_ocp",
+      "nom_base_tiempo",
+      "nom_conceptos_pago",
+      "nom_puestostrb_canormales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchCAnormalUpd",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Actualiza en masa una condición anormal de los puestos que cumplan el filtro dado.",
+    "tablas_principales": [
+      "nom_puestos_trb",
+      "nom_categoria_ocp",
+      "nom_base_tiempo",
+      "nom_conceptos_pago",
+      "nom_puestostrb_canormales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchImpSalAdd",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Asigna en masa un impuesto salarial a los trabajadores que cumplan el filtro dado.",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador",
+      "nom_Trabajador_Impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchImpSalDel",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina en masa un impuesto salarial de los trabajadores que cumplan el filtro dado.",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador",
+      "nom_trabajador_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchImpSalUpd",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Actualiza en masa un impuesto salarial de los trabajadores que cumplan el filtro dado.",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador",
+      "nom_trabajador_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchRetencionChange",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Sustituye en masa una retención por otra en los trabajadores que cumplan el filtro dado.",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador",
+      "nom_trabajador_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchRetencionUpd",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Actualiza en masa retenciones (activación y valores por programa) de los trabajadores que cumplan el filtro dado.",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador",
+      "nom_trabajador_retencion",
+      "nom_trabajadorretencion_imp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchparamptup",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Actualiza en masa parámetros de puestos de trabajo (SET dinámico) y puede activar/desactivar puestos sin trabajadores.",
+    "tablas_principales": [
+      "nom_puestos_trb",
+      "nom_categoria_ocp",
+      "nom_base_tiempo",
+      "nom_trabajadores",
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_batchparamtrabup",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Actualiza en masa parámetros de trabajadores (puesto, contrato, actividad, cuentas, área) según el filtro dado.",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_build_asientos_structure",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Consolida los asientos temporales en nom_asiento: agrupa debe/haber por cuenta y criterio, y genera los pases de gasto por centro de costo.",
+    "tablas_principales": [
+      "nom_asiento",
+      "nom_documento",
+      "con_configcuentasRedondeo",
+      "nom_asientostmp",
+      "nom_asiento_gasto",
+      "nom_config_cuentasFluctuacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_build_asientos_structure_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante de consolidación de asientos para documentos en moneda extranjera (conserva tasa anexa e importe en CUC).",
+    "tablas_principales": [
+      "nom_asiento",
+      "nom_documento",
+      "nom_config_cuentasFluctuacion",
+      "nom_asientostmp",
+      "nom_asiento_gasto"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_build_asientos_structure_uf",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante de consolidación de asientos para la unificación monetaria (usa la cuenta de nóminas de gen_cfgunificamoneda).",
+    "tablas_principales": [
+      "nom_asiento",
+      "nom_documento",
+      "gen_cfgunificamoneda",
+      "nom_asientostmp",
+      "nom_asiento_gasto"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_calculo_vacaciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Aplica la fórmula de vacaciones: calcula tiempo, importe a acumular y a liquidar según el modo (no acumula / acumula / acumula y liquida) y los topes.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.nom_candeactivate_ptrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Verifica si un puesto de trabajo puede desactivarse; falla si tiene trabajadores activos asignados.",
+    "tablas_principales": [
+      "nom_trabajadores",
+      "gen_trabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cerrar_periodo",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Marca el subsistema Nómina como procesado en Contabilidad (cierre del período contable para nómina).",
+    "tablas_principales": [
+      "gen_subsistema",
+      "con_subsistema"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cfg_mision",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Configura por unidad la moneda, tasa y concepto de pago para la recepción de operaciones entre dependencias (misiones).",
+    "tablas_principales": [
+      "crs_mision",
+      "nom_config_recepcion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_change_nromov",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Renumeral un movimiento de personal si el número no existe ya en ese año.",
+    "tablas_principales": [
+      "nom_movimientos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_change_retstate",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Activa o desactiva una retención para una unidad.",
+    "tablas_principales": [
+      "nom_retenciones_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_check_bank_retencion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Verifica que una retención no tenga movimientos en documentos de la unidad (bloquea cambios si ya se usó).",
+    "tablas_principales": [
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_check_cta_controlada",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Verifica que una cuenta no esté controlada por otro subsistema distinto de Nómina.",
+    "tablas_principales": [
+      "gen_subsistema",
+      "con_subsistemacta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_check_cta_terminal",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Verifica que la cuenta seleccionada sea terminal (sin apertura subordinada) en la unidad.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_check_cuentascontroladas",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Registra como cuentas controladas de Nómina las cuentas de vacaciones configuradas en los conceptos de pago.",
+    "tablas_principales": [
+      "gen_subsistema",
+      "nom_configuracion_unidad",
+      "nom_concepto_vacaciones",
+      "nom_conceptos_pago",
+      "CuentasControladas",
+      "con_subsistemacta",
+      "nom_retenciones_unidad",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_check_ejec_gastos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Simula la contabilización del documento y detecta combinaciones cuenta-centro-subelemento que excederían el presupuesto planificado.",
+    "tablas_principales": [
+      "nom_AsientosTmp",
+      "con_periodo",
+      "nom_documento",
+      "nom_configuracion_unidad",
+      "nom_conceptos_pago",
+      "nom_operaciones",
+      "nom_valor_acumulado",
+      "nom_base_tiempo",
+      "nom_concepto_vacaciones",
+      "nom_concepto_eledebito",
+      "nom_concepto_otracuentadeb",
+      "nom_documento_detalle_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_check_fg_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Indica si una retención ya fue liquidada vía finanzas (obligación de aporte) para un trabajador y moneda.",
+    "tablas_principales": [
+      "nom_documento_fin_documentos",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_retencion",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_check_personalizacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea automáticamente las tarjetas bancarias faltantes por moneda para trabajadores con pagos en documentos confirmados.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_trabajador",
+      "nom_trabajador_tarjeta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_check_trab_repetidos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detecta trabajadores duplicados (mismo trabajador, concepto, centro y puesto) dentro del período de pago activo.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_checkcodes",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Valida la consecutividad del código del documento respecto al anterior del mismo tipo en el año (tipos 1, 2, 3, 5, 6).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_configuracion_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_checkcodesadjust",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Valida la consecutividad del código para documentos de ajuste de recepción (tipos 10, 11, 13).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_configuracion_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_checksobrejecucion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Bloquea la confirmación del documento si la simulación de gastos detecta sobre-ejecución presupuestaria.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.nom_checkunterminatedoperations",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Valida la integridad del documento: los totales de la línea deben coincidir con el resumen de bonificaciones, CA, vacaciones e impuestos.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_resume_bonificaciones",
+      "gen_trabajador",
+      "nom_resume_canormales",
+      "nom_resume_vacaciones",
+      "nom_conceptos_pago",
+      "nom_resume_ImpSalariales",
+      "nom_resume_retenciones",
+      "nom_concepto_otracuentadeb",
+      "nom_concepto_eledebito",
+      "cos_aperturasub"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cnv_Import_trabajadores",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Importa trabajadores desde las tablas del conversor (sistema anterior) con sus retenciones programadas y tarjetas.",
+    "tablas_principales": [
+      "nom_cnv_cod_tra",
+      "nom_cnv_progretencion",
+      "nom_configuracion_unidad",
+      "SinwTrab_cursor",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "nom_cnv_cod_area",
+      "nom_cnv_ctagasto",
+      "nom_documento_detalle_subvacaciones",
+      "nom_cnv_mae_ret",
+      "RetTrabajador_cursor",
+      "nom_cnv_cod_ret"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cnv_del_Importtrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina de la unidad los datos importados por el conversor (retenciones, vacaciones y fichas de nómina de trabajadores).",
+    "tablas_principales": [
+      "nom_trabajador_retencion",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_documento_detalle_subvacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cnv_getctacentro",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Resuelve los ids de cuenta y centro de costo de Versat a partir de sus claves.",
+    "tablas_principales": [
+      "con_cuenta",
+      "cos_centro"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cnv_proponerareas",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Propone el área de Versat correspondiente a cada código de área del sistema anterior.",
+    "tablas_principales": [
+      "nom_cnv_cod_area",
+      "GETAREASINW_CURSOR",
+      "gen_area"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cnv_proponerctas",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Propone la cuenta y centro de costo de Versat para cada cuenta del sistema anterior (separa clave de cuenta y de centro).",
+    "tablas_principales": [
+      "con_clasificador",
+      "gen_mascara",
+      "nom_cnv_ctagasto",
+      "GETCTASINW_CURSOR"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cnv_trabret",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Cruza las retenciones del conversor con las de Versat para la migración de datos.",
+    "tablas_principales": [
+      "nom_cnv_mae_ret",
+      "nom_cnv_cod_ret",
+      "nom_retenciones",
+      "nom_retenciones_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_A_activar30p",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los colaboradores pendientes de activar (movimiento tipo 4) para el envío al banco, excluyendo los ya activados.",
+    "tablas_principales": [
+      "nom_Trab_acciones",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_actividad",
+      "nom_trabajador_tarjeta",
+      "nom_cod_tipid",
+      "nom_trab_activados"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_A_aperturar",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los colaboradores pendientes de apertura de cuenta (movimiento tipo 1) con datos del trabajador y suplementarios.",
+    "tablas_principales": [
+      "nom_colab_suplementarios",
+      "nom_Trab_acciones",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_actividad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_A_cancelar30p",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detecta colaboradores con baja por indisciplina de más de 120 días para cancelarles la activación bancaria.",
+    "tablas_principales": [
+      "nom_motivosmov",
+      "nom_trabajadores",
+      "nom_trab_baja",
+      "gen_trabajador",
+      "nom_tipo_actividad",
+      "gen_area",
+      "orden",
+      "nom_Trab_acciones",
+      "nom_tipo_movimiento",
+      "nom_trabajador_tarjeta",
+      "nom_cod_tipid"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_A_modificar",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los colaboradores con modificaciones pendientes (movimiento tipo 2) para el envío al banco, con datos de suplementarios.",
+    "tablas_principales": [
+      "nom_colab_suplementarios",
+      "nom_Trab_acciones",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_actividad",
+      "nom_trabajador_tarjeta",
+      "nom_cod_tipid"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_Bajas",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporta las bajas de colaboradores en un rango de fechas con motivo y actividad.",
+    "tablas_principales": [
+      "nom_trabajadores",
+      "nom_trab_baja",
+      "gen_trabajador",
+      "nom_motivosmov",
+      "nom_tipo_actividad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_DesertoresNoAjust",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detecta desertores (baja por motivos 7/8) con pagos a cobrar en cero no ajustados en documentos de misión.",
+    "tablas_principales": [
+      "nom_trab_baja",
+      "nom_documento_detalle_pago",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "nom_tipo_actividad",
+      "gen_area",
+      "nom_documento",
+      "nom_dt_carga"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_apertura_rechazada",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las aperturas de cuenta rechazadas por el banco (acción 4 del movimiento tipo 1).",
+    "tablas_principales": [
+      "nom_colab_suplementarios",
+      "nom_Trab_acciones",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_actividad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_historia",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Muestra el historial de movimientos enviados al banco de un colaborador, ordenado por número de envío.",
+    "tablas_principales": [
+      "nom_tipo_movimiento",
+      "gen_trabajador",
+      "nom_trab_acciones_historico"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_indisciplinas_Pendientes",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista indisciplinas (tipo 8) con más de 120 días pendientes de procesar.",
+    "tablas_principales": [
+      "nom_trabajadores",
+      "nom_trab_baja",
+      "gen_trabajador",
+      "nom_motivosmov",
+      "nom_tipo_actividad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_pendienteRespuest_cancelar30p",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera el fichero de cancelaciones pendientes de respuesta del banco con códigos de cancelación por tipo de movimiento.",
+    "tablas_principales": [
+      "nom_Trab_acciones",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_actividad",
+      "nom_tipo_movimiento",
+      "nom_trabajador_tarjeta",
+      "nom_cod_tipid"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_pendiente_Respuesta_activ",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las activaciones pendientes de respuesta del banco (movimiento tipo 4, acción 2).",
+    "tablas_principales": [
+      "nom_Trab_acciones",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_actividad",
+      "nom_trabajador_tarjeta",
+      "nom_cod_tipid",
+      "nom_trab_activados"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_pendiente_Respuesta_apertura",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las aperturas pendientes de respuesta del banco (movimiento tipo 1, acción 2).",
+    "tablas_principales": [
+      "nom_colab_suplementarios",
+      "nom_Trab_acciones",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_actividad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_colab_pendiente_Respuesta_modif",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las modificaciones pendientes de respuesta del banco (movimiento tipo 2, acción 2).",
+    "tablas_principales": [
+      "nom_colab_suplementarios",
+      "nom_Trab_acciones",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_actividad",
+      "nom_trabajador_tarjeta",
+      "nom_cod_tipid"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_contabilizar_imp_emp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera los asientos primarios de los impuestos empresariales (aportes) de un documento en un rango de fechas.",
+    "tablas_principales": [
+      "nom_AsientosTmp",
+      "nom_documento",
+      "nom_configuracion_unidad",
+      "nom_conceptos_pago",
+      "nom_operaciones",
+      "nom_valor_acumulado",
+      "nom_base_tiempo",
+      "nom_concepto_vacaciones",
+      "nom_concepto_eledebito",
+      "nom_concepto_otracuentadeb",
+      "nom_documento_detalle_pago",
+      "nom_Concepto_ImpEmpresariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cta_anal_unidad",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Resuelve la cuenta analizada por unidad/misión para contabilizar operaciones entre dependencias.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_anexo",
+      "con_apertura",
+      "con_aperturasubordinada",
+      "gen_unidadcontable",
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_elementodescon"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cta_analtrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Resuelve la cuenta analizada por trabajador para el crédito de una retención; la crea si no existe.",
+    "tablas_principales": [
+      "con_apertura",
+      "con_aperturasubordinada",
+      "con_cuenta",
+      "con_cuentaanal",
+      "con_elementotrabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_cta_insertanaltrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea la cuenta analizada por trabajador (clave + código del trabajador) y su vínculo en con_cuentaanal.",
+    "tablas_principales": [
+      "con_cuenta",
+      "gen_trabajador",
+      "con_cuentaanal",
+      "con_elementotrabajador",
+      "con_apertura",
+      "gen_mascara"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_deactivate_trabajador",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Desactiva un trabajador (activo=0) y limpia su número de orden de impresión.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_trabajadores"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_AdjustDetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina las líneas de ajuste de pago vinculadas a una línea ajustada en un documento.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_AdjustRetDetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un ajuste de retención por su línea de ajuste/descarga.",
+    "tablas_principales": [
+      "nom_documento_ajuste_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_AdjustVacDetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un ajuste de vacaciones de un trabajador en un documento.",
+    "tablas_principales": [
+      "nom_documento_ajustevacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_PrgRetenciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un programa de retenciones.",
+    "tablas_principales": [
+      "nom_prgretenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_Trab_acciones",
+    "tipo": "trigger",
+    "modulo": "nom",
+    "descripcion": "Registra en el histórico o en borradas las acciones de colaboradores eliminadas, con usuario y equipo.",
+    "tablas_principales": [
+      "nom_trab_acciones_historico",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_configuracion_unidad",
+      "nom_trab_acciones_borradas",
+      "nom_Trab_acciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_bonificacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina una bonificación del catálogo.",
+    "tablas_principales": [
+      "nom_bonificaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_canormal",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina una condición anormal del catálogo.",
+    "tablas_principales": [
+      "nom_canormales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_categoriaocp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina una categoría ocupacional (OCP).",
+    "tablas_principales": [
+      "nom_categoria_ocp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_conceptoajuste",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un concepto de ajuste de vacaciones.",
+    "tablas_principales": [
+      "nom_concepto_ajustevacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_conceptospago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un concepto de pago y refresca las cuentas controladas de la unidad.",
+    "tablas_principales": [
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_descargadetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina una línea de descarga de retenciones.",
+    "tablas_principales": [
+      "nom_documento_descarga_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_descargadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un documento de descarga si no está confirmado.",
+    "tablas_principales": [
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_descuentos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un descuento del catálogo.",
+    "tablas_principales": [
+      "nom_descuentos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_docajuste",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un documento de ajuste si no está confirmado.",
+    "tablas_principales": [
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_impempresarial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un impuesto empresarial del catálogo.",
+    "tablas_principales": [
+      "nom_impuestos_empresariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_impsalarial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un impuesto salarial del catálogo.",
+    "tablas_principales": [
+      "nom_impuestos_salariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_lineaprenominadetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina una línea del detalle de pago de una pre-nómina.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_nominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un documento de nómina en edición, bloqueando si sus líneas alimentan vacaciones posteriores o base imponible de impuestos.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "nom_documento_subdetalle_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_pagodetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina una línea de pago si no alimenta vacaciones posteriores ni base imponible de impuestos.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_conceptos_pago",
+      "nom_documento_subdetalle_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_penalizaciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina una penalización del catálogo.",
+    "tablas_principales": [
+      "nom_penalizaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_periodospago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un período de pago.",
+    "tablas_principales": [
+      "nom_periodopago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_prenominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un documento de pre-nómina.",
+    "tablas_principales": [
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_puestostrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un puesto de trabajo.",
+    "tablas_principales": [
+      "nom_puestos_trb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_retencion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina una retención del catálogo y refresca las cuentas controladas.",
+    "tablas_principales": [
+      "nom_retenciones_unidad",
+      "nom_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_del_tipoactividad",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un tipo de actividad.",
+    "tablas_principales": [
+      "nom_tipo_actividad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_deleteHistoriaDoc",
+    "tipo": "trigger",
+    "modulo": "nom",
+    "descripcion": "Al borrar líneas de pago ajustadas, limpia su historia y devuelve a edición el documento ajustado si ya no tiene ajustes.",
+    "tablas_principales": [
+      "nom_historia",
+      "nom_documento_detalle_pago",
+      "crdocs_ajustados",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_delete_mov",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina un movimiento de personal; si era un alta, elimina también la ficha general del trabajador.",
+    "tablas_principales": [
+      "nom_movimientos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_deleteimpsalfromdoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina los impuestos salariales de una línea de pago y recalcula su total de impuestos.",
+    "tablas_principales": [
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_subdetalle_impsalarial",
+      "nom_documento_ImpSalariales",
+      "nom_documento_detalle_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_deleteretencionesfromdoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Elimina todas las retenciones de un documento y pone en cero sus totales por línea.",
+    "tablas_principales": [
+      "nom_documento_detalle_retencion",
+      "nom_documento_detalle_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_doc_detallepago_vw",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Vista central del detalle de pago: calcula horas, devengado y pagado por línea y enriquece con trabajador, puesto, cuentas y concepto.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_conceptos_pago",
+      "con_cuenta",
+      "nom_base_tiempo",
+      "gen_trabajador",
+      "nom_tipo_actividad",
+      "gen_area",
+      "nom_operaciones",
+      "con_cuentanat",
+      "nom_concepto_otracuentadeb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_doc_typescounter",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Cuenta documentos por tipo y estado (edición/confirmado) en un rango de fechas.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_tipo_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_docs_ajuste_ret",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Lista los documentos que tienen ajustes de retenciones.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_ajuste_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_docs_descarga_ret",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Lista los documentos que tienen descargas de retenciones.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_descarga_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_documento_Bonificaciones",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Calcula el importe de cada bonificación aplicada según su base de valor (importe, porciento, proporcional o con tope).",
+    "tablas_principales": [
+      "nom_documento_detalle_bonificacion",
+      "nom_bonificaciones",
+      "nom_base_valor",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_documento",
+      "nom_aplicabon"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_documento_CAnormales",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Calcula el importe de cada condición anormal (cantidad × tarifa) por línea de pago.",
+    "tablas_principales": [
+      "nom_documento_detalle_canormales",
+      "nom_canormales",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_documento_ImpEmpresariales",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Calcula el importe de cada impuesto empresarial por línea según su destino (devengado, acumulado o combinación).",
+    "tablas_principales": [
+      "nom_documento_detalle_impempresarial",
+      "nom_documento_detalle_pago",
+      "nom_destinoimpuesto",
+      "nom_impuestos_empresariales",
+      "nom_impuestos_empresariales_unidad",
+      "nom_conceptos_pago",
+      "nom_trabajadores",
+      "nom_documento",
+      "nom_concepto_otracuentadeb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_documento_ImpSalariales",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Calcula por línea la base imponible y el impuesto salarial a descontar según el tipo de base (1 o 2) y tipo de cálculo.",
+    "tablas_principales": [
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_subdetalle_impsalarial",
+      "nom_documento_detalle_pago",
+      "nom_impuestos_salariales",
+      "nom_documento",
+      "con_cuenta",
+      "nom_documento_detalle_rango_ImpSalariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_documento_Retenciones",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Muestra las retenciones aplicadas por línea de pago con cuenta, descripción e importes en moneda original y contable.",
+    "tablas_principales": [
+      "nom_documento_detalle_retencion",
+      "nom_retenciones",
+      "con_cuenta",
+      "nom_documento_detalle_pago",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_documento_descuentos",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Calcula el importe de cada descuento aplicado (cantidad × tarifa × porciento / 100).",
+    "tablas_principales": [
+      "nom_documento_detalle_descuentos",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_descuentos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_documento_detalle_rango_ImpSalariales",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Suma por línea e impuesto los importes del cálculo por rangos de impuestos salariales.",
+    "tablas_principales": [
+      "nom_documento_subdetalle_rangos_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_documento_penalizacion",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Calcula el importe de cada penalización aplicada (valor × valor aplicado / 100).",
+    "tablas_principales": [
+      "nom_penalizaciones",
+      "nom_documento_detalle_penalizacion",
+      "nom_base_valor",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_aplicapen"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_dup_nominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Duplica un documento de nómina completo (cabecera, líneas y todos sus detalles) en un documento nuevo.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago",
+      "nom_configuracion_unidad",
+      "nom_documento",
+      "detalleidlineadocumento_cursor",
+      "nom_documento_detalle_bonificacion",
+      "nom_documento_detalle_canormales",
+      "nom_documento_detalle_penalizacion",
+      "nom_documento_detalle_descuentos",
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_detalle_retencion",
+      "nom_documento_detalle_subvacaciones",
+      "nom_documento_detalle_impempresarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_eliminar_asientos_aporte",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Al contabilizar un ajuste (tipo 2), elimina los asientos de aporte generados previamente e indica si había aportes salariales/empresariales.",
+    "tablas_principales": [
+      "nom_config_actividad_especial",
+      "nom_documento",
+      "gen_moneda",
+      "nom_documento_detalle_pago",
+      "nom_documento_fin_documentos",
+      "fin_documento",
+      "fin_regdocum",
+      "fin_obligacion",
+      "fin_concepto",
+      "rsObligAporte",
+      "fin_obligmn",
+      "fin_obligmlc"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_estadooperaciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Concilia saldos por cuenta entre Nómina y Contabilidad para detectar diferencias.",
+    "tablas_principales": [
+      "nom_documento_detalle_subvacaciones",
+      "nom_documento_detalle_retencion",
+      "crs_saldos",
+      "gen_area",
+      "nom_trabajadores",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_retenciones_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_exp_nominas_resumen",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Exporta el resumen de nóminas de la unidad a una fecha, con impuestos especiales y conversión de moneda.",
+    "tablas_principales": [
+      "nom_config_actividad_especial",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "gen_trabajador",
+      "nom_puestos_trb",
+      "impdetailcursor",
+      "gen_Tasacambio",
+      "gen_moneda",
+      "nom_documento_ImpSalariales",
+      "nom_periodopago",
+      "gen_unidadcontable"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_filter_docs",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de nómina con filtro y orden dinámicos (código tratado como texto o número).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "nom_tipo_actividad",
+      "gen_moneda",
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_fix_cmpstate",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Marca como contabilizados (estado 3) los comprobantes de Contabilidad generados desde un documento de nómina.",
+    "tablas_principales": [
+      "nom_asiento",
+      "nom_documento",
+      "con_pase",
+      "con_comprobante",
+      "con_comprobanteoperacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_fixcontab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Fija en 31 la cantidad de comprobantes de contabilización del subsistema Nómina en la unidad (utilidad de reparación).",
+    "tablas_principales": [
+      "gen_subsistema",
+      "con_contabilizacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_generar_asientos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera la contabilización de un documento de nómina: arma los asientos primarios (débitos por concepto, créditos de pago/vacaciones/retenciones/impuestos) y los consolida en nom_asiento.",
+    "tablas_principales": [
+      "nom_AsientosTmp",
+      "nom_documento",
+      "nom_configuracion_unidad",
+      "nom_conceptos_pago",
+      "nom_operaciones",
+      "nom_valor_acumulado",
+      "nom_base_tiempo",
+      "nom_concepto_vacaciones",
+      "nom_concepto_eledebito",
+      "nom_concepto_otracuentadeb",
+      "nom_documento_detalle_pago",
+      "nom_doc_detallepago_vw"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_generar_asientos_descargas",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera los asientos contables de un documento de descarga de retenciones.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_AsientosTmp",
+      "nom_configuracion_unidad",
+      "nom_documento_descarga_retenciones",
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_generar_asientos_doc_ret",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera los asientos contables de un documento de retenciones.",
+    "tablas_principales": [
+      "nom_AsientosTmp",
+      "nom_documento_ajuste_retenciones",
+      "nom_documento_detalle_retencion",
+      "nom_documento",
+      "AjustesRet"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_generar_asientos_doc_vac",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera los asientos contables de un documento de vacaciones.",
+    "tablas_principales": [
+      "nom_AsientosTmp",
+      "nom_documento_ajustevacaciones",
+      "nom_concepto_ajustevacaciones",
+      "AjustesVac"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_generar_asientos_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante de contabilización para documentos en moneda extranjera (maneja tasa anexa e importes en CUC).",
+    "tablas_principales": [
+      "nom_AsientosTmp",
+      "nom_documento",
+      "nom_config_actividad_especial",
+      "nom_conceptos_pago",
+      "nom_operaciones",
+      "nom_valor_acumulado",
+      "nom_base_tiempo",
+      "nom_concepto_vacaciones",
+      "nom_concepto_eledebito",
+      "nom_concepto_otracuentadeb",
+      "nom_documento_detalle_pago",
+      "nom_doc_detallepago_vw"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_generar_asientos_uf",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante de contabilización para la unificación monetaria (usa la cuenta de nóminas configurada).",
+    "tablas_principales": [
+      "nom_AsientosTmp",
+      "nom_documento",
+      "nom_conceptos_pago",
+      "nom_operaciones",
+      "nom_valor_acumulado",
+      "nom_base_tiempo",
+      "nom_concepto_vacaciones",
+      "nom_concepto_eledebito",
+      "nom_concepto_otracuentadeb",
+      "nom_documento_detalle_pago",
+      "nom_doc_detallepago_vw",
+      "nom_documento_detalle_historico"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_generar_newnominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea una nómina nueva copiando las líneas de otro documento (excluye pagos de vacaciones, operación 2).",
+    "tablas_principales": [
+      "nom_doc_detallepago_vw",
+      "nom_configuracion_unidad",
+      "gen_tasacambio",
+      "nom_documento",
+      "detalleidlineadocumento_cursor",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_bonificacion",
+      "nom_documento_detalle_canormales",
+      "nom_documento_detalle_penalizacion",
+      "nom_documento_detalle_descuentos",
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_detalle_subvacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_generar_nominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Convierte una pre-nómina en nómina definitiva copiando todas sus líneas y detalles al documento destino.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_configuracion_unidad",
+      "detalleidlineadocumento_cursor",
+      "nom_documento_detalle_bonificacion",
+      "nom_documento_detalle_canormales",
+      "nom_documento_detalle_penalizacion",
+      "nom_documento_detalle_descuentos",
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_detalle_subvacaciones",
+      "nom_documento_detalle_impempresarial",
+      "nom_idmedida_tiempoentrado"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_generar_prenominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera una pre-nómina (tipo 4) copiando las líneas de un documento origen (excluye pagos de vacaciones).",
+    "tablas_principales": [
+      "nom_doc_detallepago_vw",
+      "nom_documento",
+      "nom_configuracion_unidad",
+      "gen_tasacambio",
+      "detalleidlineadocumento_cursor",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_bonificacion",
+      "nom_documento_detalle_canormales",
+      "nom_documento_detalle_penalizacion",
+      "nom_documento_detalle_descuentos",
+      "nom_documento_detalle_subvacaciones",
+      "nom_documento_detalle_impempresarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_getRetencionesxDesc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula por retención lo ya descontado y lo pendiente de descontar en un período para los trabajadores del filtro.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_retencion",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_getSubMListRet",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las retenciones asignadas a un trabajador.",
+    "tablas_principales": [
+      "nom_retenciones",
+      "nom_trabajador_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_AdjustDetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las líneas de pago ajustadas (origen de ajustes) con filtro dinámico.",
+    "tablas_principales": [
+      "con_cuentanat",
+      "con_cuenta",
+      "nom_tipo_actividad",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_conceptos_pago",
+      "nom_base_tiempo",
+      "gen_trabajador",
+      "gen_area",
+      "nom_operaciones",
+      "cos_centro",
+      "nom_puestos_trb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_AdjustDetailLines",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Muestra el detalle calculado (horas, devengado, pagado) de las líneas de un ajuste de pago.",
+    "tablas_principales": [
+      "nom_base_tiempo",
+      "nom_operaciones",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_conceptos_pago",
+      "con_cuenta",
+      "gen_trabajador",
+      "con_cuentanat",
+      "nom_tipo_actividad",
+      "gen_area",
+      "nom_documento",
+      "cos_centro"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_AdjustDetailLines_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante en moneda extranjera del detalle de líneas de ajuste de pago.",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_tipo_actividad",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_conceptos_pago",
+      "nom_base_tiempo",
+      "gen_trabajador",
+      "gen_area",
+      "nom_operaciones",
+      "con_cuenta",
+      "nom_documento",
+      "con_cuentanat"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_AdjustRetDetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los ajustes de retenciones con filtro dinámico.",
+    "tablas_principales": [
+      "nom_documento_detalle_retencion",
+      "gen_trabajador",
+      "nom_retenciones",
+      "nom_documento_ajuste_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_AdjustRetDetailLines",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Muestra el detalle de las líneas de un ajuste de retención con cuentas y contrapartidas.",
+    "tablas_principales": [
+      "con_cuentanat",
+      "nom_documento",
+      "nom_documento_ajuste_retenciones",
+      "nom_documento_detalle_retencion",
+      "nom_retenciones",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_AdjustVacDetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los ajustes de vacaciones con filtro dinámico.",
+    "tablas_principales": [
+      "nom_documento_ajustevacaciones",
+      "gen_trabajador",
+      "nom_concepto_ajustevacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_AdjustVacDetailLines",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Muestra el detalle de las líneas de un ajuste de vacaciones con cuentas y centros.",
+    "tablas_principales": [
+      "nom_documento_ajustevacaciones",
+      "gen_trabajador",
+      "nom_concepto_ajustevacaciones",
+      "nom_documento",
+      "con_cuentanat",
+      "con_cuenta",
+      "cos_subelementogasto",
+      "cos_centro"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_DocsAjustes",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los documentos de ajuste de nómina (tipo 2) de la unidad y período.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_FechaprocIsSync",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Valida que la fecha de procesamiento sea posterior al inicio del período de pago activo.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_periodopago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_Oblig_adeudos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Determina las obligaciones de adeudo a generar en Finanzas desde un documento (tres fuentes posibles).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_doc_detallepago_vw",
+      "nom_documento_ImpEmpresariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_PagoDistrib",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Distribuye el importe pagado por área y trabajador de un documento (para el pago en efectivo/cajero).",
+    "tablas_principales": [
+      "nom_documento_detalle_pago",
+      "gen_area",
+      "gen_trabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_PreChequeDetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalle de pre-cheque: líneas pendientes de pago por documento de carga con importes y pendientes.",
+    "tablas_principales": [
+      "nom_documento_detalle_carga",
+      "gen_unidadcontable",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "nom_cod_tipid",
+      "nom_documento",
+      "P",
+      "nom_trabajador_tarjeta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_PreChequeDetail_Ucm",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante UCM del detalle de pre-cheque por documento de carga.",
+    "tablas_principales": [
+      "nom_documento_detalle_carga",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "nom_cod_tipid",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_PrgRetenciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los programas de retenciones con filtro dinámico.",
+    "tablas_principales": [
+      "nom_prgretenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepBon",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de bonificaciones aplicadas (detallado o agrupado según tipo).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_bonificacion",
+      "gen_trabajador",
+      "gen_area",
+      "nom_bonificaciones",
+      "nom_base_valor",
+      "nom_aplicabon"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepCAnorm",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de condiciones anormales aplicadas.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_canormales",
+      "gen_area",
+      "gen_trabajador",
+      "nom_canormales",
+      "nom_puestos_trb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepCategoria",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de importes y cantidad de trabajadores por categoría ocupacional.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago",
+      "nom_puestos_trb",
+      "nom_documento",
+      "nom_tipo_actividad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepConcepto",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de pagos por concepto de pago y trabajador.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "gen_trabajador",
+      "gen_area"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepImpEmp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de impuestos empresariales aplicados.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_impempresarial",
+      "gen_area",
+      "gen_trabajador",
+      "nom_impuestos_empresariales",
+      "nom_destinoimpuesto"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepImpSal",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de impuestos salariales calculados y descontados por trabajador.",
+    "tablas_principales": [
+      "nom_documento_detalle_impsalarial",
+      "nom_impuestos_salariales",
+      "con_cuenta",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_area",
+      "gen_trabajador",
+      "nom_documento_subdetalle_impsalarial",
+      "crImpuestosRepetidos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepImpSalNTipo",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de impuestos salariales con desglose por tipo de cálculo.",
+    "tablas_principales": [
+      "nom_documento_subdetalle_rangos_impsalarial",
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_trabajador",
+      "gen_area",
+      "nom_impuestos_salariales",
+      "nom_trabajadores"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepNominas",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte resumen de nóminas por documento y concepto.",
+    "tablas_principales": [
+      "nom_doc_detallepago_vw",
+      "nom_documento",
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepParcialImpSal",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte parcial de impuestos salariales en un rango de fechas por área y trabajador.",
+    "tablas_principales": [
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_subdetalle_impsalarial",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_trabajador",
+      "nom_impuestos_salariales",
+      "gen_area",
+      "ParcialImp",
+      "nom_documento_subdetalle_rangos_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepPendignImpSal",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de impuestos salariales pendientes de descontar (mínimo configurable por rango).",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_config_rango_impuestos",
+      "nom_impuestos_salariales",
+      "nom_config_conceptos_impuestos",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "gen_trabajador",
+      "nom_documento_detalle_impsalarial",
+      "nom_trabajadores",
+      "gen_area",
+      "MultiJobs",
+      "nom_documento_subdetalle_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepRetDesc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de retenciones descontadas por trabajador.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_retencion",
+      "gen_area",
+      "gen_trabajador",
+      "nom_retenciones",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepSubMVac",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte del submayor de vacaciones (tiempo e importe acumulados por trabajador).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "nom_documento_detalle_subvacaciones",
+      "gen_area"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepTiempoTrabajado",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de días trabajados por trabajador en el período activo.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "gen_area",
+      "gen_trabajador",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_RepTrabxConcepto",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte de trabajadores por concepto con días, horas y categoría ocupacional.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "gen_trabajador",
+      "gen_area",
+      "nom_puestos_trb",
+      "nom_categoria_ocp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_SubMRetConSaldoInicial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Submayor de retenciones de un trabajador con saldo inicial y movimientos en el rango.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_periodopago",
+      "nom_conceptos_pago",
+      "nom_documento_detalle_retencion",
+      "nom_tipo_entrada"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_SubMRetSinSaldoInicial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Submayor de retenciones de un trabajador sin saldo inicial (solo movimientos y total descontado).",
+    "tablas_principales": [
+      "nom_documento_detalle_retencion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_periodopago",
+      "nom_conceptos_pago",
+      "nom_tipo_entrada"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_SubMVac",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Submayor de vacaciones de un trabajador con acumulados de tiempo e importe en el rango.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_subvacaciones",
+      "nom_tipo_entrada",
+      "con_cuenta",
+      "nom_documento_ajustevacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_SubMVac_CargaInicial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las cargas iniciales de vacaciones por trabajador con filtro dinámico.",
+    "tablas_principales": [
+      "nom_documento_detalle_subvacaciones",
+      "con_cuenta",
+      "con_cuentanat",
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_TrabajadorDescuentos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los descuentos asignados a trabajadores con tarifa parametrizable.",
+    "tablas_principales": [
+      "nom_descuentos",
+      "nom_trabajador_descuentos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_TrabajadorImpSalarial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los impuestos salariales asignados a trabajadores.",
+    "tablas_principales": [
+      "nom_trabajador_impsalarial",
+      "nom_impuestos_salariales",
+      "con_cuenta",
+      "con_cuentadescrip"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_acred_colaborador",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Muestra las operaciones de acreditación bancaria de un colaborador por moneda.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_carga",
+      "nom_trabajadores",
+      "gen_area",
+      "gen_trabajador",
+      "nom_dt_carga",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "nom_estados"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_acred_pendientes",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las acreditaciones pendientes de pago por moneda y unidad.",
+    "tablas_principales": [
+      "nom_puestos_trb",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_vw_dt_carga"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_attach_state",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Indica qué componentes (bonificación, CA, penalización, descuento, impuesto, retención) tiene asociados una línea de pago.",
+    "tablas_principales": [
+      "nom_documento_detalle_bonificacion",
+      "nom_documento_detalle_canormales",
+      "nom_documento_detalle_penalizacion",
+      "nom_documento_detalle_descuentos",
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_bonificacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista el catálogo de bonificaciones con subelemento de gasto, base y aplicación.",
+    "tablas_principales": [
+      "nom_bonificaciones",
+      "cos_subelementogasto",
+      "cos_elementogasto",
+      "nom_base_valor",
+      "nom_aplicabon"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_canormal",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista el catálogo de condiciones anormales con subelemento de gasto.",
+    "tablas_principales": [
+      "nom_canormales",
+      "cos_subelementogasto",
+      "cos_elementogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_cargo_info",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Devuelve los datos salariales y de concepto de un puesto de trabajo.",
+    "tablas_principales": [
+      "nom_puestos_trb",
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_categoriaocp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las categorías ocupacionales (OCP) con filtro dinámico.",
+    "tablas_principales": [
+      "nom_categoria_ocp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_conceptocontrapartida",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Vista de contrapartidas de Finanzas disponibles para los conceptos de nómina.",
+    "tablas_principales": [
+      "fin_conceptocontrap",
+      "fin_concepto",
+      "fin_tipocontrapartida"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_conceptodocumento",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Vista de conceptos de documentos de Finanzas para vincular con nómina.",
+    "tablas_principales": [
+      "fin_regdocum",
+      "fin_conceptodocum",
+      "fin_concepto"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_conceptoimpemp",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Lista los impuestos empresariales vinculados a cada concepto de pago.",
+    "tablas_principales": [
+      "nom_impuestos_empresariales",
+      "nom_concepto_impemp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_conceptospago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los conceptos de pago con su configuración de débito, vacaciones, obligaciones e impuestos.",
+    "tablas_principales": [
+      "nom_conceptos_pago",
+      "nom_operaciones",
+      "nom_valor_acumulado",
+      "nom_base_tiempo",
+      "nom_concepto_vacaciones",
+      "nom_concepto_eledebito",
+      "nom_concepto_otracuentadeb",
+      "nom_concepto_oblignom"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_config_bon",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Devuelve las bonificaciones configuradas para la actividad del trabajador (propuesta de cálculo).",
+    "tablas_principales": [
+      "nom_config_actividad_bonificacion",
+      "nom_bonificaciones",
+      "nom_trabajador_bonificacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_config_imp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Devuelve los impuestos salariales configurados para la actividad del trabajador.",
+    "tablas_principales": [
+      "nom_config_actividad_imp_salarial",
+      "nom_impuestos_salariales",
+      "nom_config_actividad_especial",
+      "nom_trabajador_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_config_imp_emp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Devuelve los impuestos empresariales configurados para la actividad del trabajador.",
+    "tablas_principales": [
+      "nom_config_actividad_imp_empresarial",
+      "nom_impuestos_empresariales",
+      "nom_trabajador_impempresarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_config_ret",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Devuelve las retenciones configuradas para la actividad del trabajador.",
+    "tablas_principales": [
+      "nom_retenciones",
+      "nom_config_actividad_retencion",
+      "nom_trabajador_retencion",
+      "nom_trabajadorretencion_imp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_conimpemp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista impuestos empresariales por concepto con destino y coeficientes de cálculo.",
+    "tablas_principales": [
+      "nom_concepto_impemp",
+      "nom_destinoimpuesto",
+      "nom_impuestos_empresariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_descarga_detail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista el detalle de líneas de descarga de retenciones con filtro dinámico.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_descarga_retenciones",
+      "nom_documento_detalle_retencion",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "con_cuenta",
+      "nom_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_descarga_detail_rep",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalle de descarga de retenciones de un documento para reporte.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_descarga_retenciones",
+      "nom_documento_detalle_retencion",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "con_cuenta",
+      "nom_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_descarga_doc_simplif",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de descarga/retenciones en vista simplificada.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "gen_moneda",
+      "nom_tipo_actividad",
+      "FGDocCursor",
+      "nom_documento_fin_documentos",
+      "fin_obligmn",
+      "fin_obligmlc"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_descarga_recep",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de recepción/descarga con filtro dinámico.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_descarga_ret_doc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de descarga de retenciones con tipo de documento.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_descuentos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista el catálogo de descuentos con filtro dinámico.",
+    "tablas_principales": [
+      "nom_descuentos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_detalladofg_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalle por trabajador de retenciones liquidadas vía finanzas en moneda extranjera.",
+    "tablas_principales": [
+      "nom_documento_fin_documentos",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_retencion",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_detalle_acreditacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalle de acreditación bancaria por documento de carga (cobrado, liquidado, pendiente).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_doc_detallepago_vw",
+      "nom_dt_carga",
+      "detailcursor"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_detalle_historico",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalle histórico de pagos de un trabajador en los últimos 12 meses (para incrementos salariales).",
+    "tablas_principales": [
+      "nom_config_recepcion",
+      "nom_doc_detallepago_vw",
+      "nom_conceptos_pago",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_tipo_documento",
+      "nom_documento_detalle_historico"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_detalle_impuesto",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Muestra la base imponible y el cálculo de un impuesto salarial en una línea de pago.",
+    "tablas_principales": [
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_subdetalle_impsalarial",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_conceptos_pago",
+      "nom_tipo_documento",
+      "nom_puestos_trb",
+      "gen_trabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_detalle_precheque",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalle de pre-cheque por documento de carga (neto, liquidado, pendiente).",
+    "tablas_principales": [
+      "nom_vw_precheque",
+      "nom_dt_carga"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_detalle_rangos_impuesto",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Muestra el desglose por rangos del cálculo de un impuesto salarial en una línea.",
+    "tablas_principales": [
+      "nom_documento_subdetalle_rangos_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_docajustes",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de ajuste con filtro dinámico.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "nom_tipo_actividad",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_docajustes_simplif",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de ajuste en vista simplificada (código numérico).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "nom_tipo_actividad",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_doccarga",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de carga (tipo 8) con filtro dinámico.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "nom_tipo_actividad",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_doccarga_Ucm",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante UCM del listado de documentos de carga.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "nom_tipo_actividad",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_docnominaUcm",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de nómina para el esquema UCM (misiones).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "nom_tipo_actividad",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_docnominaauto",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de nómina con la misión/unidad de origen (generación automática).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "nom_documento_anexo",
+      "gen_unidadcontable",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_docs",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Listado genérico de documentos de nómina con filtro dinámico.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "nom_tipo_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_fulltrabInfo",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Ficha completa del trabajador: datos generales, puesto, salario, cuentas y componentes asignados.",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "nom_categoria_ocp",
+      "gen_trabajador",
+      "nom_conceptos_pago",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_documento_detalle_subvacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_historico_nomina",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Histórico de pagos de nómina de un trabajador agrupado por documento o período.",
+    "tablas_principales": [
+      "nom_categoria_ocp",
+      "nom_puestos_trb",
+      "nom_tipo_actividad",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_conceptos_pago",
+      "nom_base_tiempo",
+      "gen_trabajador",
+      "gen_area",
+      "nom_operaciones",
+      "nom_documento",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_historico_nomina_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante en moneda extranjera del histórico de pagos del trabajador.",
+    "tablas_principales": [
+      "nom_categoria_ocp",
+      "nom_puestos_trb",
+      "nom_tipo_actividad",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_conceptos_pago",
+      "nom_base_tiempo",
+      "gen_trabajador",
+      "gen_area",
+      "nom_operaciones",
+      "nom_documento",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_impempresarial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los impuestos empresariales configurados para la unidad con sus cuentas.",
+    "tablas_principales": [
+      "nom_impuestos_empresariales",
+      "nom_impuestos_empresariales_unidad",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "cos_subelementogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_impsalarial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista el catálogo de impuestos salariales con cuenta y descripción.",
+    "tablas_principales": [
+      "con_cuenta",
+      "nom_impuestos_salariales",
+      "con_cuentadescrip"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_intervalofecha",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula el primer y último día del mes de una fecha dada.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.nom_get_listado_fin_mision",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista trabajadores con baja para fin de misión en un rango de fechas.",
+    "tablas_principales": [
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "nom_trab_baja",
+      "nom_motivosmov",
+      "nom_tipo_actividad",
+      "nom_config_recepcion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "nom_operaciones",
+      "nom_documento_detalle_historico"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_listado_unificacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista trabajadores con pagos pendientes de unificar monetariamente por actividad y moneda.",
+    "tablas_principales": [
+      "nom_vw_acreditacion",
+      "nom_trabajador_tarjeta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_monedas_state",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las denominaciones de billetes/monedas activas para el desglose de efectivo.",
+    "tablas_principales": [
+      "gen_monedas",
+      "nom_monedas_activa_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_nomConcepto",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los conceptos de pago usados en documentos de un período (opcionalmente solo confirmados).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_nomina_simplificada",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de nómina en vista simplificada.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "gen_moneda",
+      "nom_tipo_actividad",
+      "nom_config_actividad_conceptopago",
+      "nom_conceptos_pago",
+      "nom_operaciones",
+      "nom_base_tiempo",
+      "gen_tasacambio",
+      "NominaDocCursor",
+      "nom_documento_fin_documentos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_nominadetail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalle calculado de líneas de nómina (horas, devengado, pagado) con filtro dinámico.",
+    "tablas_principales": [
+      "nom_categoria_ocp",
+      "nom_puestos_trb",
+      "nom_tipo_actividad",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_conceptos_pago",
+      "nom_base_tiempo",
+      "gen_trabajador",
+      "gen_area",
+      "nom_operaciones",
+      "con_cuenta",
+      "nom_centro_Trabajo"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_nominadetail_forprint",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalle de nómina formateado para impresión (nominilla).",
+    "tablas_principales": [
+      "nom_categoria_ocp",
+      "nom_puestos_trb",
+      "nom_tipo_actividad",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_conceptos_pago",
+      "nom_base_tiempo",
+      "gen_trabajador",
+      "gen_area",
+      "nom_operaciones",
+      "con_cuenta",
+      "con_cuentanat"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_nominadetail_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalle de nómina en moneda extranjera para un documento.",
+    "tablas_principales": [
+      "nom_categoria_ocp",
+      "nom_puestos_trb",
+      "nom_tipo_actividad",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_conceptos_pago",
+      "nom_base_tiempo",
+      "gen_trabajador",
+      "gen_area",
+      "nom_operaciones",
+      "con_cuenta",
+      "con_cuentanat"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_nominadetail_simplificado",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalle de nómina en vista simplificada para un documento.",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_tipo_actividad",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "nom_conceptos_pago",
+      "nom_base_tiempo",
+      "gen_trabajador",
+      "gen_area",
+      "nom_operaciones",
+      "con_cuenta",
+      "nom_puestos_trb",
+      "con_cuentanat"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_nominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de nómina (tipo 1) con filtro dinámico.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "nom_tipo_actividad",
+      "gen_moneda",
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_ocup_simplificado",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista puestos de trabajo en vista simplificada.",
+    "tablas_principales": [
+      "nom_puestos_trb",
+      "nom_categoria_ocp",
+      "nom_base_tiempo",
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_pagos_colaborador",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los pagos de un colaborador por moneda.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_carga",
+      "nom_dt_carga",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "nom_documento_detalle_pago",
+      "gen_area",
+      "nom_conceptos_pago",
+      "pagoscursor"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_penalizaciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista el catálogo de penalizaciones con filtro dinámico.",
+    "tablas_principales": [
+      "nom_penalizaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_periodospago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los períodos de pago con su programa de retenciones y marca el período activo.",
+    "tablas_principales": [
+      "nom_periodopago",
+      "nom_prgretenciones",
+      "nom_configuracion_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_personalizacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista trabajadores con pagos confirmados para personalizar (asignar) sus tarjetas bancarias.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_trabajador",
+      "nom_trabajador_tarjeta",
+      "nom_trabajadores",
+      "gen_area",
+      "gen_unidadcontable",
+      "nom_cod_tipid",
+      "con_cuenta",
+      "cos_centro",
+      "nom_tipo_actividad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_porciento_en_cuba",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula el porciento del impuesto especial aplicable en Cuba por trabajador y documento.",
+    "tablas_principales": [
+      "nom_config_actividad_especial",
+      "nom_documento_detalle_impsalarial",
+      "nom_impuestos_salariales",
+      "con_cuenta",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_trabajador",
+      "crImpEspec",
+      "gen_Tasacambio",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_porcientoxdocs",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalla por documento el impuesto calculado en moneda original para un trabajador.",
+    "tablas_principales": [
+      "nom_config_actividad_especial",
+      "nom_documento_detalle_impsalarial",
+      "nom_impuestos_salariales",
+      "con_cuenta",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_trabajador",
+      "gen_moneda",
+      "crImpEspec",
+      "gen_Tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_prenominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista documentos de pre-nómina (tipo 4) con filtro dinámico.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_periodopago",
+      "nom_estados",
+      "gen_moneda",
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_programado_trabajadorretencion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Muestra lo programado vs descontado de una retención de un trabajador en un programa.",
+    "tablas_principales": [
+      "nom_trabajador_retencion",
+      "nom_trabajadorretencion_imp",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "nom_retenciones",
+      "gen_area"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_puestostrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los puestos de trabajo con salario, categoría y concepto.",
+    "tablas_principales": [
+      "nom_puestos_trb",
+      "nom_categoria_ocp",
+      "nom_base_tiempo",
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_puestostrabCAnormal",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las condiciones anormales asociadas a puestos de trabajo.",
+    "tablas_principales": [
+      "nom_puestostrb_canormales",
+      "nom_canormales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_rep_Cajero",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte para el cajero: importes a pagar en efectivo por trabajador y moneda.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "nom_cod_tipid",
+      "nom_trabajador_tarjeta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_rep_SNC",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporte del Sistema Nacional de Contabilidad (SNC) de la nómina por área o año-mes.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "gen_trabajador",
+      "gen_area"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_rep_Slip",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera el comprobante de pago (slip/nominilla) por trabajador.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "gen_trabajador",
+      "gen_area",
+      "nom_trabajadores",
+      "crSlipNomina",
+      "nom_documento_detalle_subvacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_rep_SlipApmpliado",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante ampliada del comprobante de pago con doble filtro.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "gen_trabajador",
+      "gen_area",
+      "nom_trabajadores",
+      "nom_documento_detalle_subvacaciones",
+      "sn"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_resumen_asientos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Resume los asientos generados de un documento por cuenta, centro y subelemento, con totales debe/haber.",
+    "tablas_principales": [
+      "nom_asiento",
+      "con_cuenta",
+      "con_cuentanat",
+      "nom_asiento_gasto",
+      "cos_centro",
+      "cos_subelementogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_resumen_recepcion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Resume por trabajador lo cobrado y retenido en recepciones de operaciones entre dependencias.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_trabajador",
+      "gen_moneda",
+      "nom_documento_anexo",
+      "gen_unidadcontable",
+      "nom_trabajador_tarjeta",
+      "nom_documento_detalle_carga"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_resumenfg_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Resume por trabajador las retenciones liquidadas vía finanzas en moneda extranjera.",
+    "tablas_principales": [
+      "nom_documento_fin_documentos",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_retencion",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_ret_oblig",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las retenciones que generan obligaciones, con cuenta y tipo.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.nom_get_retencion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las retenciones configuradas en la unidad (todas o solo activas).",
+    "tablas_principales": [
+      "nom_retenciones",
+      "nom_retenciones_unidad",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "nom_tipo_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_retencion_doc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las retenciones disponibles para aplicar en un documento.",
+    "tablas_principales": [
+      "nom_retenciones",
+      "nom_retenciones_unidad",
+      "nom_tipo_retencion",
+      "nom_documento",
+      "ret_cursor",
+      "nom_retenciones_unidad_ctamoneda",
+      "con_cuentadescrip",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_retencionesxdescargar",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las retenciones pendientes de descargar por moneda.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "gen_unidadcontable",
+      "nom_retenciones",
+      "nom_documento_detalle_retencion",
+      "con_cuenta",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "con_cuentanat",
+      "nom_docs_descarga_ret",
+      "nom_docs_ajuste_ret"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_rows_detail",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Vincula las entradas de acumulación de vacaciones (tipos 1 y 2) de cada línea de pago.",
+    "tablas_principales": [
+      "nom_documento_detalle_subvacaciones",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_rows_detail_prenomina",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante para pre-nómina del vínculo de entradas de vacaciones por línea.",
+    "tablas_principales": [
+      "nom_documento_detalle_subvacaciones",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_sobre_ejecucion_gastos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Muestra el detalle de las combinaciones cuenta-centro-subelemento con sobre-ejecución presupuestaria.",
+    "tablas_principales": [
+      "nom_documento",
+      "con_cuenta",
+      "cos_centro",
+      "cos_subelementogasto"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_submayor_retenciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Submayor contable de retenciones por cuenta, retención y trabajador hasta una fecha.",
+    "tablas_principales": [
+      "nom_retenciones",
+      "nom_documento_detalle_retencion",
+      "con_cuenta",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "con_cuentanat",
+      "SubmayorRetencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_submfg_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Submayor de retenciones de un trabajador en moneda extranjera.",
+    "tablas_principales": [
+      "nom_documento_detalle_retencion",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "gen_moneda",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_documento_fin_documentos",
+      "nom_documento_descarga_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_tarifa_pago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Recalcula la tarifa salarial de una línea de pago a partir de su salario básico y fondo de tiempo.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_tipoactividad",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los tipos de actividad de la unidad con su moneda.",
+    "tablas_principales": [
+      "nom_tipo_actividad",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabInfo",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Ficha resumida del trabajador para selección en documentos (puesto, salario, área, centro).",
+    "tablas_principales": [
+      "cos_centro",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador",
+      "nom_conceptos_pago",
+      "ti",
+      "nom_trabajador_tarjeta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trab_progretenciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las retenciones con programa asignadas a trabajadores.",
+    "tablas_principales": [
+      "nom_retenciones",
+      "nom_trabajador_retencion",
+      "nom_trabajadores",
+      "gen_area",
+      "gen_unidadcontable",
+      "nom_retenciones_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trab_repetidos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporta los trabajadores duplicados en el período de pago activo (mismo trabajador, concepto, centro y puesto).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_pago",
+      "gen_trabajador",
+      "nom_conceptos_pago",
+      "nom_puestos_trb",
+      "cos_centro"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabajadorPenalizacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las penalizaciones asignadas a trabajadores.",
+    "tablas_principales": [
+      "nom_trabajador_penalizacion",
+      "nom_base_valor",
+      "nom_penalizaciones",
+      "nom_aplicapen"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabajadorbonificacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las bonificaciones asignadas a trabajadores.",
+    "tablas_principales": [
+      "nom_trabajador_bonificacion",
+      "nom_bonificaciones",
+      "nom_base_valor",
+      "nom_aplicabon"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabajadores",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Listado principal de trabajadores con puesto, salario, área, centro, contrato y actividad.",
+    "tablas_principales": [
+      "gen_unidadcontable",
+      "gen_area",
+      "cos_centro",
+      "nom_trabajadores",
+      "nom_tipo_contrato",
+      "nom_tipo_actividad",
+      "nom_puestos_trb",
+      "gen_trabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabajadores_precheque",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista trabajadores con pagos pendientes para generar el pre-cheque por unidad de origen.",
+    "tablas_principales": [
+      "gen_unidadcontable",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_trabajador",
+      "nom_documento_anexo",
+      "nom_conceptos_pago",
+      "nom_dt_carga",
+      "nom_trabajador_tarjeta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabajadores_sinIncidencias",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detecta trabajadores sin movimientos reportados para los conceptos indicados.",
+    "tablas_principales": [
+      "nom_trabajadores",
+      "gen_trabajador",
+      "gen_area",
+      "nom_puestos_trb",
+      "nom_configuracion_unidad",
+      "nom_conceptos_pago",
+      "para",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "Pagos_Trabajadores"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabajadorretencion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula las retenciones a aplicar a un trabajador en el período: programa, descontado en mes/período/fecha y propuesto sin exceder el devengado.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_periodopago",
+      "nom_retenciones",
+      "nom_trabajador_retencion",
+      "nom_trabajadores",
+      "gen_area",
+      "gen_unidadcontable",
+      "nom_retenciones_unidad",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "crs_TrabRetencionTmp",
+      "nom_trabajadorretencion_imp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabajadorretencion_adescontar",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista por unidad y programa las retenciones con importe a descontar por trabajador.",
+    "tablas_principales": [
+      "nom_trabajador_retencion",
+      "nom_trabajadorretencion_imp",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "nom_retenciones",
+      "gen_area"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabajadorretencion_asociadas",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las retenciones asociadas a un conjunto de trabajadores para un programa.",
+    "tablas_principales": [
+      "nom_trabajador_retencion",
+      "nom_trabajadorretencion_imp",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "nom_retenciones",
+      "gen_area"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabajadorretencion_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante en moneda extranjera del cálculo de retenciones a aplicar al trabajador.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_periodopago",
+      "nom_config_actividad_especial",
+      "nom_trabajadores",
+      "nom_puestos_trb",
+      "nom_documento_detalle_retencion",
+      "crs_ret",
+      "gen_tasacambio",
+      "nom_retenciones",
+      "nom_trabajador_retencion",
+      "gen_area",
+      "gen_unidadcontable"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_trabajadorretencionprg",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula las retenciones a aplicar a un trabajador para un programa específico.",
+    "tablas_principales": [
+      "nom_retenciones",
+      "nom_trabajador_retencion",
+      "nom_trabajadores",
+      "gen_area",
+      "gen_unidadcontable",
+      "nom_retenciones_unidad",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "crs_TrabRetencionTmp",
+      "nom_trabajadorretencion_imp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_unconfirmed_docs",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los documentos sin confirmar que involucran a un trabajador en la unidad.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_tipo_documento",
+      "unconfirmed_docs",
+      "nom_documento_detalle_pago",
+      "nom_documento_ajustevacaciones",
+      "nom_documento_descarga_retenciones",
+      "nom_documento_detalle_retencion",
+      "nom_documento_ajuste_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_get_unterminatedoperations",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporta las líneas con operaciones sin terminar (totales que no cuadran con sus resúmenes).",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_resume_bonificaciones",
+      "gen_trabajador",
+      "nom_conceptos_pago",
+      "nom_resume_canormales",
+      "nom_resume_vacaciones",
+      "nom_resume_ImpSalariales",
+      "nom_resume_retenciones",
+      "nom_concepto_otracuentadeb",
+      "nom_concepto_eledebito",
+      "cos_aperturasub"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_getretencionestoapply",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Determina las retenciones a aplicar a un trabajador según el modo (automático/manual) y el salario devengado.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_periodopago",
+      "nom_retenciones",
+      "nom_trabajador_retencion",
+      "nom_trabajadores",
+      "gen_area",
+      "gen_unidadcontable",
+      "nom_retenciones_unidad",
+      "con_cuenta",
+      "con_cuentadescrip",
+      "crs_TrabRetencionTmp",
+      "nom_trabajadorretencion_imp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_guardar_retencion_trabajador",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Asigna una retención a un trabajador con su valor programado para el período activo.",
+    "tablas_principales": [
+      "nom_trabajador_retencion",
+      "nom_prgretenciones",
+      "nom_trabajadorretencion_imp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_historia_operac_banco",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista los envíos al banco realizados en un rango de fechas por tipo de movimiento.",
+    "tablas_principales": [
+      "nom_tipo_movimiento",
+      "nom_trab_acciones_historico"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_historia_operac_bancoNroEnvio",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Detalla los trabajadores incluidos en un número de envío al banco.",
+    "tablas_principales": [
+      "nom_tipo_movimiento",
+      "nom_trab_acciones_historico",
+      "gen_trabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_imp_Tarjeta",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Importa/actualiza el número de tarjeta bancaria de un trabajador por código y moneda.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "gen_moneda",
+      "nom_trabajador_tarjeta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_imp_cierre",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Importa el cierre de movimientos de colaboradores (altas, bajas, modificaciones) con consecutivos por unidad.",
+    "tablas_principales": [
+      "nom_tipo_mov_unidad_consecutivos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_imp_colaborador",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Importa un colaborador (alta) con sus datos, puesto, actividad y suplementarios.",
+    "tablas_principales": [
+      "gen_area",
+      "nom_centro_Trabajo",
+      "nom_configuracion_unidad",
+      "gen_trabajador",
+      "nom_trabajadores"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_imp_colaborador_Modif",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Importa la modificación de datos de un colaborador existente.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_centro_Trabajo",
+      "nom_suplementarios"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_imp_puestostrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Importa un puesto de trabajo resolviendo categoría, concepto de pago y base de tiempo por descripción.",
+    "tablas_principales": [
+      "nom_conceptos_pago",
+      "nom_base_tiempo",
+      "nom_categoria_ocp",
+      "nom_puestos_trb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_imp_retencion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Importa una retención para un trabajador identificado por su CI, con conversión de moneda.",
+    "tablas_principales": [
+      "nom_retenciones",
+      "nom_retenciones_unidad",
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_moneda",
+      "gen_tasacambio",
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_imp_trabajador",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Importa un trabajador desde datos externos (completa código con ceros, resuelve área, contrato y actividad).",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "gen_areacuentacentro",
+      "con_areacuenta",
+      "cos_areacentro",
+      "nom_tipo_actividad",
+      "nom_configuracion_unidad",
+      "nom_tipo_contrato",
+      "nom_puestos_trb",
+      "nom_config_actividad_especial",
+      "nom_trabajador_impsalarial"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_iniciar_procesamiento",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Inicia el procesamiento de nómina en la unidad: valida configuración y períodos, fija fecha de procesamiento y período activo.",
+    "tablas_principales": [
+      "gen_subsistema",
+      "con_periodo",
+      "nom_configuracion_unidad",
+      "nom_periodopago",
+      "con_subsistema"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_insFinMision_activar",
+    "tipo": "trigger",
+    "modulo": "nom",
+    "descripcion": "Al registrar una baja de colaborador, gestiona la activación de fin de misión según el motivo.",
+    "tablas_principales": [
+      "nom_motivosmov",
+      "nom_trabajadores",
+      "nom_tipo_actividad",
+      "nom_trab_activados",
+      "nom_trab_acciones_historico",
+      "nom_Trab_acciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_ins_criterio_imp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Crea el criterio contable 'Aportes por impuestos empresariales' si no existe.",
+    "tablas_principales": [
+      "gen_subsistema",
+      "con_criterio",
+      "nom_configuracion_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_insert_newmov",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Registra un movimiento de alta de personal con sus datos y atributos.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_trabajadores",
+      "gen_area",
+      "nom_tipo_actividad",
+      "nom_configuracion_unidad",
+      "nom_tipo_contrato",
+      "nom_motivosmov",
+      "nom_movimientos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_insert_upddatemov",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Registra un movimiento de actualización de datos del trabajador con lista de atributos.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_trabajadores",
+      "nom_configuracion_unidad",
+      "nom_motivosmov",
+      "nom_movimientos",
+      "nom_atributos",
+      "nom_detallemovimiento_RH"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_lockdocument",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Bloquea un documento en edición para evitar accesos concurrentes.",
+    "tablas_principales": [
+      "nom_documenuso"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_pago_addretencion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Inserta en la línea de pago las retenciones calculadas para el trabajador (conversión a moneda contable incluida).",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_tasacambio",
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_pago_addretencion_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante en moneda extranjera de la inserción de retenciones en la línea de pago.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_trabajadores",
+      "nom_puestos_trb",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "gen_moneda",
+      "gen_tasacambio",
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_procesar_Activac_Colab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Procesa la respuesta del banco a una activación: confirma o revierte la activación del colaborador.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_trabajadores",
+      "nom_trabajador_tarjeta",
+      "nom_trab_activados",
+      "nom_Trab_acciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_procesar_CancelOK",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Procesa la respuesta del banco a una cancelación: elimina la acción o la marca como rechazada.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_Trab_acciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_procesar_ModOK",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Procesa la respuesta del banco a una modificación: elimina la acción o la marca como rechazada.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_Trab_acciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_procfecha",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Devuelve la fecha de procesamiento activa de la unidad.",
+    "tablas_principales": [
+      "nom_configuracion_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_regimppendientes",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Registra el impuesto salarial pendiente de descontar de una línea como retención programada del trabajador.",
+    "tablas_principales": [
+      "nom_documento_detalle_impsalarial",
+      "nom_documento_subdetalle_impsalarial",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_trabajador_retencion",
+      "nom_trabajadorretencion_imp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_renumerar_docs",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Renumeral los documentos en edición continuando la numeración del último confirmado del tipo y año.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento",
+      "DocumentosARenumerar"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_resume_ImpSalariales",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Totaliza por línea el importe de impuestos salariales (para validaciones de integridad).",
+    "tablas_principales": [
+      "nom_documento_ImpSalariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_resume_bonificaciones",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Totaliza por línea el importe de bonificaciones (para validaciones de integridad).",
+    "tablas_principales": [
+      "nom_documento_Bonificaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_resume_canormales",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Totaliza por línea el importe de condiciones anormales (para validaciones de integridad).",
+    "tablas_principales": [
+      "nom_documento_CAnormales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_resume_retenciones",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Totaliza por línea el importe de retenciones (para validaciones de integridad).",
+    "tablas_principales": [
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_resume_vacaciones",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Totaliza por línea el importe acumulado de vacaciones (para validaciones de integridad).",
+    "tablas_principales": [
+      "nom_documento_detalle_subvacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_retencion_ajuste_delete",
+    "tipo": "trigger",
+    "modulo": "nom",
+    "descripcion": "Al borrar un ajuste de retención, elimina en cascada su detalle.",
+    "tablas_principales": [
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_retencion_criterio_delete",
+    "tipo": "trigger",
+    "modulo": "nom",
+    "descripcion": "Al borrar un criterio contable de retención, elimina el criterio de Contabilidad.",
+    "tablas_principales": [
+      "con_criterio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_retencion_descarga_delete",
+    "tipo": "trigger",
+    "modulo": "nom",
+    "descripcion": "Al borrar una descarga de retención, elimina en cascada su detalle.",
+    "tablas_principales": [
+      "nom_documento_detalle_retencion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_return_periodopago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Retrocede al período de pago anterior si no hay documentos sin confirmar en el actual.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento",
+      "nom_periodopago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_unidades_pendientes",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Lista las unidades de origen con operaciones pendientes a una fecha.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.nom_upd_Acreditacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Actualiza la acreditación bancaria (cuenta e importe) de un trabajador en un documento.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_documento_detalle_carga"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_CtasTrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Actualiza las cuentas CUP y MLC de un trabajador identificado por su CI.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "gen_moneda",
+      "nom_trabajador_tarjeta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_PrgRetenciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un programa de retenciones.",
+    "tablas_principales": [
+      "nom_prgretenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_bonificacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica una bonificación del catálogo.",
+    "tablas_principales": [
+      "nom_bonificaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_canormal",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica una condición anormal del catálogo.",
+    "tablas_principales": [
+      "nom_canormales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_categoriaocp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica una categoría ocupacional (OCP).",
+    "tablas_principales": [
+      "nom_categoria_ocp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_conceptoajuste",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un concepto de ajuste de vacaciones y su criterio contable.",
+    "tablas_principales": [
+      "nom_concepto_ajustevacaciones",
+      "nom_tipo_documento",
+      "con_criterio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_conceptospago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un concepto de pago y regenera sus criterios de contabilización por tipo de documento.",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_tipo_documento",
+      "nom_conceptos_pago",
+      "nom_concepto_eledebito",
+      "nom_concepto_vacaciones",
+      "nom_concepto_otracuentadeb",
+      "nom_concepto_oblignom",
+      "gen_unidadcontable",
+      "gen_subsistema",
+      "conceptocriterio_cursor",
+      "con_criterio",
+      "nom_concepto_impemp"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_descargadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica la cabecera de un documento de descarga si no está confirmado.",
+    "tablas_principales": [
+      "nom_documento",
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_descuentos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un descuento del catálogo.",
+    "tablas_principales": [
+      "nom_descuentos"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_detail_vacaciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica una entrada de acumulación de vacaciones.",
+    "tablas_principales": [
+      "nom_documento_detalle_subvacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_docajuste",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica la cabecera de un documento de ajuste si no está confirmado.",
+    "tablas_principales": [
+      "nom_documento",
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_gen_trabajador",
+    "tipo": "trigger",
+    "modulo": "nom",
+    "descripcion": "Audita cambios en la ficha general del trabajador (guarda antes/después con usuario y equipo).",
+    "tablas_principales": [
+      "As",
+      "nom_trabajadores",
+      "con_periodoprocesado",
+      "gen_periodo",
+      "gen_area",
+      "nom_configuracion_unidad",
+      "nom_Trabajadores_historico",
+      "nom_trab_activados"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_impempresarial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un impuesto empresarial del catálogo.",
+    "tablas_principales": [
+      "nom_impuestos_empresariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_impempresarialunidad",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un impuesto empresarial y su parametrización contable por unidad (crea la parametrización si no existe).",
+    "tablas_principales": [
+      "nom_impuestos_empresariales_unidad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_impsalarial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un impuesto salarial del catálogo.",
+    "tablas_principales": [
+      "nom_impuestos_salariales"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_inc_salarial",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Aplica un incremento salarial a una línea de pago y actualiza sus entradas de vacaciones asociadas.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_historico"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_nominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica la cabecera de un documento de nómina si no está confirmado.",
+    "tablas_principales": [
+      "nom_documento",
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_ocup_simplificado",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un puesto de trabajo en modo simplificado.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_conceptos_pago",
+      "nom_config_actividad_conceptopago",
+      "nom_operaciones",
+      "nom_puestos_trb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_param_puestostrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Recalcula fondo de tiempo, jornada y factor de descuento de un conjunto de puestos según la configuración de la unidad.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_puestos_trb",
+      "nom_conceptos_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_penalizaciones",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica una penalización del catálogo.",
+    "tablas_principales": [
+      "nom_penalizaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_periodospago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un período de pago.",
+    "tablas_principales": [
+      "nom_periodopago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_prenominadoc",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica la cabecera de un documento de pre-nómina.",
+    "tablas_principales": [
+      "gen_tasacambio",
+      "nom_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_printing_order",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Asigna el número de orden de impresión (nominilla) a un trabajador.",
+    "tablas_principales": [
+      "nom_trabajadores"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_puestostrab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un puesto de trabajo.",
+    "tablas_principales": [
+      "nom_puestos_trb"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_retencion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica una retención y actualiza la descripción de sus criterios contables.",
+    "tablas_principales": [
+      "nom_retenciones",
+      "nom_retencion_criteriocontabilizacion",
+      "nom_tipo_documento",
+      "retencion_criterio_cursor",
+      "con_criterio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_retencionunidad",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica la configuración por unidad de una retención, creando criterios contables si cambia a tipo 2.",
+    "tablas_principales": [
+      "nom_retenciones_unidad",
+      "nom_documento_detalle_pago",
+      "nom_documento",
+      "nom_documento_detalle_retencion",
+      "nom_retencion_criteriocontabilizacion",
+      "nom_tipo_documento",
+      "gen_subsistema",
+      "up_tipodocumento_cursor",
+      "con_criterio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_tipoactividad",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica un tipo de actividad.",
+    "tablas_principales": [
+      "nom_tipo_actividad"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_trabajador",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica la ficha general y la ficha de nómina de un trabajador en una transacción.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_trabajadores"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_trabajador_NEmp",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica datos básicos del trabajador y crea su ficha de nómina si no existe.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "nom_trabajadores"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_trabajador_simplificado",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Modifica datos básicos del trabajador resolviendo cuenta y centro desde el área.",
+    "tablas_principales": [
+      "gen_trabajador",
+      "gen_areacuentacentro",
+      "nom_trabajadores"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_upd_trabajadores",
+    "tipo": "trigger",
+    "modulo": "nom",
+    "descripcion": "Audita cambios en la ficha de nómina del trabajador (antes/después con usuario y equipo).",
+    "tablas_principales": [
+      "As",
+      "gen_area",
+      "nom_configuracion_unidad",
+      "nom_Trabajadores_historico"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_update_incremento_salarial_fm",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula el incremento salarial de fin de misión a partir del histórico de 12 meses del trabajador.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_config_recepcion",
+      "nom_doc_detallepago_vw",
+      "nom_documento_detalle_pago",
+      "nom_conceptos_pago",
+      "nom_tipo_documento",
+      "nom_documento_detalle_historico"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_update_moneda_contable",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Convierte los importes de los asientos primarios a moneda contable usando la tasa del documento.",
+    "tablas_principales": [
+      "nom_documento",
+      "gen_moneda",
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_update_moneda_contable_mx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Convierte los importes a moneda contable y a CUC usando tasa de nómina y tasa de presupuesto.",
+    "tablas_principales": [
+      "nom_documento",
+      "gen_moneda",
+      "gen_tasacambio"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_vac_acumulperiod",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Reporta el tiempo acumulado de vacaciones por trabajador en el período de pago activo.",
+    "tablas_principales": [
+      "nom_configuracion_unidad",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "gen_trabajador"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_vacacionestrabajador_check",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Verifica el acumulado de vacaciones (tiempo e importe) por trabajador.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_trabajadores",
+      "gen_trabajador",
+      "nom_documento_detalle_subvacaciones",
+      "gen_area"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_version_colab",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Devuelve la versión del módulo de colaboradores (3.6).",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.nom_vw_asientos",
+    "tipo": "view",
+    "modulo": "nom",
+    "descripcion": "Vista de los asientos generados por documento, agrupados por cuenta, criterio y moneda con signo.",
+    "tablas_principales": [
+      "nom_asiento",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_Import_descuentos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula una línea de pago importada aplicando descuentos, bonificaciones, retenciones e impuestos según los flags.",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_canormales",
+      "nom_puestostrb_canormales",
+      "nom_documento_detalle_bonificacion",
+      "nom_trabajador_bonificacion",
+      "nom_bonificaciones",
+      "nom_documento_Bonificaciones",
+      "nom_documento_detalle_penalizacion",
+      "nom_trabajador_penalizacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_Import_pago",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula una línea de pago importada desde datos externos con todos sus componentes.",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_canormales",
+      "nom_puestostrb_canormales",
+      "nom_documento_detalle_bonificacion",
+      "nom_trabajador_bonificacion",
+      "nom_bonificaciones",
+      "nom_documento_Bonificaciones",
+      "nom_documento_detalle_penalizacion",
+      "nom_trabajador_penalizacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_acreditacion",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera la acreditación bancaria (documento de carga) distribuyendo el neto a pagar por trabajador y cuenta.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_doc_detallepago_vw",
+      "nom_dt_carga",
+      "nom_trabajador_tarjeta",
+      "nom_documento_detalle_carga",
+      "nom_documento_detalle_pago",
+      "crAjustes"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_acreditacion_rechazos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Regenera la acreditación bancaria para los pagos rechazados por el banco.",
+    "tablas_principales": [
+      "nom_documento_detalle_carga",
+      "nom_dt_carga",
+      "nom_documento_detalle_pago",
+      "nom_vw_acreditacion",
+      "nom_documento",
+      "nom_trabajador_tarjeta",
+      "nom_doc_detallepago_vw",
+      "crAjustes"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_cancelar_pagos",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Cancela los pagos acreditados de un trabajador (pone importes en cero y marca líneas como canceladas).",
+    "tablas_principales": [
+      "nom_documento_detalle_carga",
+      "nom_dt_carga",
+      "nom_documento_detalle_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_cancelar_pagosmx",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Variante en moneda extranjera de la cancelación de pagos acreditados.",
+    "tablas_principales": [
+      "nom_documento_detalle_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_colaborador_ucm",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula la línea de pago de un colaborador UCM considerando fecha de alta y meses atrasados.",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_configuracion_unidad",
+      "nom_periodopago",
+      "nom_trabajadores",
+      "nom_documento_detalle_pago",
+      "nom_config_recepcion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_descarga_ret",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera la descarga de retenciones: mueve retenciones de líneas de pago a un documento de descarga.",
+    "tablas_principales": [
+      "nom_documento",
+      "gen_tasacambio",
+      "nom_retenciones",
+      "nom_documento_detalle_pago",
+      "retenciones_cursor",
+      "nom_retencion_criteriocontabilizacion",
+      "nom_retenciones_unidad",
+      "nom_documento_detalle_retencion",
+      "nom_documento_descarga_retenciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_import_op_e_dep",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula una línea de pago para operaciones entre dependencias (recepción).",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_configuracion_unidad",
+      "nom_periodopago",
+      "nom_documento_Retenciones",
+      "nom_documento_detalle_subvacaciones"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_incremento_salarial_fm",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula la línea de pago con incremento salarial de fin de misión, incluyendo pagos atrasados y otros pagos a colaboradores.",
+    "tablas_principales": [
+      "nom_conceptos_pago",
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_trabajadores",
+      "nom_documento_detalle_pago",
+      "nom_config_recepcion",
+      "nom_operaciones",
+      "nom_documento_detalle_historico",
+      "cursor_detalle_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_jornalero",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula la línea de pago de un jornalero: inserta el pago base, condiciones anormales del puesto, bonificaciones y penalizaciones.",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_canormales",
+      "nom_puestostrb_canormales",
+      "nom_documento_detalle_bonificacion",
+      "nom_trabajador_bonificacion",
+      "nom_bonificaciones",
+      "nom_documento_Bonificaciones",
+      "nom_documento_detalle_penalizacion",
+      "nom_trabajador_penalizacion",
+      "nom_documento_penalizacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_nomina_cambio_moneda",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula la línea de pago aplicando cambio de moneda en la acreditación.",
+    "tablas_principales": [
+      "nom_documento",
+      "nom_doc_detallepago_vw",
+      "nom_dt_carga",
+      "nom_concepto_criteriocontabilizacion",
+      "nom_trabajadores",
+      "nom_documento_detalle_pago",
+      "gen_cfgunificamoneda",
+      "nom_documento_detalle_historico",
+      "crAjustes"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_nominilla_colaborador_ucm",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula la nominilla (línea de pago) de un colaborador UCM con fecha de alta y centro de trabajo.",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_trabajadores",
+      "nom_documento_detalle_pago"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_p_salario",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula la línea de pago por salario con todos los componentes (variante del asistente de cálculo).",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_canormales",
+      "nom_puestostrb_canormales",
+      "nom_documento_detalle_bonificacion",
+      "nom_trabajador_bonificacion",
+      "nom_bonificaciones",
+      "nom_documento_Bonificaciones",
+      "nom_documento_detalle_penalizacion",
+      "nom_trabajador_penalizacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_precheque",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Genera el pre-cheque: consolida por trabajador los netos pendientes de pago para emisión del cheque.",
+    "tablas_principales": [
+      "nom_vw_precheque",
+      "nom_documento_detalle_carga",
+      "nom_doc_detallepago_vw",
+      "nom_documento",
+      "nom_documento_anexo",
+      "nom_dt_carga",
+      "crAjustes"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_ps_cpto",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula la línea de pago por concepto considerando tiempo no ausente (variante del asistente).",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_configuracion_unidad",
+      "nom_documento_detalle_canormales",
+      "nom_puestostrb_canormales",
+      "nom_documento_detalle_bonificacion",
+      "nom_trabajador_bonificacion",
+      "nom_bonificaciones",
+      "nom_documento_Bonificaciones",
+      "nom_documento_detalle_penalizacion",
+      "nom_trabajador_penalizacion"
+    ]
+  },
+  {
+    "nombre": "dbo.nom_wzd_sueldista",
+    "tipo": "procedure",
+    "modulo": "nom",
+    "descripcion": "Calcula la línea de pago de un sueldista: pago base, condiciones anormales, bonificaciones, penalizaciones, retenciones, impuestos salariales y acumulación de vacaciones.",
+    "tablas_principales": [
+      "nom_concepto_criteriocontabilizacion",
+      "nom_documento",
+      "nom_documento_detalle_pago",
+      "nom_documento_detalle_canormales",
+      "nom_puestostrb_canormales",
+      "nom_documento_detalle_bonificacion",
+      "nom_trabajador_bonificacion",
+      "nom_bonificaciones",
+      "nom_documento_Bonificaciones",
+      "nom_documento_detalle_penalizacion",
+      "nom_trabajador_penalizacion",
+      "nom_documento_penalizacion"
+    ]
+  }
+]

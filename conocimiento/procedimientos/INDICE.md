@@ -1,0 +1,2277 @@
+# Catálogo de objetos descifrados — Versat-Sarasola
+
+Definiciones T-SQL recuperadas de `WITH ENCRYPTION` (BD RYV). 2223 objetos no-CDC catalogados + 3.390 triggers CDC de auditoría (documentados como grupo en HALLAZGOS.md).
+
+## Resumen por módulo
+
+| Módulo | Objetos |
+|---|---|
+| Contabilidad | 143 |
+| Costos y Procesos | 138 |
+| Misceláneos | 186 |
+| Facturación | 79 |
+| Finanzas | 335 |
+| General | 112 |
+| Inventarios | 100 |
+| Medios Básicos (activos fijos) | 176 |
+| Nómina | 386 |
+| Planificación | 399 |
+| Reportería | 169 |
+
+---
+
+## Contabilidad (143)
+
+- **dbo.con_AsentarCMPPeriodo** (procedure) — Asienta masivamente los comprobantes del período en estado 4: vuelca sus pases a con_saldo/cos_saldo (y las variantes de moneda extranjera con_saldoMO/cos_saldomo), marca cada comprobante en estado 5 (asentado) y registra el usuario que asentó. · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_pase, con_periodo, con_registroanexo
+- **dbo.con_ExportarConso** (procedure) — Genera el paquete de consolidación (saldos acumulados por cuenta, centro y subelemento) excluyendo las cuentas intercompañía de la lista fija (696,168,218,219,437,221,225,226,220,222,923,451,515,516); base para consolidar unidades/empresas. · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_cuentadescrip, con_cuentanatur
+- **dbo.con_ExportarERP** (procedure) — Exporta los saldos acumulados por cuenta y centro para su importación en un ERP externo (filtra por unidad, fecha de corte y período de cierre). · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_cuentadescrip, con_pase
+- **dbo.con_ExportarERPSaldo** (procedure) — Variante de la exportación de saldos al ERP: extrae saldos de cuentas por unidad y fecha de corte (con soporte de período de cierre). · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_pase, con_registroanexo
+- **dbo.con_GetFilasTalon** (procedure) — Devuelve las filas de un talón (plantilla de cálculo de informes). · Tablas: con_filatalon
+- **dbo.con_InvertirSaldosUnidad** (procedure) — Genera el comprobante que invierte los saldos de una unidad (cambia el signo de los saldos); exige que no existan cuentas controladas con saldo. · Tablas: con_comprobante, con_comprobanteoperacion, con_operador, con_pase, con_periodo, con_registroanexo
+- **dbo.con_OprCeldaCalculada** (procedure) — CRUD de celdas calculadas de talón: inserta, modifica o elimina la celda con su expresión de cálculo y sus dependencias. · Tablas: con_celdaCalculada
+- **dbo.con_OprCeldaFila** (procedure) — CRUD de celdas asociadas a fila de talón (tipo de celda por fila/columna). · Tablas: con_celdatalon
+- **dbo.con_OprColTalon** (procedure) — CRUD de columnas de un talón (número, descripción, tipo y orden). · Tablas: con_columnatalon
+- **dbo.con_OprFilaTalon** (procedure) — CRUD de filas de un talón (número, descripción, orden). · Tablas: con_filatalon
+- **dbo.con_OprFilaTalonCalculado** (procedure) — CRUD de filas de talón calculado (filas con fórmulas por columna). · Tablas: con_filataloncalculado
+- **dbo.con_OprTalon** (procedure) — CRUD de talones: crea, modifica o elimina la plantilla de cálculo/informe. · Tablas: con_Talon, con_talon
+- **dbo.con_OprTalonCalculado** (procedure) — CRUD de talones calculados: asocia un talón a un período, una unidad y su definición de columnas. · Tablas: con_taloncalculado
+- **dbo.con_OtrasoperacionesCierre** (procedure) — Genera el comprobante de 'Otras operaciones de cierre' según la configuración de con_operacioncierre: traspasa los saldos de las cuentas origen a las cuentas destino, aplicando la condición 'cuando' (solo si el saldo es deudor o acreedor). · Tablas: con_comprobante, con_comprobanteoperacion, con_cuentanat, con_operacioncierre, con_pase, con_periodo
+- **dbo.con_ReconstruirSaldosCentro** (procedure) — Recalcula desde cero los saldos de centros de costo (cos_saldo) agregando todos los pases de comprobantes asentados (sin tocar los períodos). · Tablas: con_comprobante, con_comprobanteoperacion, con_pase, con_registroanexo, cos_pasecentro, cos_saldo
+- **dbo.con_ReconstruirSaldosCentroMO** (procedure) — Recalcula desde cero los saldos de centros de costo en moneda extranjera (cos_saldomo). · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_pase, con_registroanexo, cos_pasecentro
+- **dbo.con_ReconstruirSaldosCuenta** (procedure) — Recalcula desde cero los saldos de cuentas (con_saldo) agregando todos los pases de comprobantes asentados (utilidad de mantenimiento ante descuadres). · Tablas: con_comprobante, con_comprobanteoperacion, con_cuenta, con_pase, con_periodoprocesado, con_saldo
+- **dbo.con_ReconstruirSaldosCuentaMO** (procedure) — Recalcula desde cero los saldos de cuentas en moneda extranjera (con_saldoMO). · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_pase, con_saldoMO
+- **dbo.con_RegistrarDiferenciasRedondeo** (procedure) — Calcula la diferencia de redondeo de un comprobante (pases de gasto vs. anexos) y la registra automáticamente en las cuentas de ingreso/gasto por fluctuación de redondeo configuradas. · Tablas: con_configcuentasRedondeo, con_operador, con_pase, con_registroanexo, cos_pasecentro, cos_pasesubelemento
+- **dbo.con_Reversionvaluacionunidad** (procedure) — Revierte la valuación de una unidad: genera el comprobante inverso del asiento de valuación registrado y enlaza el nuevo comprobante al registro de con_comprobantevaluacion. · Tablas: con_comprobante, con_comprobanteoperacion, con_comprobantevaluacion, con_pase, con_periodo, gen_periodo
+- **dbo.con_SPGrupocuenta** (procedure) — Crea un grupo de cuentas (con_grupocuenta) definido por un rango de claves inicio/fin bajo un grupo padre, para agregaciones y reportes. · Tablas: con_Grupocuenta, con_grupocuenta
+- **dbo.con_SelCeldaCalculada** (procedure) — Consulta las celdas calculadas de un talón. · Tablas: con_celdacalculada
+- **dbo.con_SelCeldaFila** (procedure) — Consulta las celdas de una fila de talón (opcionalmente por base de datos). · Tablas: con_celdatalon
+- **dbo.con_SelColTalon** (procedure) — Consulta las columnas de un talón. · Tablas: con_columnatalon
+- **dbo.con_SelFilaTalon** (procedure) — Consulta las filas de un talón. · Tablas: con_FilaTalon
+- **dbo.con_SelFilaTalonCalculado** (procedure) — Consulta las filas de un talón calculado. · Tablas: con_filataloncalculado
+- **dbo.con_SelTalon** (procedure) — Consulta los talones definidos en el sistema. · Tablas: con_Talon
+- **dbo.con_SelTalonCalculado** (procedure) — Consulta los talones calculados. · Tablas: con_taloncalculado
+- **dbo.con_ValuarSaldosUnidad** (procedure) — Valúa (reexpresa) los saldos por variación de la tasa de cambio: calcula la diferencia (tasa anterior − 1) sobre los saldos de cuentas y de gastos por centro, generando el comprobante de valuación contra las cuentas de fluctuación. · Tablas: con_comprobante, con_comprobanteoperacion, con_operador, con_pase, con_periodo, con_registroanexo
+- **dbo.con_asientoautom_mod** (trigger) — Valida los asientos automáticos al insertar/actualizar: exige criterio o cuenta, prohíbe operaciones idénticas en ambas cuentas y verifica que las dos cuentas estén entre las permitidas por con_asientocta. · Tablas: con_apertura, con_asientocta, con_cuenta
+- **dbo.con_balancecomprobacion** (procedure) — Balance de comprobación de saldos: débitos/créditos del período y acumulados por cuenta de una unidad, con totales de control como parámetros de salida. · Tablas: con_apertura, con_aperturasubordinada, con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta
+- **dbo.con_balancecomprobacionunidades** (procedure) — Balance de comprobación de saldos agregado de varias unidades (multi-unidad). · Tablas: con_apertura, con_aperturasubordinada, con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta
+- **dbo.con_cambiarfecha** (procedure) — Cambia la fecha de procesamiento del período contable vigente (con_periodo). · Tablas: con_periodo
+- **dbo.con_cerrarperiodo** (procedure) — Cierra el período contable: registra el período procesado en con_periodoprocesado, pone en cero el flag 'procesado' de los subsistemas y avanza con_periodo/cos_periodo al período siguiente (o vacía si no hay ejercicio). · Tablas: con_periodo, con_periodoprocesado, con_subsistema, cos_periodo, gen_periodo
+- **dbo.con_chequearsaldocuenta** (procedure) — Devuelve el saldo de una cuenta a partir de su clave (en moneda base o extranjera). · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_pase, con_periodo
+- **dbo.con_cierrecuentasnom** (procedure) — Cierre de cuentas nominales de fin de ejercicio: genera el comprobante que salda las cuentas de ingresos/egresos (con_cuentasganper) contra la cuenta de resultados (con_configcomp.idcuentares), con anexos de gasto por centro de costo y subelementos de MN y MLC; valida y opcionalmente asienta el comprobante. · Tablas: con_comprobante, con_comprobanteoperacion, con_configcomp, con_cuenta, con_cuentamoneda, con_cuentasganper
+- **dbo.con_claveagr** (procedure) — Resuelve la clave de agregación de una cuenta: busca la cuenta agregadora por prefijo y, para cuentas controladas por Inventarios, la redirige a la cuenta de traducción (con_transagr) — mecanismo de traducción inter-subsistemas. · Tablas: con_apertura, con_aperturasubordinada, con_cuenta, con_subsistemacta, con_transagr, gen_subsistema
+- **dbo.con_cobropago** (procedure) — Reporte de documentos de cobro y pago del subsistema de Finanzas (fin_documento) con sus asientos asociados, en un rango de fechas. · Tablas: fin_asiento, fin_asientoentidad, fin_asientooperant, fin_asientotrabajador, fin_documento, fin_obligacion
+- **dbo.con_compararsaldoscuenta** (procedure) — Compara los saldos de cuentas entre el saldo de apertura y el período actual a una fecha de corte. · Tablas: con_apertura, con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_cuentanat
+- **dbo.con_comprobante_chequeo** (procedure) — Valida un comprobante (combinaciones cuenta/centro/subelemento, anexos de gasto) y deja el estado resultante y el mensaje en con_comprobanteoperacion (usado antes de asentar). · Tablas: con_comprobante, con_comprobanteoperacion, con_cuenta, con_pase, con_periodo, con_registroanexo
+- **dbo.con_comprobante_imprimir** (procedure) — Recupera los datos completos de un comprobante para su impresión. · Tablas: con_comprobante, con_comprobanteoperacion, con_cuenta, con_cuentadescrip, con_pase, con_registroanexo
+- **dbo.con_comprobante_inscmt** (procedure) — Añade un comentario al comprobante: concatena el texto al campo comentario de con_comprobanteoperacion (máximo 6990 caracteres). · Tablas: con_comprobanteoperacion
+- **dbo.con_comprobante_sumactrl** (procedure) — Calcula las sumas de control del comprobante: checksum de las claves de cuenta por posición de máscara y totales de débito/crédito; no asienta comprobantes ya asentados. · Tablas: con_clasificador, con_comprobante, con_comprobanteoperacion, con_cuenta, con_pase, con_registroanexo
+- **dbo.con_comprobante_vista** (procedure) — Listado de comprobantes filtrados por moneda, operaciones de cierre, período, unidad, empresa y rango de fechas. · Tablas: con_comprobante, con_comprobanteMO, con_comprobante_enedicion, con_comprobanteoperacion, con_estadocomprobante, gen_ejercicio
+- **dbo.con_comprobanteagregacionRedondeo** (procedure) — Detecta diferencias de redondeo al agregar comprobantes con tasa de cambio (para la exportación/agregación). · Tablas: con_comprobante, con_configcuentasRedondeo, con_operador, con_pase, con_registroanexo, cos_pasecentro
+- **dbo.con_copyconfmonedaytasa** (procedure) — Copia la configuración de monedas y tasas de cambio de un ejercicio al siguiente (apertura de ejercicio). · Tablas: con_MonedaEjercicioUnidad, con_MonedaEjerciciotasaconstante, gen_ejercicio, gen_tasacambio
+- **dbo.con_ctagastocentroconsaldo** (procedure) — Reporte de cuentas de gasto con saldo, desglosado por centro de costo. · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_pase, con_registroanexo
+- **dbo.con_ctagastoconsaldo** (procedure) — Reporte de cuentas de gasto con saldo por cuenta. · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_pase, con_registroanexo
+- **dbo.con_cuentaanalisis** (procedure) — Lista las cuentas (de una selección) que tienen análisis asociados y sus elementos. · Tablas: con_apertura, con_aperturasubordinada, con_cuenta, con_cuentadescrip, con_cuentanatur
+- **dbo.con_cuentabalance** (procedure) — Balance de una cuenta: saldo y movimientos con opción de moneda extranjera. · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_pase, con_periodo
+- **dbo.con_cuentacambiarclave** (procedure) — Cambia la clave de una cuenta y propaga el cambio a su elemento de análisis, validando que no exista duplicidad. · Tablas: con_apertura, con_cuenta, con_cuentanat
+- **dbo.con_cuentacentrosaldoinv** (procedure) — Reporte de saldos de cuentas por centro de costo con los saldos invertidos (deudores↔acreedores). · Tablas: con_comprobante, con_comprobanteoperacion, con_cuenta, con_cuentadescrip, con_cuentanatur, con_pase
+- **dbo.con_cuentaconanalisis** (procedure) — Lista las cuentas que utilizan un análisis determinado. · Tablas: con_apertura, con_aperturaelemanalisis, con_aperturasubordinada, con_cuenta, con_cuentadescrip
+- **dbo.con_cuentadescrip** (view) — Vista con la descripción de las cuentas (clave + descripción) para listados. · Tablas: con_cuenta, con_cuentaanal, con_cuentanat, con_elementoalmacen, con_elementocustodio, con_elementodescon
+- **dbo.con_cuentaelementosaldoinv** (procedure) — Reporte de saldos de cuentas por elemento de análisis con saldos invertidos. · Tablas: con_comprobante, con_comprobanteoperacion, con_cuenta, con_cuentadescrip, con_cuentanatur, con_pase
+- **dbo.con_cuentanatur** (view) — Vista de cuentas con su naturaleza contable (deudora/acreedora). · Tablas: con_aperturasubordinada, con_cuenta, con_cuentanat
+- **dbo.con_cuentaoperaciones** (procedure) — Operaciones (pases) de una cuenta en un rango de fechas: detalle para el mayor analítico. · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_cuentanatur, con_pase
+- **dbo.con_cuentareport** (procedure) — Reporte del plan de cuentas de la unidad (con descripciones y análisis). · Tablas: con_apertura, con_aperturasubordinada, con_cuenta, con_cuentadescrip, con_cuentanat, gen_mascara
+- **dbo.con_cuentareportsinanalisis** (procedure) — Reporte del plan de cuentas de la unidad sin el detalle de análisis. · Tablas: con_apertura, con_cuenta, con_cuentanat, gen_mascara
+- **dbo.con_cuentasaldo** (procedure) — Devuelve el saldo de una cuenta en un parámetro de salida (moneda base o extranjera). · Tablas: con_cuenta, con_saldo, con_saldoMO, gen_unidadcontable
+- **dbo.con_cuentasaldoinv** (procedure) — Reporte de saldos de cuentas con los saldos invertidos (útil para cuentas de naturaleza contraria). · Tablas: con_apertura, con_aperturasubordinada, con_comprobante, con_comprobanteoperacion, con_configgeneral, con_cuenta
+- **dbo.con_cuentasaltrans** (procedure) — Lista las cuentas transitorias configuradas en con_cuentatrans que tienen saldo distinto de cero (base para el cierre de cuentas transitorias, p. ej. la 699). · Tablas: con_apertura, con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_cuentadescrip
+- **dbo.con_cuentascontroladas** (procedure) — Lista las cuentas controladas por otros subsistemas (con_subsistemacta) con sus saldos actuales. · Tablas: Con_comprobanteMO, con_comprobante, con_comprobanteoperacion, con_cuenta, con_cuentaanal, con_cuentanat
+- **dbo.con_cuentasmayornew** (procedure) — Libro Mayor de cuentas entre dos períodos (movimientos y saldos). · Tablas: Con_comprobanteMO, con_clasificador, con_comprobante, con_comprobanteoperacion, con_cuenta, con_cuentadescrip
+- **dbo.con_cuentasoperper** (procedure) — Operaciones de una lista de cuentas dentro de un período. · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_cuentadescrip, con_cuentanatur
+- **dbo.con_cuentassaldos** (procedure) — Saldos de una lista de cuentas por área, rango de fechas y período. · Tablas: con_apertura, con_areacuenta, con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta
+- **dbo.con_cuentassaldosagregacion** (procedure) — Saldos de cuentas agregados por grupo de unidades. · Tablas: con_apertura, con_cuenta, con_saldo, gen_mascara, gen_unidadagrupada
+- **dbo.con_elementodescon_del** (trigger) — Al eliminar un elemento desconocido de análisis, borra en cascada su registro en con_elementoanalisis.
+- **dbo.con_elim_aperturasubordinada** (trigger) — Impide eliminar una apertura subordinada si tiene cuentas o movimientos asociados.
+- **dbo.con_elim_comprobanteoperacion** (trigger) — Protege los comprobantes: impide eliminar comprobantes asentados (idestado=5); al borrar uno no asentado elimina su comprobante base, sus importes de agregación y libera el flag en uso del período. · Tablas: con_comprobanteoperacion, con_comprobantevaluacion, gen_periodo
+- **dbo.con_elim_cuenta** (trigger) — Impide eliminar una cuenta con saldos, pases o aperturas subordinadas asociadas. · Tablas: con_cuenta
+- **dbo.con_elim_cuentaanal** (trigger) — Impide eliminar la relación cuenta-análisis si tiene movimientos.
+- **dbo.con_elim_cuentanat** (trigger) — Impide eliminar los datos naturales de una cuenta con movimientos o análisis.
+- **dbo.con_elim_elementoalmacen** (trigger) — Impide eliminar un elemento de análisis por almacén usado en cuentas activas. · Tablas: gen_almacen
+- **dbo.con_elim_elementocustodio** (trigger) — Impide eliminar un elemento de análisis por custodio usado en cuentas activas. · Tablas: gen_custodio
+- **dbo.con_elim_elementoentidad** (trigger) — Impide eliminar un elemento de análisis por entidad usado en cuentas activas. · Tablas: gen_entidad
+- **dbo.con_elim_elementotrabajador** (trigger) — Impide eliminar un elemento de análisis por trabajador usado en cuentas activas. · Tablas: gen_trabajador
+- **dbo.con_elim_monedaejerciciotasaconstante** (trigger) — Impide eliminar o modificar tasas de un ejercicio cuyas versiones no estén en etapa de Anteproyecto. · Tablas: gen_tasacambio
+- **dbo.con_elim_pase** (trigger) — Impide eliminar pases de comprobantes asentados (idestado=5). · Tablas: con_comprobanteoperacion
+- **dbo.con_elim_saldo** (trigger) — Impide eliminar registros de saldo directamente (los saldos solo se modifican vía asientos).
+- **dbo.con_elim_saldoMO** (trigger) — Impide eliminar registros de saldo en moneda extranjera directamente.
+- **dbo.con_eliminarAnalisis** (procedure) — Elimina un análisis y sus elementos desconocidos asociados (con_elementoanalisis/con_elementodescon). · Tablas: con_elementoanalisis, con_elementodescon
+- **dbo.con_exportar_web_para_agregacion** (procedure) — Exporta los datos contables para su agregación vía web por grupo de unidades a una fecha de corte. · Tablas: con_apertura, con_aperturasubordinada, con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta
+- **dbo.con_gananciaoperdida** (procedure) — Estado de Ganancias y Pérdidas: ingresos y egresos del período y acumulados hasta el período, por cuenta y nivel. · Tablas: con_apertura, con_areacuenta, con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta
+- **dbo.con_grupocriterios_mod** (trigger) — Valida los grupos de criterios: un criterio solo puede pertenecer a un tipo de comprobante. · Tablas: con_grupo, con_grupocriterios
+- **dbo.con_ins_Periodo** (trigger) — Al registrar el período de procesamiento, fija las tasas de cambio pendientes (fechacambio=0) con la fecha de fin del período. · Tablas: gen_periodo, gen_tasacambio
+- **dbo.con_ins_apertura** (trigger) — Valida las aperturas de cuentas/análisis: el nivel debe pertenecer al formato del clasificador y solo admite tipos 1 (cuentas) y 2 (análisis). · Tablas: con_clasificador, gen_mascara
+- **dbo.con_ins_aperturaelemanalisis** (trigger) — Valida las aperturas de elementos de análisis: tipo 2 y longitud de código dentro del nivel. · Tablas: con_analisis, con_apertura, gen_mascara
+- **dbo.con_ins_aperturasubordinada** (trigger) — Valida las aperturas subordinadas: el nivel debe ser mayor al de la cuenta padre y solo una apertura por cuenta y unidad. · Tablas: con_apertura, con_aperturasubordinada, con_comprobante, con_comprobanteoperacion, con_cuenta, con_pase
+- **dbo.con_ins_clasificador** (trigger) — Impide crear más de un clasificador contable y valida que la apertura inicial no esté subordinada. · Tablas: con_apertura, con_aperturasubordinada, con_clasificador, gen_formato, gen_mascara
+- **dbo.con_ins_comprobanteoperacion** (trigger) — Valida cada comprobante al insertarlo: la fecha debe estar en el período de procesamiento o posterior, el número no puede duplicarse por unidad y período, y respeta las autorizaciones de usuario. · Tablas: con_comprobante, con_comprobanteoperacion, con_periodo, gen_ejercicio, gen_nivelacceso, gen_periodo
+- **dbo.con_ins_con_clasificador** (trigger) — Refuerza que solo puede existir un clasificador contable. · Tablas: con_clasificador
+- **dbo.con_ins_con_configcuentasfluctuacionAP** (trigger) — Impide configurar como cuenta de fluctuación de activos/pasivos una cuenta que esté configurada para valuarse. · Tablas: con_cuenta, con_cuentasValuarAP
+- **dbo.con_ins_cuenta** (trigger) — Valida las cuentas al crearlas: impide claves duplicadas entre unidades y verifica la apertura. · Tablas: con_cuenta
+- **dbo.con_ins_cuentaanal** (trigger) — Valida la relación cuenta-análisis: la cuenta debe ser de análisis y el elemento debe pertenecer al análisis de la apertura. · Tablas: con_aperturaelemanalisis, con_aperturasubordinada, con_cuenta, con_cuentamoneda, con_cuentanat, con_elementoanalisis
+- **dbo.con_ins_cuentanat** (trigger) — Valida los datos naturales de la cuenta: impide duplicar una cuenta de análisis y claves repetidas. · Tablas: con_cuenta, con_cuentaanal, con_cuentanat, gen_usuario
+- **dbo.con_ins_cuentasValuar** (trigger) — Valida la configuración de cuentas a valuar (efectivo): no pueden coincidir con las de valuación de activos/pasivos. · Tablas: con_cuentasValuarAP
+- **dbo.con_ins_cuentasValuarAP** (trigger) — Valida la configuración de cuentas a valuar (activos/pasivos): no pueden coincidir con las de efectivo ni con cuentas de fluctuación. · Tablas: con_configcuentasfluctuacionAP, con_cuenta, con_cuentasValuar
+- **dbo.con_ins_elementodescon** (trigger) — Valida los elementos desconocidos de análisis: clave única por análisis y longitud de código dentro del límite. · Tablas: con_analisis, con_elementoanalisis, con_elementodescon
+- **dbo.con_ins_elim_gen_grupounidad** (trigger) — Sincroniza/mantiene la integridad de los grupos de unidades (gen_grupounidad) frente a la agregación. · Tablas: con_grupounidad
+- **dbo.con_ins_grupocuenta** (trigger) — Valida los grupos de cuentas: rangos de claves válidos y sin intersecciones. · Tablas: con_grupocuenta
+- **dbo.con_ins_nodotraspaso** (trigger) — Valida los nodos de traspaso de centros: centros y cuentas deben pertenecer a la unidad de la secuencia. · Tablas: con_apertura, con_aperturasubordinada, con_cuenta, cos_apertura, cos_aperturasub, cos_centro
+- **dbo.con_ins_pase** (trigger) — Valida cada pase al insertar/actualizar: prohíbe cuentas inactivas, exige que la cuenta pertenezca a la unidad del comprobante e impide cualquier cambio en comprobantes ya asentados (idestado=5). · Tablas: con_apertura, con_comprobante, con_comprobanteoperacion, con_cuenta, con_pase, con_subsistemacta
+- **dbo.con_ins_pasecentro** (trigger) — Valida los pases por centro de costo: centros de la unidad del comprobante e impide modificar anexos de comprobantes asentados. · Tablas: con_comprobante, con_comprobanteoperacion, con_pase, con_registroanexo, cos_apertura, cos_aperturasub
+- **dbo.con_ins_pasesubelemento** (trigger) — Exige que el subelemento esté activo al registrar pases por subelemento. · Tablas: cos_subelementogasto
+- **dbo.con_ins_registrogasto** (trigger) — Impide modificar el registro de gastos anexo de comprobantes asentados. · Tablas: con_comprobanteoperacion, con_pase, con_registroanexo
+- **dbo.con_ins_saldo** (trigger) — Restringe los saldos manuales: solo cuentas de último nivel y movimientos que cuadren débito=crédito. · Tablas: con_apertura, con_aperturasubordinada, con_cuenta, con_saldo
+- **dbo.con_ins_saldoMO** (trigger) — Restringe los saldos manuales en moneda extranjera: solo cuentas de último nivel y movimientos cuadrados. · Tablas: con_apertura, con_aperturasubordinada, con_cuenta, con_saldoMO
+- **dbo.con_ins_traspasosubelemento** (trigger) — Exige que el subelemento esté activo en los traspasos de subelementos. · Tablas: cos_subelementogasto
+- **dbo.con_insmod_clavecuenta** (trigger) — Impide cambiar la clave de una cuenta a una clave ya existente. · Tablas: con_apertura, gen_usuario
+- **dbo.con_insmod_elementoalmacen** (trigger) — Valida que el elemento de análisis por almacén referencie un almacén existente (gen_almacen). · Tablas: gen_almacen
+- **dbo.con_insmod_elementocustodio** (trigger) — Valida que el elemento de análisis por custodio referencie un custodio existente. · Tablas: gen_custodio
+- **dbo.con_insmod_elementoentidad** (trigger) — Valida que el elemento de análisis por entidad referencie una entidad existente. · Tablas: gen_entidad
+- **dbo.con_insmod_elementotrabajador** (trigger) — Valida que el elemento de análisis por trabajador referencie un trabajador existente. · Tablas: gen_trabajador
+- **dbo.con_insupd_cuentaredondeo** (trigger) — Valida la configuración de cuentas de redondeo: no pueden ser cuentas que se valúan. · Tablas: con_cuentasvaluar
+- **dbo.con_insupd_cuentavaluar** (trigger) — Valida la configuración de cuentas a valuar: no pueden ser cuentas de fluctuación. · Tablas: con_configcuentasRedondeo, con_configcuentasfluctuacion
+- **dbo.con_mod_EstadoAlmacen** (trigger) — Impide inactivar un almacén que se analiza en una cuenta activa. · Tablas: con_cuenta, con_cuentaanal, con_elementoAlmacen, con_elementoanalisis
+- **dbo.con_mod_EstadoEntidad** (trigger) — Impide inactivar una entidad que se analiza en una cuenta activa. · Tablas: con_cuenta, con_cuentaanal, con_elementoEntidad, con_elementoanalisis
+- **dbo.con_mod_EstadoUnidadContable** (trigger) — Impide inactivar una unidad contable que tenga comprobantes sin asentar. · Tablas: con_comprobante, con_comprobanteoperacion
+- **dbo.con_mod_Estadocustodio** (trigger) — Impide inactivar un custodio que se analiza en una cuenta activa. · Tablas: con_cuenta, con_cuentaanal, con_elementoanalisis, con_elementocustodio
+- **dbo.con_mod_Estadotrabajador** (trigger) — Impide inactivar un trabajador que se analiza en una cuenta activa. · Tablas: con_cuenta, con_cuentaanal, con_elementoanalisis, con_elementotrabajador
+- **dbo.con_mod_apertura** (trigger) — Impide modificar el nivel y el tipo de una apertura ya creada. · Tablas: con_apertura, con_aperturasubordinada, con_comprobante, con_cuenta, con_pase
+- **dbo.con_mod_aperturaelemanalisis** (trigger) — Impide modificar las aperturas de elementos de análisis.
+- **dbo.con_mod_aperturasubordinada** (trigger) — Impide modificar las aperturas subordinadas.
+- **dbo.con_mod_comprobante** (trigger) — Impide modificar los datos del comprobante una vez asentado. · Tablas: con_comprobanteoperacion
+- **dbo.con_mod_comprobanteoperacion** (trigger) — Valida la modificación de comprobantes: autoriza al usuario, exige fecha dentro del período de procesamiento y bloquea comprobantes asentados. · Tablas: con_comprobante, con_comprobanteoperacion, con_periodo, gen_nivelacceso, gen_periodo, gen_usuariopermiso
+- **dbo.con_mod_elementodescon** (trigger) — Al cambiar la clave de un elemento desconocido, valida la longitud contra la máscara del formato y propaga la coherencia con las claves de cuenta. · Tablas: con_analisis, con_apertura, con_clasificador, con_cuenta, con_cuentaanal, con_elementoanalisis
+- **dbo.con_nuevacuentaautm** (procedure) — Crea automáticamente una subcuenta bajo una cuenta padre: genera la apertura subordinada según la máscara de nivel siguiente, calcula la clave jerárquica y hereda naturaleza y moneda. · Tablas: con_apertura, con_aperturasubordinada, con_cuenta, con_cuentamoneda, con_cuentanat, con_cuentanatur
+- **dbo.con_operaciones** (procedure) — Operaciones (pases) asentadas de una unidad en un rango de fechas, con opción de incluir comprobantes en otros estados y de moneda extranjera. · Tablas: con_apertura, con_aperturasubordinada, con_clasificador, con_comprobante, con_comprobanteMO, con_comprobanteoperacion
+- **dbo.con_operacionesagr** (procedure) — Operaciones agregadas de un grupo de unidades entre períodos/fechas. · Tablas: con_apertura, con_aperturasubordinada, con_clasificador, con_comprobante, con_comprobanteoperacion, con_cuenta
+- **dbo.con_operacionesagr_desglosado** (procedure) — Operaciones agregadas de un grupo de unidades con desglose por unidad. · Tablas: con_apertura, con_aperturasubordinada, con_clasificador, con_comprobante, con_comprobanteoperacion, con_cuenta
+- **dbo.con_operacionesagregacion** (procedure) — Operaciones agregadas combinando grupos desglosados y unidos entre períodos/fechas.
+- **dbo.con_operacionescierreperiodoautomaticas** (procedure) — Cierre automático de cuentas transitorias: genera el comprobante 'Cerrando cuentas transitorias con saldo' que salda las cuentas de con_cuentatrans (p. ej. 699) y registra la diferencia en las cuentas de redondeo/fluctuación configuradas. · Tablas: con_comprobante, con_comprobanteoperacion, con_configcuentasRedondeo, con_cuentanat, con_operador, con_pase
+- **dbo.con_resumenCtasMA** (procedure) — Resumen de cuentas de mayor análisis con sus saldos por moneda. · Tablas: con_cuenta, con_cuentamoneda, con_saldo, gen_unidadcontable
+- **dbo.con_saldoApertura** (procedure) — REVISAR: procedimiento de prueba/demostración con saldos de apertura hardcodeados en el código (contiene datos reales de ejemplo: caja, banco, cuentas por cobrar). No es lógica de producción.
+- **dbo.con_saldosagr** (procedure) — Saldos agregados de un grupo de unidades a un período. · Tablas: con_apertura, con_aperturasubordinada, con_clasificador, con_comprobante, con_comprobanteoperacion, con_cuenta
+- **dbo.con_saldosagr_desglosado** (procedure) — Saldos agregados de un grupo de unidades con desglose por unidad. · Tablas: con_apertura, con_aperturasubordinada, con_clasificador, con_comprobante, con_comprobanteoperacion, con_cuenta
+- **dbo.con_saldosagregacion** (procedure) — Saldos agregados combinando grupos desglosados y unidos a un período.
+- **dbo.con_salvarElemDescon** (procedure) — Inserta o actualiza un elemento desconocido de análisis (con_elementodescon): crea el elemento de análisis si no existe y guarda su clave/descripción. · Tablas: con_elementoanalisis, con_elementodescon
+- **dbo.con_submayores** (procedure) — Submayores de una lista de cuentas en un rango de fechas (detalle analítico de pases). · Tablas: con_apertura, con_aperturasubordinada, con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta
+- **dbo.con_validacionesagregacion** (procedure) — Validaciones previas a la agregación de saldos/operaciones entre grupos de unidades (coherencia de períodos y posiciones). · Tablas: con_apertura, con_aperturasubordinada, con_comprobante, con_comprobanteoperacion, con_cuenta, con_pase
+- **dbo.con_valuacionunidad** (procedure) — Orquesta la valuación de una unidad: obtiene la tasa de cierre de gen_tasacambio (o tasa plan) y las cuentas de fluctuación configuradas, y genera el comprobante de valuación del período. · Tablas: con_MonedaEjercicioUnidad, con_MonedaEjerciciotasaconstante, con_comprobante, con_comprobanteoperacion, con_comprobantevaluacion, con_configcuentasfluctuacion
+- **dbo.con_valuacionunidadejercicio** (procedure) — Valuación de ejercicio: genera el comprobante de valuación de activos y pasivos (con_configcuentasfluctuacionAP) usando la tasa del ejercicio próximo. · Tablas: con_MonedaEjercicioUnidad, con_MonedaEjerciciotasaconstante, con_comprobante, con_comprobanteoperacion, con_comprobantevaluacion, con_configcuentasfluctuacionAP
+
+## Costos y Procesos (138)
+
+- **dbo.cos_OperacionesCentroCuentaPeriodo** (function) — Devuelve el total de operaciones (pases de gasto) de un centro y cuenta en el período, sumando por jerarquía de claves. · Tablas: cos_pasecentro, con_comprobanteoperacion
+- **dbo.cos_ReporteSaldoCero** (procedure) — Reporte de los centros-cuentas marcados para saldo cero que quedaron con saldo distinto de cero en el período. · Tablas: cos_saldocero, cos_centro, con_cuenta
+- **dbo.cos_SaldoCentroCuenta** (function) — Devuelve el saldo contable de un centro y cuenta a la fecha de cierre del período (saldos menos operaciones). · Tablas: cos_saldo, cos_pasecentro
+- **dbo.cos_SaldoCentroPeriodo** (procedure) — Calcula débito, crédito y saldo de un centro y cuenta en el período, separados en MN y MLC (parámetros de salida). · Tablas: cos_pasecentro, cos_pasesubelemento, con_comprobanteoperacion
+- **dbo.cos_SaldoCentroSecuencia** (procedure) — Calcula el saldo de un centro y cuenta dentro de una secuencia de ejecución de comprobantes. · Tablas: cos_pasecentro, cos_ejecucioncomprob
+- **dbo.cos_SaldoSubelemPeriodo** (procedure) — Calcula el saldo de un subelemento de gasto en un centro, cuenta y período. · Tablas: cos_pasecentro, cos_pasesubelemento
+- **dbo.cos_ac_CierreProceso** (procedure) — Obtiene los saldos de las cuentas de proceso (etapas de la cuenta 700) en MN y MLC del centro del producto para el período activo. · Tablas: cos_ac_productounidad, cos_etapa
+- **dbo.cos_ac_CostoUnitarioProducto** (procedure) — CALCULA el costo unitario del producto (MN y MLC) dividiendo los importes de las cuentas de proceso entre la producción equivalente (producción terminada + existencias + destinos). · Tablas: cos_ac_productounidad, cos_ac_productocostounitario
+- **dbo.cos_ac_InsertDestConceptoInv** (trigger) — Al crear un concepto de inventario en un destino, lo replica automáticamente en todos los productos-destino de ese destino. · Tablas: cos_ac_destinoconceptinv, cos_ac_productodestinoconcepto
+- **dbo.cos_ac_InsertProdDestino** (trigger) — Al asociar un producto a un destino, copia los conceptos de inventario del destino al producto-destino. · Tablas: cos_ac_productodestino, cos_ac_productodestinoconcepto
+- **dbo.cos_ac_SelProductoUnidad** (procedure) — Lista los productos-unidad de la unidad con su costo unitario y cuenta de proceso del período activo. · Tablas: cos_ac_productounidad, cos_ac_productocostounitario
+- **dbo.cos_ac_SelProductoUnidadAjuste** (procedure) — Lista los productos-unidad pendientes de ajuste (no ajustados) que tienen registro de cierre en el período. · Tablas: cos_ac_productounidad, cos_ac_cierreregistroproducto
+- **dbo.cos_ac_existeDocInventario** (procedure) — Verifica si existe un documento de inventario no cerrado para el concepto en el almacén y fecha dados. · Tablas: inv_documento, inv_documentoalm
+- **dbo.cos_ac_existeDocInventarioRegAjuste** (procedure) — Verifica los documentos de inventario asociados a un registro de ajuste. · Tablas: inv_documento, cos_ac_registroajustedocinventario
+- **dbo.cos_ac_insertExistAlmacen** (trigger) — Al crear una existencia por almacén, genera automáticamente su fila de existencia del período activo. · Tablas: cos_ac_existalmacen, cos_ac_existperiodo
+- **dbo.cos_ac_insertExistencia** (trigger) — Al crear una existencia de producción del ejercicio, genera las filas por almacén para cada producto del surtido. · Tablas: cos_ac_existencias, cos_ac_existalmacen
+- **dbo.cos_ac_insertaNuevoEjercicio** (procedure) — Al abrir el ejercicio: actualiza la configuración, crea las existencias de producción y reinicia la marca de ajustado. · Tablas: cos_ac_configuracion, cos_ac_existencias
+- **dbo.cos_ac_insertaNuevoPeriodo** (procedure) — Al abrir el período: crea las existencias del período activo y las filas de costo unitario, y reinicia la marca de ajustado. · Tablas: cos_ac_configuracion, cos_ac_existperiodo, cos_ac_productocostounitario
+- **dbo.cos_ac_prcOprAjustCancAlmacen** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de los almacenes de un ajuste/cancelación de producto para el módulo de cierre. · Tablas: cos_ac_ajustcancalmacen
+- **dbo.cos_ac_prcOprAjustCancDestino** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de los destinos de un ajuste/cancelación para el módulo de cierre. · Tablas: cos_ac_ajustcancdestino
+- **dbo.cos_ac_prcOprAjustCancProducto** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de los productos de un ajuste/cancelación (con cascada a sus almacenes) para el módulo de cierre. · Tablas: cos_ac_ajustcancproducto
+- **dbo.cos_ac_prcOprCierreRegistroDestino** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de las líneas de cierre por destino para el módulo de cierre. · Tablas: cos_ac_cierreregistrodestino
+- **dbo.cos_ac_prcOprCierreRegistroProdDest** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de las cabeceras de registro de cierre producto-destino para el módulo de cierre. · Tablas: cos_ac_cierreregistroproddest
+- **dbo.cos_ac_prcOprCierreRegistroProducto** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de las líneas de cierre por producto: producción equivalente y ajustes MN/MLC (con cascada a destinos) para el módulo de cierre. · Tablas: cos_ac_cierreregistroproducto
+- **dbo.cos_ac_prcOprConfigCuentaProceso** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de las cuentas de proceso de la configuración del cierre para el módulo de cierre. · Tablas: cos_ac_configcuentaproceso
+- **dbo.cos_ac_prcOprConfiguracion** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de la configuración del cierre: ejercicio/período activo y conceptos de ajuste (con cascada a cuentas de proceso) para el módulo de cierre. · Tablas: cos_ac_configuracion
+- **dbo.cos_ac_prcOprDestino** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de los destinos de producción; al insertar replica el destino en todas las unidades contables para el módulo de cierre. · Tablas: cos_ac_destino, cos_ac_destinounidad
+- **dbo.cos_ac_prcOprDestinoConceptInv** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de los conceptos de inventario de un destino para el módulo de cierre. · Tablas: cos_ac_destinoconceptinv
+- **dbo.cos_ac_prcOprDestinoCuentaProceso** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de las cuentas de proceso de un destino para el módulo de cierre. · Tablas: cos_ac_destinocuentaproceso
+- **dbo.cos_ac_prcOprDestinoUnidad** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de la relación destino-unidad contable para el módulo de cierre. · Tablas: cos_ac_destinounidad
+- **dbo.cos_ac_prcOprExistAlmacen** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de las existencias de producción por almacén para el módulo de cierre. · Tablas: cos_ac_existalmacen
+- **dbo.cos_ac_prcOprExistPeriodo** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de las existencias de producción por período para el módulo de cierre. · Tablas: cos_ac_existperiodo
+- **dbo.cos_ac_prcOprExistencias** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de las existencias de producción en proceso del ejercicio para el módulo de cierre. · Tablas: cos_ac_existencias
+- **dbo.cos_ac_prcOprGrupoProducto** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de los grupos de producto para el módulo de cierre. · Tablas: cos_ac_grupoproducto
+- **dbo.cos_ac_prcOprProducto** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de los productos (con cascada a dependencias y producto-unidad) para el módulo de cierre. · Tablas: cos_ac_producto
+- **dbo.cos_ac_prcOprProductoCostoUnitario** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de el costo unitario del producto por período para el módulo de cierre. · Tablas: cos_ac_productocostounitario
+- **dbo.cos_ac_prcOprProductoDependencia** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de las dependencias entre productos para el módulo de cierre. · Tablas: cos_ac_productodependencia
+- **dbo.cos_ac_prcOprProductoDestino** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de la relación producto-destino para el módulo de cierre. · Tablas: cos_ac_productodestino
+- **dbo.cos_ac_prcOprProductoInventario** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de las cuentas contables del producto: inventario, gasto MN/MLC, centro de registro y producción terminada para el módulo de cierre. · Tablas: cos_ac_productoinventario
+- **dbo.cos_ac_prcOprProductoSurtido** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de el surtido de productos que componen un producto para el módulo de cierre. · Tablas: cos_ac_productosurtido
+- **dbo.cos_ac_prcOprProductoUnidad** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de la relación producto-unidad (producto × grupo de producto) para el módulo de cierre. · Tablas: cos_ac_productounidad
+- **dbo.cos_ac_prcOprProductoUnidadCosto** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de los centros de costo vinculados a un producto-unidad para el cálculo de costo para el módulo de cierre. · Tablas: cos_ac_productounidadcosto
+- **dbo.cos_ac_prcOprRegistroAjustCanc** (procedure) — CRUD (insertar/modificar/eliminar con cascada) de la cabecera del registro de ajuste/cancelación: observaciones, operación, período y unidad para el módulo de cierre. · Tablas: cos_ac_registroajustcanc
+- **dbo.cos_ac_prcOprRegistroProductoInventario** (procedure) — Vincula documentos de inventario a un registro de ajuste (insertar), los consulta o los desvincula. · Tablas: cos_ac_registroajustedocinventario, inv_documento
+- **dbo.cos_ac_prcSelAjustCancAlmacen** (procedure) — Consulta de mantenimiento del cierre: lista los almacenes vinculados a un ajuste/cancelación de producto. · Tablas: cos_ac_ajustcancalmacen
+- **dbo.cos_ac_prcSelAjustCancDestino** (procedure) — Consulta de mantenimiento del cierre: lista los destinos vinculados a un ajuste/cancelación. · Tablas: cos_ac_ajustcancdestino
+- **dbo.cos_ac_prcSelAjustCancProducto** (procedure) — Consulta de mantenimiento del cierre: lista los productos-unidad de un registro de ajuste/cancelación. · Tablas: cos_ac_ajustcancproducto
+- **dbo.cos_ac_prcSelCierreDestinoProducto** (procedure) — Resume el cierre de un producto-unidad en el período: volumen por destino con su cuenta, centro y subelementos MN/MLC. · Tablas: cos_ac_productounidad, cos_ac_productodestino, cos_ac_destinocuentaproceso
+- **dbo.cos_ac_prcSelCierreRegistroDestino** (procedure) — Consulta de mantenimiento del cierre: lista los registros de cierre por destino. · Tablas: cos_ac_cierreregistrodestino
+- **dbo.cos_ac_prcSelCierreRegistroProdDest** (procedure) — Consulta de mantenimiento del cierre: lista los registros de cierre producto-destino del período y unidad. · Tablas: cos_ac_cierreregistroproddest
+- **dbo.cos_ac_prcSelCierreRegistroProducto** (procedure) — Consulta de mantenimiento del cierre: lista las líneas de cierre de un registro (producción equivalente y ajustes MN/MLC); por id muestra el ajuste neto respecto al período anterior. · Tablas: cos_ac_cierreregistroproducto
+- **dbo.cos_ac_prcSelConceptoInventario** (procedure) — Consulta de mantenimiento del cierre: lista un concepto de inventario. · Tablas: inv_concepto, inv_regdocum
+- **dbo.cos_ac_prcSelConfigCuentaProceso** (procedure) — Consulta de mantenimiento del cierre: lista las cuentas de proceso de una configuración. · Tablas: cos_ac_configcuentaproceso
+- **dbo.cos_ac_prcSelConfiguracion** (procedure) — Consulta de mantenimiento del cierre: lista la configuración del cierre: ejercicio/período activo y conceptos de ajuste. · Tablas: cos_ac_configuracion
+- **dbo.cos_ac_prcSelDatosAlmacen** (procedure) — Consulta de mantenimiento del cierre: lista los datos de un almacén. · Tablas: gen_almacen
+- **dbo.cos_ac_prcSelDatosCentro** (procedure) — Consulta de mantenimiento del cierre: lista los datos de un centro de costo. · Tablas: cos_centro
+- **dbo.cos_ac_prcSelDatosConceptoInv** (procedure) — Consulta de mantenimiento del cierre: lista los datos de un concepto de inventario. · Tablas: inv_concepto
+- **dbo.cos_ac_prcSelDatosCuenta** (procedure) — Consulta de mantenimiento del cierre: lista los datos de una cuenta contable con sus aperturas y naturaleza. · Tablas: con_cuenta
+- **dbo.cos_ac_prcSelDatosProductoInventario** (procedure) — Consulta de mantenimiento del cierre: lista los datos de un producto de inventario con su unidad de medida. · Tablas: gen_producto, gen_medida
+- **dbo.cos_ac_prcSelDatosSubelemento** (procedure) — Consulta de mantenimiento del cierre: lista los datos de un subelemento de gasto. · Tablas: cos_subelementogasto
+- **dbo.cos_ac_prcSelDestino** (procedure) — Consulta de mantenimiento del cierre: lista los datos de un destino de producción. · Tablas: cos_ac_destino
+- **dbo.cos_ac_prcSelDestinoConceptInv** (procedure) — Consulta de mantenimiento del cierre: lista los conceptos de inventario asociados a un destino. · Tablas: cos_ac_destinoconceptinv
+- **dbo.cos_ac_prcSelDestinoCuentaProceso** (procedure) — Consulta de mantenimiento del cierre: lista las cuentas de proceso asociadas a un destino. · Tablas: cos_ac_destinocuentaproceso
+- **dbo.cos_ac_prcSelDestinoUnidad** (procedure) — Consulta de mantenimiento del cierre: lista la relación destino-unidad contable. · Tablas: cos_ac_destinounidad
+- **dbo.cos_ac_prcSelExistAlmacen** (procedure) — Consulta de mantenimiento del cierre: lista las existencias de producción por almacén del período activo. · Tablas: cos_ac_existalmacen
+- **dbo.cos_ac_prcSelExistCierreProducto** (procedure) — Consulta las existencias del cierre de un producto-unidad: cantidad e importes MN/MLC por almacén. · Tablas: cos_ac_productosurtido, inv_existencia
+- **dbo.cos_ac_prcSelExistPeriodo** (procedure) — Consulta de mantenimiento del cierre: lista las existencias de producción por período. · Tablas: cos_ac_existperiodo
+- **dbo.cos_ac_prcSelExistencias** (procedure) — Consulta de mantenimiento del cierre: lista las existencias de producción en proceso del ejercicio para un producto-unidad. · Tablas: cos_ac_existencias
+- **dbo.cos_ac_prcSelGrupoProducto** (procedure) — Consulta de mantenimiento del cierre: lista los grupos de producto de la unidad contable. · Tablas: cos_ac_grupoproducto
+- **dbo.cos_ac_prcSelProducto** (procedure) — Consulta de mantenimiento del cierre: lista el catálogo de productos del cierre: código, descripción y unidad de medida. · Tablas: cos_ac_producto
+- **dbo.cos_ac_prcSelProductoCostoUnitario** (procedure) — Consulta de mantenimiento del cierre: lista el costo unitario MN/MLC y la producción equivalente de un producto en el período. · Tablas: cos_ac_productocostounitario
+- **dbo.cos_ac_prcSelProductoDependencia** (procedure) — Consulta de mantenimiento del cierre: lista las dependencias entre productos (qué producto depende de cuál). · Tablas: cos_ac_productodependencia
+- **dbo.cos_ac_prcSelProductoDestino** (procedure) — Consulta de mantenimiento del cierre: lista los productos asociados a un destino-unidad. · Tablas: cos_ac_productodestino
+- **dbo.cos_ac_prcSelProductoInventario** (procedure) — Consulta de mantenimiento del cierre: lista las cuentas contables vinculadas al producto: inventario, gasto MN/MLC y producción terminada. · Tablas: cos_ac_productoinventario
+- **dbo.cos_ac_prcSelProductoSurtido** (procedure) — Consulta de mantenimiento del cierre: lista el surtido de productos de inventario que componen un producto. · Tablas: cos_ac_productosurtido
+- **dbo.cos_ac_prcSelProductoUnidad** (procedure) — Lista los productos-unidad de la unidad con su costo unitario y cuenta de proceso del período activo (pantalla principal del cierre). · Tablas: cos_ac_productounidad, cos_ac_productocostounitario, cos_ac_grupoproducto
+- **dbo.cos_ac_prcSelProductoUnidadCosto** (procedure) — Consulta de mantenimiento del cierre: lista los centros de costo vinculados a un producto-unidad para el cálculo. · Tablas: cos_ac_productounidadcosto
+- **dbo.cos_ac_prcSelRegistroAjustCanc** (procedure) — Consulta de mantenimiento del cierre: lista los datos de un registro de ajuste/cancelación. · Tablas: cos_ac_registroajustcanc
+- **dbo.cos_agr_EditarGrupos** (procedure) — Inserta, actualiza o elimina el grupo de subelementos agregados de un subelemento. · Tablas: cos_agr_gruposubelemento
+- **dbo.cos_asoccentros** (procedure) — Devuelve los centros de costo asociados a una cuenta de proceso dada (centros de las etapas de la cuenta). · Tablas: cos_cuentasasociadas, cos_centro, cos_cuentaproceso
+- **dbo.cos_centro_ult_nivel** (procedure) — Lista los centros de último nivel (hoja) de la unidad, que no tienen aperturas subordinadas. · Tablas: cos_centro, cos_apertura, cos_aperturasub
+- **dbo.cos_centrocambiarclave** (procedure) — Cambia la clave de un centro de costo propagando el cambio a las claves de sus centros descendientes. · Tablas: cos_centro
+- **dbo.cos_centrooperaciones** (procedure) — Suma las operaciones (pases de gasto) de un centro y cuenta en un rango de fechas y estados. · Tablas: cos_pasecentro, con_comprobanteoperacion
+- **dbo.cos_centros_ultNiveles** (procedure) — Devuelve los centros de último nivel asociados a una cuenta de proceso. · Tablas: cos_centro, cos_cuentasasociadas
+- **dbo.cos_centrosaldo** (procedure) — Devuelve el saldo total de un centro (incluyendo descendientes por jerarquía de clave) en la unidad. · Tablas: cos_saldo, cos_centro
+- **dbo.cos_centroultnivelunidades** (procedure) — Verifica si un centro tiene aperturas subordinadas en alguna unidad (devuelve 0 si las tiene). · Tablas: cos_centro, cos_aperturasub
+- **dbo.cos_cierrecuentasproc** (procedure) — CIERRE DE EJERCICIO de las cuentas de proceso: genera el comprobante que traslada los saldos de las cuentas-etapa de producción en proceso a sus cuentas destino (MN y MLC), con registros de gasto anexos; valida y opcionalmente asienta. · Tablas: cos_saldo, con_comprobante, con_pase, cos_registrogasto
+- **dbo.cos_clasificador_del** (trigger) — Al eliminar el clasificador de centros, marca su formato como no en uso. · Tablas: cos_clasificador, gen_formato
+- **dbo.cos_claveagr** (procedure) — Resuelve la clave agregada de un centro buscando en los agregadores de centros. · Tablas: cos_centro, cos_agr_centroagregador
+- **dbo.cos_costoventas** (procedure) — Reporte del costo de ventas del período por subelemento de gasto (columna del período y acumulado del ejercicio), por área/unidad/grupo, con tasa de conversión. · Tablas: cos_pasesubelemento, cos_pasecentro, con_comprobanteoperacion
+- **dbo.cos_costoventaspartidas** (procedure) — Igual que el anterior pero agrupado por partida de gasto. · Tablas: cos_pasesubelemento, cos_subelementogasto, con_comprobanteoperacion
+- **dbo.cos_elim_aperturasub** (trigger) — Cascada al borrar una apertura subordinada: elimina la apertura asociada. · Tablas: cos_aperturasub, cos_apertura
+- **dbo.cos_elim_centro** (trigger) — Cascada al borrar un centro: elimina sus aperturas subordinadas y aperturas huérfanas (salvo la inicial). · Tablas: cos_centro, cos_aperturasub, cos_apertura
+- **dbo.cos_elim_cuentagasto** (trigger) — Cascada al borrar una cuenta: elimina su entrada de saldocero y su etapa de gasto. · Tablas: con_cuenta, cos_etapa, cos_saldocero
+- **dbo.cos_elim_destinos** (trigger) — Cascada al borrar un destino de traspaso: elimina sus nodos de traspaso. · Tablas: cos_destinotraspaso, cos_nodotraspaso
+- **dbo.cos_elim_origenesydestinos** (trigger) — Cascada al borrar un origen de traspaso: elimina sus nodos de traspaso. · Tablas: cos_origentraspaso, cos_nodotraspaso
+- **dbo.cos_elim_pasecentro** (trigger) — Prohíbe borrar pases de centro pertenecientes a comprobantes ya asentados. · Tablas: cos_pasecentro, con_comprobanteoperacion
+- **dbo.cos_elim_pasesubelemento** (trigger) — Cascada al borrar un pase de subelemento: elimina el pase de centro asociado. · Tablas: cos_pasesubelemento, cos_pasecentro
+- **dbo.cos_elim_registrogasto** (trigger) — Prohíbe borrar registros de gasto de comprobantes asentados; si no lo está, elimina en cascada el registro anexo contable. · Tablas: cos_registrogasto, con_registroanexo
+- **dbo.cos_elim_saldo** (trigger) — Prohíbe eliminar saldos de centros que tengan débito, crédito o saldo distinto de cero. · Tablas: cos_saldo
+- **dbo.cos_elim_saldoMO** (trigger) — Igual que el anterior pero para saldos en moneda original. · Tablas: cos_saldomo
+- **dbo.cos_estadodeproceso** (procedure) — Reporte pivote 'estado del proceso': una columna por etapa de la cuenta de proceso y una fila por centro de costo, con saldos y operaciones (SQL dinámico). · Tablas: cos_saldo, cos_pasecentro, cos_etapa
+- **dbo.cos_gastopartidas** (procedure) — Reporte de gastos del período por partida de gasto (cuenta-centro-subelemento). · Tablas: cos_pasecentro, cos_pasesubelemento
+- **dbo.cos_gastosubelem** (procedure) — Reporte de gastos del período por subelemento de gasto. · Tablas: cos_pasecentro, cos_pasesubelemento
+- **dbo.cos_gastosubelemconfig** (procedure) — Reporte de gastos configurable por idreporte: filtra centros, partidas, elementos, subelementos y unidades predefinidos. · Tablas: cos_configreppartida, cos_configrepelemento, cos_configrepsubelemento
+- **dbo.cos_gpcentro** (procedure) — Calcula saldos por unidad, centro y cuenta en el período usando una CTE con funciones de ventana. · Tablas: con_comprobante, con_pase, cos_centrocuenta
+- **dbo.cos_ins_apertura** (trigger) — Valida que el nivel de la apertura de centros pertenezca al formato del clasificador. · Tablas: cos_apertura, gen_mascara
+- **dbo.cos_ins_aperturasub** (trigger) — Valida que la apertura subordinada tenga nivel mayor que el del centro y que no exista más de una por centro y unidad. · Tablas: cos_aperturasub, cos_apertura
+- **dbo.cos_ins_aperturasub_activos** (trigger) — Prohíbe subordinar un centro que tenga activos fijos asociados en el módulo de medios básicos. · Tablas: cos_aperturasub, mb_activo
+- **dbo.cos_ins_aperturasub_ctagasto** (trigger) — Prohíbe subordinar aperturas a cuentas de gasto más allá del segundo nivel de la máscara. · Tablas: con_aperturasubordinada, cos_etapa
+- **dbo.cos_ins_clasificador** (trigger) — Exige que exista un único clasificador de centros, con apertura inicial no subordinada y sin unidad asignada. · Tablas: cos_clasificador
+- **dbo.cos_ins_etapa_aperturasub** (trigger) — Una cuenta no puede declararse etapa de gasto si tiene apertura subordinada; si no, registra la asociación etapa-centro agregador. · Tablas: cos_etapa, con_aperturasubordinada, cos_cuentasasociadas
+- **dbo.cos_ins_saldo** (trigger) — Solo permite guardar saldos de centros de último nivel (los saldos se capturan en los centros hoja). · Tablas: cos_saldo, cos_centro
+- **dbo.cos_ins_saldoMO** (trigger) — Igual que el anterior para saldos en moneda original. · Tablas: cos_saldomo, cos_centro
+- **dbo.cos_ins_traspaso** (trigger) — Valida las reglas de un traspaso: subelementos activos, del elemento de traspaso, MN en moneda nacional y MLC en convertible, y porciento no negativo. · Tablas: cos_traspaso, cos_subelementogasto
+- **dbo.cos_insert_DestinoUnidad** (trigger) — Al asociar un destino a una unidad, crea automáticamente la relación de todos los productos-unidad de la unidad con ese destino. · Tablas: cos_ac_destinounidad, cos_ac_productodestino
+- **dbo.cos_insertaGrupoporUnidad** (procedure) — Crea el grupo de producto '01' por defecto en cada unidad contable que no tenga grupo. · Tablas: cos_ac_grupoproducto, gen_unidadcontable
+- **dbo.cos_mod_apertura** (trigger) — Prohíbe cambiar el nivel de una apertura o moverla de unidad cuando ya tiene centros con aperturas subordinadas. · Tablas: cos_apertura, cos_aperturasub
+- **dbo.cos_mod_aperturasub** (trigger) — Bloquea totalmente cualquier modificación de una apertura subordinada. · Tablas: cos_aperturasub
+- **dbo.cos_operaciones** (procedure) — Reporte base de operaciones de costos: movimientos de gasto del período agregados por cuenta (jerarquía de máscara), centro y subelemento. · Tablas: cos_pasecentro, con_comprobanteoperacion
+- **dbo.cos_operacionesagr** (procedure) — Variante agregada del reporte de operaciones de costos (por unidad de agrupación). · Tablas: cos_pasecentro, con_comprobanteoperacion
+- **dbo.cos_operacionesagr_desglosado** (procedure) — Operaciones de costos agregadas con desglose por cada unidad del grupo. · Tablas: cos_pasecentro, con_comprobanteoperacion
+- **dbo.cos_operacionesagregacion** (procedure) — Operaciones de costos en formato de tabla de agregación por grupo de unidades. · Tablas: cos_pasecentro, con_comprobanteoperacion
+- **dbo.cos_oprcentrocuenta** (procedure) — Inserta o actualiza la relación centro-cuenta (marcando ingreso si la cuenta empieza con 9); si no se pasa cuenta, la elimina. · Tablas: cos_centrocuenta
+- **dbo.cos_registrogasto_act** (procedure) — Registra o acumula el pase de gasto de un centro en un registro, asignando su subelemento. · Tablas: cos_pasecentro, cos_pasesubelemento
+- **dbo.cos_registrogasto_asentar** (procedure) — Al asentar el comprobante de gastos, traslada los pases de gasto a los saldos por centro-cuenta-unidad (cos_saldo y cos_saldoMO en moneda original). · Tablas: cos_pasecentro, cos_saldo, cos_saldomo
+- **dbo.cos_saldocentrocuentaproceso** (procedure) — Consulta los saldos de las etapas de las cuentas de proceso por centro. · Tablas: cos_saldo, cos_cuentasasociadas, cos_cuentaproceso
+- **dbo.cos_saldoproceso** (procedure) — Reporte de saldos del proceso (cuenta 700) por centro de primer nivel y etapa en el período. · Tablas: cos_saldo, cos_centro, cos_etapa
+- **dbo.cos_saldosagr** (procedure) — Reporte de saldos agregados por cuenta, centro y subelemento con jerarquía de máscara del clasificador. · Tablas: cos_saldo, cos_pasecentro
+- **dbo.cos_saldosagr_desglosado** (procedure) — Saldos agregados desglosados por cada unidad del grupo. · Tablas: cos_saldo, cos_pasecentro
+- **dbo.cos_saldosagregacion** (procedure) — Saldos de costos en formato de tabla de agregación por grupo de unidades. · Tablas: cos_saldo, cos_pasecentro
+- **dbo.cos_subelementoperaciones** (procedure) — Operaciones y saldos por subelemento de gasto en el ejercicio: saldo inicial más movimientos del período. · Tablas: cos_pasecentro, cos_pasesubelemento
+- **dbo.cos_subelmagr** (procedure) — Resuelve el subelemento agregador para una clave de subelemento dada. · Tablas: cos_subelementogasto, cos_agr_gruposubelemento
+- **dbo.cos_traspasoelementopuro** (procedure) — Consulta los pases de traspaso de un centro y cuenta en el período, por subelemento e importe. · Tablas: cos_pasesubelemento, cos_pasecentro, con_pase
+- **dbo.pdv_ventas_para_agregacion** (procedure) — Reporte de ventas del punto de venta (productos y servicios) por unidad, registradora, fecha, precio y cantidad, para agregación. · Tablas: pdv_ventas, pdv_ventasproductos
+- **dbo.prd_SetOrdenesFactura** (procedure) — Vincula una lista de órdenes (separadas por comas) a una factura. · Tablas: prd_ordenesfactura
+- **dbo.prd_TomarOrdenesFacturarCliente** (procedure) — Toma las órdenes facturables pendientes de un cliente (estados 2-3, no vinculadas a factura). · Tablas: prd_ordenes, prd_ordencliente
+- **dbo.prd_TomarServiciosOrdenes** (procedure) — Consolida servicios y cantidades de una lista de órdenes para armar la factura. · Tablas: prd_ordenes, prd_ordenservicio
+
+## Misceláneos (186)
+
+- **dbo.del_ElemGastMat** (trigger) — Elimina el elemento de gasto de materiales · Tablas: cos_subelementogasto, pln_FilaBalMaterial, pln_Material
+- **dbo.del_concepto_ajuste_criterio** (trigger) — Elimina el concepto de ajuste por criterio · Tablas: con_criterio
+- **dbo.deletecriterio** (trigger) — Elimina tecriterio · Tablas: con_criterio
+- **dbo.drep_balancecomprob** (procedure) — Balance de comprobación por unidades y rango de fechas con niveles de cuenta · Tablas: con_apertura, con_comprobante, con_comprobanteoperacion, con_cuenta, con_cuentadescrip, con_cuentanatur
+- **dbo.drep_buscarvalor** (procedure) — Busca un valor en los reportes del diseñador · Tablas: drep_, drep_celda, drep_columna, drep_fila, drep_reporte, drep_resultado
+- **dbo.drep_gastosubelem** (procedure) — Reporte de gastos por subelemento · Tablas: con_comprobante, con_comprobanteoperacion, con_cuenta, con_pase, con_registroanexo, cos_apertura
+- **dbo.gct_IniciarProc** (procedure) — Inicia el proceso de gestión comercial creando el período de la unidad · Tablas: con_periodo, gct_periodo, gen_periodo
+- **dbo.gct_selcategoria** (procedure) — Selecciona categoria para la gestión comercial (selector de la UI) · Tablas: Fac_TalonRegistro, gct_Categoria
+- **dbo.gct_selcomprador** (procedure) — Selecciona comprador para la gestión comercial (selector de la UI) · Tablas: gct_comprador, gen_trabajador
+- **dbo.gct_selcontenedor** (procedure) — Selecciona contenedor para la gestión comercial (selector de la UI) · Tablas: gct_Contenedor
+- **dbo.gct_selembarque** (procedure) — Selecciona embarque para la gestión comercial (selector de la UI) · Tablas: gct_Embarque
+- **dbo.gct_selfacturas** (procedure) — Selecciona facturas para la gestión comercial (selector de la UI) · Tablas: Fac_Estadodoc, fac_factura, gct_Facturas, gen_entidad
+- **dbo.gct_selproveedor** (procedure) — Selecciona proveedor para la gestión comercial (selector de la UI) · Tablas: gct_proveedor, gct_tipoproveedor, gen_entidad
+- **dbo.gct_selrecepcion** (procedure) — Selecciona recepcion para la gestión comercial (selector de la UI) · Tablas: gct_Embarque, gct_Regimen, gct_categoria, gct_estado, gct_recepcion, gct_remision
+- **dbo.gct_selrecepproveedor** (procedure) — Selecciona recepproveedor para la gestión comercial (selector de la UI) · Tablas: gct_RecepProveedor, gen_entidad
+- **dbo.gct_selregimen** (procedure) — Selecciona regimen para la gestión comercial (selector de la UI) · Tablas: gct_Regimen
+- **dbo.gct_selremision** (procedure) — Selecciona remision para la gestión comercial (selector de la UI) · Tablas: gct_Regimen, gct_remision
+- **dbo.gct_selservicios** (procedure) — Selecciona servicios para la gestión comercial (selector de la UI) · Tablas: Fac_CodServicios, gct_Servicios, gen_entidad, gen_medida
+- **dbo.gct_seltipoproveedor** (procedure) — Selecciona tipoproveedor para la gestión comercial (selector de la UI) · Tablas: gct_tipoproveedor
+- **dbo.ins_fac_factura** (trigger) — Inserta datos de configuración inicial de fac factura (instalación/carga inicial)
+- **dbo.ins_inv_cuentadesgaste** (trigger) — Inserta datos de configuración inicial de inv cuentadesgaste (instalación/carga inicial) · Tablas: con_apertura, con_aperturasubordinada, con_subsistemacta, cos_etapa, gen_almacen, gen_custodio
+- **dbo.ins_inv_cuentasalm** (trigger) — Inserta datos de configuración inicial de inv cuentasalm (instalación/carga inicial) · Tablas: con_apertura, con_aperturasubordinada, con_subsistemacta, cos_etapa, gen_almacen, gen_custodio
+- **dbo.ins_inv_cuentascust** (trigger) — Inserta datos de configuración inicial de inv cuentascust (instalación/carga inicial) · Tablas: con_apertura, con_aperturasubordinada, con_subsistemacta, cos_etapa, gen_almacen, gen_custodio
+- **dbo.ins_inv_documentotransfrec** (trigger) — Inserta datos de configuración inicial de inv documentotransfrec (instalación/carga inicial) · Tablas: inv_documento, inv_documentomlc
+- **dbo.ins_inv_existenciadesgaste** (trigger) — Inserta datos de configuración inicial de inv existenciadesgaste (instalación/carga inicial) · Tablas: inv_cuentadesgaste, inv_existencia, inv_existenciacust, inv_existenciadesgaste
+- **dbo.log_ins_numero_solicitud** (trigger) — Selecciona _numero_solicitud del módulo de logística (selector de la UI) · Tablas: lo, log_configgeneral, log_solicitud
+- **dbo.log_selClasificacion** (procedure) — Selecciona clasificacion del módulo de logística (selector de la UI) · Tablas: log_clasificacion
+- **dbo.log_selembalaje** (procedure) — Selecciona embalaje del módulo de logística (selector de la UI) · Tablas: log_embalaje
+- **dbo.log_selproduccion** (procedure) — Selecciona produccion del módulo de logística (selector de la UI) · Tablas: gen_unidadcontable, log_produccion, log_tipoproduccion
+- **dbo.log_selsecciones** (procedure) — Selecciona secciones del módulo de logística (selector de la UI) · Tablas: log_secciones
+- **dbo.BorrarCriterioInv** (trigger) — Trigger que impide borrar criterios de inventario referenciados · Tablas: cp, inv_conceppred
+- **dbo.CtaBancoEmpresa** (function) — Función que devuelve la cuenta bancaria de la empresa · Tablas: GEN_MONEDA, fac_CodCtaBanco, fac_factura, gen_sucursalbanco
+- **dbo.CtaBancoEntidad** (function) — Función que devuelve la cuenta bancaria de la entidad · Tablas: gen_ctabancoentidad, gen_moneda, gen_sucursalbanco
+- **dbo.DeleteAjustesVac** (trigger) — Trigger que impide eliminar ajustes de vacaciones · Tablas: nom_documento_detalle_subvacaciones
+- **dbo.Fac_Accroles** (procedure) — Verifica los roles de acceso del usuario para facturación · Tablas: gen_nivelacceso, gen_usuario, gen_usuariopermiso
+- **dbo.Fac_AlmacenAdressFactura** (function) — Devuelve el dato de almacén AdressFactura para la factura · Tablas: Fac_DetalleBSI, Gen_almacen, fac_detallebs
+- **dbo.Fac_AlmacenDescFactura** (function) — Devuelve el dato de almacén DescFactura para la factura · Tablas: Fac_DetalleBSI, Gen_almacen, fac_detallebs
+- **dbo.Fac_AlmacenFactura** (function) — Devuelve el dato de almacén Factura para la factura · Tablas: Fac_DetalleBSI, Gen_almacen, fac_detallebs
+- **dbo.Fac_CBancoIdioma** (function) — Devuelve la etiqueta en el idioma activo: CBanco · Tablas: Fac_Codctabanco, Fac_CodctabancoIdioma, gen_idioma
+- **dbo.Fac_CalidadValor** (function) — Devuelve el valor de la propiedad de calidad del producto facturado · Tablas: Fac_DetalleBS, Fac_MonedaFac, fac_ConfigGeneral, fac_Valorexpresion, fac_detallebs, fac_factura
+- **dbo.Fac_CodBancoCorresponsal** (function) — Devuelve el dato bancario CodBancoCorresponsal para el impreso de la factura · Tablas: fac_CodBcoCorresponsal, fac_facturabcocorr
+- **dbo.Fac_CodBancoMC** (function) — Devuelve el dato bancario CodBancoMC para el impreso de la factura · Tablas: fac_CodctaBanco, fac_factura
+- **dbo.Fac_CodBancoMO** (function) — Devuelve el dato bancario CodBancoMO para el impreso de la factura · Tablas: fac_CodctaBanco, fac_factura
+- **dbo.Fac_CodigoDetalle** (function) — Devuelve el código de detalle de la factura · Tablas: fac_codservicios, gen_producto, mb_Activo
+- **dbo.Fac_ComerNameIdioma** (function) — Devuelve la etiqueta en el idioma activo: ComerName · Tablas: Fac_comercial, Fac_comercialIdioma, gen_idioma
+- **dbo.Fac_ComportamientoFactura** (procedure) — Calcula el comportamiento de la factura (estados/flujo) · Tablas: Fac_DetalleBS, fac_Factura, fac_monedafac, fac_obligacion, fac_talon, fac_talonregistro
+- **dbo.Fac_ComportamientoPlan** (procedure) — Calcula el comportamiento del plan de facturación · Tablas: Fac_ContratoFactura, Fac_MonedaFac, Fac_detalleBS, fac_factura, gen_entidad, gen_moneda
+- **dbo.Fac_ConfirmarDescuento** (procedure) — Confirma el descuento aplicado a la factura · Tablas: Fac_CtoIngresos, Fac_DetalleBS, Fac_MonedaCtaIngreso, fac_CtaDescuento, fac_Factura, fac_MonedaFac
+- **dbo.Fac_Consdocumentos_f** (procedure) — Consolida documentos de facturación · Tablas: Fac_Factura, Fac_tipoFactura, fac_estadodoc, gen_entidad, gen_usuario
+- **dbo.Fac_ContratoCodigoDetalle** (function) — Devuelve el dato del contrato: CodigoDetalle · Tablas: Fac_GrupoProduccion, Fac_GrupoServicio, fac_codservicios, gen_producto
+- **dbo.Fac_ContratoDescDetalle** (function) — Devuelve el dato del contrato: DescDetalle · Tablas: Fac_GrupoProduccion, Fac_GrupoServicio, fac_codservicios, gen_producto
+- **dbo.Fac_CtaBancoMC** (function) — Devuelve el dato bancario CtaBancoMC para el impreso de la factura · Tablas: fac_CodctaBanco, fac_factura
+- **dbo.Fac_CtaBancoMO** (function) — Devuelve el dato bancario CtaBancoMO para el impreso de la factura · Tablas: fac_CodctaBanco, fac_factura
+- **dbo.Fac_CtoArancel_Add** (trigger) — Trigger al agregar arancel al contrato
+- **dbo.Fac_CtoContrapAddCto** (trigger) — Trigger al agregar contraparte al contrato
+- **dbo.Fac_CtoContrap_DelCto** (trigger) — Trigger al eliminar contraparte del contrato · Tablas: fac_detallebs
+- **dbo.Fac_DesBancoCorresponsal** (function) — Devuelve el dato bancario DesBancoCorresponsal para el impreso de la factura · Tablas: fac_CodBcoCorresponsal, fac_facturabcocorr
+- **dbo.Fac_DescDetalle** (function) — Devuelve la descripción de Detalle para el impreso de la factura · Tablas: Inv_lote, fac_codservicios, gen_producto, inv_lotefechafabric, inv_lotefechavenc, mb_Activo
+- **dbo.Fac_DescripcionCadena** (function) — Devuelve la descripción de Cadena para el impreso de la factura · Tablas: gen_Clasificadorprod, gen_producto
+- **dbo.Fac_DescripcionContrato** (function) — Devuelve la descripción de Contrato para el impreso de la factura · Tablas: fac_contrato, fac_contratofactura
+- **dbo.Fac_DescripcionImpuesto** (function) — Devuelve la descripción de Impuesto para el impreso de la factura · Tablas: Fac_claimpuesto
+- **dbo.Fac_DescuentoValor** (function) — Devuelve el valor del descuento/retención aplicado · Tablas: Fac_Descuentos_Factura, Fac_Retencion
+- **dbo.Fac_DifVentasInsumo** (procedure) — Calcula diferencias entre ventas e insumos · Tablas: Fac_Factura, Fac_monedaFac, fac_documentoinv, fac_factura, gen_moneda, inv_congifgeneral
+- **dbo.Fac_DiferenciaVtaInsumo** (procedure) — Calcula la diferencia venta-insumo (variante) · Tablas: Fac_DetalleBSI, Fac_Factura, Fac_monedaFac, fac_detallebs, fac_documentoinv, gen_moneda
+- **dbo.Fac_Disponibilidad** (procedure) — Calcula la disponibilidad de productos para facturar · Tablas: Fac_DetalleBSI, fac_detalleBs, fac_factura, inv_existencia, inv_existenciaalm, inv_existenciareserva
+- **dbo.Fac_DocDiferencias** (procedure) — Documento de diferencias de facturación · Tablas: fac_documentoinv, fac_factura, fac_facturaAlm, fac_facturaalm, inv_documento, inv_movimiento
+- **dbo.Fac_Docaft** (procedure) — Documento AFT de facturación · Tablas: Fac_Factura, Fac_factura, Fac_monedaFac, fac_ctoaft, fac_ctocontrap, fac_detallebs
+- **dbo.Fac_EliminarRegistros** (trigger) — Trigger que elimina registros asociados a la factura · Tablas: fac_talonnumeracion
+- **dbo.Fac_ExistenciaProd** (function) — Devuelve la existencia del producto en inventario para la factura · Tablas: fac_documentoinv, inv_documentoalm, inv_movimiento
+- **dbo.Fac_FacturaTotalImporteMC** (function) — Calcula el total del importe de la factura (en cifras o en letras) · Tablas: fac_detallebs
+- **dbo.Fac_FacturaTotalImporteMO** (function) — Calcula el total del importe de la factura (en cifras o en letras) · Tablas: fac_detallebs
+- **dbo.Fac_FormPagoIdioma** (function) — Devuelve la etiqueta en el idioma activo: FormPago · Tablas: Fac_formapago, Fac_formapagoidioma, gen_idioma
+- **dbo.Fac_ImpuestoTotalMC** (function) — Devuelve el impuesto oTotalMC calculado para la factura · Tablas: Fac_Detalleimpuesto, fac_detallebs, fac_factura
+- **dbo.Fac_ImpuestoTotalOM** (function) — Devuelve el impuesto oTotalOM calculado para la factura · Tablas: Fac_Detalleimpuesto, fac_detallebs, fac_factura
+- **dbo.Fac_ImpuestoValorMC** (function) — Devuelve el impuesto oValorMC calculado para la factura · Tablas: Fac_Detalleimpuesto, Fac_claimpuesto, fac_detallebs, fac_factura
+- **dbo.Fac_ImpuestoValorOM** (function) — Devuelve el impuesto oValorOM calculado para la factura · Tablas: Fac_Detalleimpuesto, Fac_claimpuesto, fac_detallebs, fac_factura
+- **dbo.Fac_IniciarProc** (procedure) — Inicia el proceso de facturación del período · Tablas: con_periodo, fac_periodo, gen_periodo
+- **dbo.Fac_InsertProducion** (trigger) — Trigger que inserta producción asociada a la factura · Tablas: fac_CodProduccion, fac_codProduccion, gen_producto
+- **dbo.Fac_NumeroContrato** (function) — Devuelve el número y la fecha del contrato de la factura · Tablas: fac_contrato, fac_contratofactura
+- **dbo.Fac_ObservacionContrato** (function) — Devuelve la observación del contrato de la factura · Tablas: fac_contrato, fac_contratofactura
+- **dbo.Fac_OperacionIdioma** (function) — Devuelve la etiqueta en el idioma activo: Operacion · Tablas: Fac_CodOperacion, Fac_CodOperacionIdioma, gen_idioma
+- **dbo.Fac_PEAporte** (procedure) — Aporte del plan de la economía (facturación) · Tablas: Fac_detallebs, Prod_cursor, Serv_cursor, fac_CodServicios, fac_codproduccion, fac_codservicios
+- **dbo.Fac_PECompensacion** (procedure) — Compensación del plan de la economía (facturación) · Tablas: Fac_detallebs, Prod_cursor, Serv_cursor, fac_CodServicios, fac_codproduccion, fac_codservicios
+- **dbo.Fac_PrecioProm** (procedure) — Calcula el precio promedio para facturación · Tablas: fac_ConfigGeneral, gen_almacen, inv_concepto, inv_documento, inv_documentoalm, inv_existencia
+- **dbo.Fac_PropAdicionalIdioma** (function) — Devuelve la propiedad adicional lIdioma de la factura · Tablas: Fac_Codpropiedadadicional, Fac_codpropiedadadicionalIdioma, gen_idioma
+- **dbo.Fac_PropAdicionalValor** (function) — Devuelve la propiedad adicional lValor de la factura · Tablas: Fac_DetallePropiedad, Fac_codPropiedadAdicional
+- **dbo.Fac_PropRepCons** (procedure) — Propuesta de reporte consolidado de facturación · Tablas: Fac_ReportColCons
+- **dbo.Fac_PropReport** (procedure) — Propuesta de reporte de facturación · Tablas: Fac_reportHeader, Fac_reportcolumnfact
+- **dbo.Fac_Reporte1** (procedure) — Reporte de facturación 1 · Tablas: Fac_DetalleBS, Fac_Factura, Fac_detallebsi, Fac_detallebss, Fac_detallecosto, Fac_grupoProduccion
+- **dbo.Fac_Reporte2** (procedure) — Reporte de facturación 2 · Tablas: Fac_DetalleBS, Fac_Factura, Fac_detallecosto, Gen_Entidad, Gen_grupoentidad, gen_entidadgrupo
+- **dbo.Fac_Reporte3** (procedure) — Reporte de facturación 3 · Tablas: Fac_DetalleBS, Fac_Factura, Fac_detallebsi, Fac_detallebss, Fac_detallecosto, Gen_Clasificadorprod
+- **dbo.Fac_Reporte4** (procedure) — Reporte de facturación 4 · Tablas: Fac_DetalleBS, Fac_Factura, Fac_detallebsi, Fac_detallebss, Fac_detallecosto, Fac_grupoProduccion
+- **dbo.Fac_Reporte5** (procedure) — Reporte de facturación 5 · Tablas: Fac_DetalleBS, Fac_Factura, Fac_detallebsi, Fac_detallebss, Fac_detallecosto, Fac_grupoProduccion
+- **dbo.Fac_Reporte6** (procedure) — Reporte de facturación 6 · Tablas: Fac_CodServicios, Fac_DetalleBS, Fac_Factura, Fac_detallebsi, Fac_detallebss, Fac_detallecosto
+- **dbo.Fac_Reporte7** (procedure) — Reporte de facturación 7 · Tablas: Fac_DetalleBS, Fac_Factura, Fac_detallecosto, Gen_grupoentidad, gen_entidadgrupo
+- **dbo.Fac_Reporte8** (procedure) — Reporte de facturación 8 · Tablas: Fac_DetalleBS, Fac_Factura, Fac_detallebsi, Fac_detallebss, Fac_detallecosto, Fac_grupoProduccion
+- **dbo.Fac_ReporteGpoPlay** (procedure) — Reporte de facturación por grupo
+- **dbo.Fac_ResEntRenglon** (procedure) — Resumen de entrega por renglón · Tablas: Fac_Codifbs, Gen_entidad, fac_detalleservicios, fac_factura, gen_medida
+- **dbo.Fac_Reservaproductos** (trigger) — Trigger que reserva productos al facturar · Tablas: fac_prefactura
+- **dbo.Fac_ResumenCta** (procedure) — Resumen de cuenta de facturación · Tablas: Fac_CodifBS, con_cuenta, con_cuentadescrip, fac_concepto, fac_detalleservicios, fac_factura
+- **dbo.Fac_ResumenCtaFact** (procedure) — Resumen de cuenta facturada · Tablas: Fac_CodifBS, con_cuenta, con_cuentadescrip, fac_concepto, fac_detalleservicios, fac_factura
+- **dbo.Fac_ServCuenta** (procedure) — Servicios por cuenta · Tablas: Fac_CtoIngresos, Fac_DetalleBS, Fac_RelacionServicioCuentas, Fac_detalleBSS
+- **dbo.Fac_ServicioIdioma** (function) — Devuelve la etiqueta en el idioma activo: Servicio · Tablas: Fac_codServicios, fac_idma_Servicios, gen_idioma
+- **dbo.Fac_SucursalCtaBancoMC** (function) — Devuelve el dato bancario SucursalCtaBancoMC para el impreso de la factura · Tablas: fac_CodctaBanco, fac_factura, gen_clasifbanco, gen_sucursalbanco
+- **dbo.Fac_SucursalCtaBancoMO** (function) — Devuelve el dato bancario SucursalCtaBancoMO para el impreso de la factura · Tablas: fac_CodctaBanco, fac_factura, gen_clasifbanco, gen_sucursalbanco
+- **dbo.Fac_TotalImporteLetraMC** (function) — Calcula el total del importe de la factura (en cifras o en letras) · Tablas: fac_detallebs, fac_factura
+- **dbo.Fac_TotalImporteLetraMO** (function) — Calcula el total del importe de la factura (en cifras o en letras) · Tablas: fac_detallebs, fac_factura
+- **dbo.Fac_TotalImporteServicioMC** (function) — Calcula el total del importe de la factura (en cifras o en letras) · Tablas: Fac_Detallebss, fac_detallebs
+- **dbo.Fac_TotalImporteServicioMO** (function) — Calcula el total del importe de la factura (en cifras o en letras) · Tablas: Fac_Detallebss, fac_detallebs
+- **dbo.Fac_TotalImporteSurtidoMC** (function) — Calcula el total del importe de la factura (en cifras o en letras) · Tablas: Fac_Detallebsi, fac_detallebs
+- **dbo.Fac_TotalImporteSurtidoMO** (function) — Calcula el total del importe de la factura (en cifras o en letras) · Tablas: Fac_Detallebsi, fac_detallebs
+- **dbo.Fac_isroles** (procedure) — Verifica si el usuario tiene roles de facturación · Tablas: dbo.sysmembers, dbo.sysusers
+- **dbo.Fac_obtdocumentos_f** (procedure) — Obtiene documentos de facturación · Tablas: Fac_Arancel, Fac_DetalleBS, Fac_Estadodoc, Fac_MonedaFac, Fac_Talon, Fac_tipoFactura
+- **dbo.Fac_obtdocumentos_pf** (procedure) — Obtiene predocumentos de facturación · Tablas: Fac_PreFactura, Fac_tipoFactura, gen_entidad, gen_usuario
+- **dbo.Fac_procfecha** (procedure) — Fecha del proceso de facturación · Tablas: Fac_periodo
+- **dbo.Fac_resumenmoneda** (procedure) — Resumen de facturación por moneda · Tablas: Fac_Arancel, Fac_DetalleBS, Fac_MonedaFac, Factura, arancel, fac_factura
+- **dbo.Fin_DesgloseEjecucion** (procedure) — Reporte de desglose de ejecución financiera · Tablas: con_MonedaEjercicioUnidad, fin_asiento, fin_asientofinanciamiento, fin_criterio, fin_operacion, gen_ejercicio
+- **dbo.Fin_EstCtaOper** (procedure) — Estado de cuenta de operaciones financieras · Tablas: fin_EstadoCta, fin_EstadoCtaOper
+- **dbo.Fin_LetraLiq** (procedure) — Letra de liquidación financiera · Tablas: fin_DocEntidad, fin_docletra, fin_documento, fin_regdocum
+- **dbo.Fin_ObligLiq** (procedure) — Obligaciones por liquidar (finanzas) · Tablas: fin_DocEntidad, fin_documento, fin_obligacion, fin_obligmlc, fin_obligmn, fin_operacion
+- **dbo.FormateaAreaERP** (function) — Formatea un código de área con la máscara del ERP · Tablas: gen_clasificadorarea, gen_mascara
+- **dbo.FormateaCta** (function) — Formatea una clave de cuenta contable insertando separadores según la máscara del clasificador · Tablas: con_clasificador, gen_formato, gen_mascara
+- **dbo.FormateaCtaERP** (function) — Formatea una clave de cuenta contable con la máscara del ERP (sin separadores redundantes) · Tablas: con_clasificador, gen_mascara
+- **dbo.FormateaCtaSpace** (function) — Formatea una clave de cuenta contable rellenando con espacios según la máscara · Tablas: con_clasificador, gen_formato, gen_mascara
+- **dbo.FormateaCtro** (function) — Formatea un código de centro de costo insertando separadores según su máscara · Tablas: cos_clasificador, gen_formato, gen_mascara
+- **dbo.FormateaCtroERP** (function) — Formatea un código de centro de costo con la máscara del ERP · Tablas: cos_clasificador, gen_mascara
+- **dbo.FormateaCtroSpace** (function) — Formatea un código de centro de costo rellenando con espacios según la máscara · Tablas: cos_clasificador, gen_formato, gen_mascara
+- **dbo.FormateaProd** (function) — Formatea un código de producto según la máscara de clasificación de productos · Tablas: gen_clasificadorprod, gen_mascara
+- **dbo.Gen_HextoString** (function) — Convierte un valor varbinary (p. ej. contraseña cifrada) a cadena hexadecimal
+- **dbo.GetDireccionIP** (procedure) — Devuelve la dirección IP de la estación que ejecuta el procedimiento
+- **dbo.GetDocsRecCode** (procedure) — Genera el próximo código de documento de recepción (consecutivo) · Tablas: nom_configuracion_unidad, nom_documento
+- **dbo.Get_HashBytes** (function) — Calcula el hash de un valor (integridad/CRC de trazas) · Tablas: hashbytes_val
+- **dbo.Inv_MonedaConTasa** (procedure) — Devuelve la moneda con su tasa de cambio para inventarios · Tablas: gen_moneda, inv_documentocomp, inv_documentocompmlc, inv_documentoentidad, inv_documentoserv
+- **dbo.Inv_TiposDoc** (procedure) — Lista los tipos de documento de inventario · Tablas: inv_regdocum
+- **dbo.Log_Consecutivo** (function) — Función que devuelve el próximo consecutivo de un documento (numeración centralizada) · Tablas: log_ModoExpedicion, log_configgeneral, log_departamento, log_proyectos, log_tiposolicitud
+- **dbo.Nom_GetAdjustDocsCode** (procedure) — Genera el próximo código de documento de ajuste de nómina (consecutivo) · Tablas: nom_configuracion_unidad, nom_documento
+- **dbo.Nom_GetDocsCode** (procedure) — Genera el próximo código de documento de nómina (consecutivo) · Tablas: nom_configuracion_unidad, nom_documento
+- **dbo.Nom_GetPreDocsCode** (procedure) — Genera el próximo código de predocumento de nómina (consecutivo) · Tablas: nom_configuracion_unidad, nom_documento
+- **dbo.OPT_elim_con_pase** (trigger) — Trigger que elimina el pase contable asociado al optimizar · Tablas: cenOK, cuenOk, opt_centro_sub_periodoOk, opt_centro_sub_periodoOkMO, opt_cuenta_periodoOK, opt_cuenta_periodoOKMO
+- **dbo.OPT_elim_cos_pasecentro** (trigger) — Trigger que elimina el pase de centro de costo al optimizar · Tablas: opt_centro_sub_periodoOk, opt_centro_sub_periodoOkMO
+- **dbo.OPT_ins_con_pase** (trigger) — Trigger que inserta el pase contable al optimizar · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, opt_cuenta_periodook, opt_cuenta_periodookMO
+- **dbo.OPT_ins_cos_pasecentro** (trigger) — Trigger que inserta el pase de centro de costo al optimizar · Tablas: con_comprobanteMO, con_comprobanteoperacion, con_pase, con_registroanexo, cos_centro, cos_registrogasto
+- **dbo.OPT_ins_cos_pasesubelemento** (trigger) — Trigger que inserta el pase de subelemento al optimizar · Tablas: opt_centro_sub_periodook, opt_centro_sub_periodookMO
+- **dbo.OPT_mod_con_pase** (trigger) — Trigger que actualiza el pase contable al optimizar · Tablas: con_cuenta, opt, opt_cuenta_periodook, opt_cuenta_periodookMO
+- **dbo.OPT_mod_cos_pasecentro** (trigger) — Trigger que actualiza el pase de centro de costo al optimizar · Tablas: cos_centro, cos_pasesubelemento, opt, opt_centro_sub_periodook, opt_centro_sub_periodookMO
+- **dbo.OPT_mod_cos_pasesub** (trigger) — Trigger que actualiza el pase de subelemento al optimizar · Tablas: opt, opt_centro_sub_periodook, opt_centro_sub_periodookMO
+- **dbo.SubelementoERP** (function) — Formatea un código de subelemento de gasto con la máscara del ERP · Tablas: cos_elementogasto, cos_partida, cos_subelementogasto
+- **dbo.TRG_Upd_mb_grupo** (trigger) — Trigger que valida/propaga cambios al actualizar un grupo de medios básicos · Tablas: CrActivo, CrUnid, gen_periodo, mb_activo, mb_depreciacion_ejercicio, mb_documento
+- **dbo.elim0_inv_existencia** (trigger) — Elimina existencias de inventario (rutina de mantenimiento)
+- **dbo.ins0_gen_producto** (trigger) — Inserta el producto base en el catálogo general (rutina de inicialización) · Tablas: gen_clasificadorprod, gen_formato, gen_mascara
+- **dbo.ins0_inv_existenciaalm** (trigger) — Inserta existencias iniciales de almacén (rutina de inicialización) · Tablas: con_cuenta, gen_almacen, inv_cuentasalm, inv_existencia, inv_existenciacust
+- **dbo.ins0_inv_existenciaconsig** (trigger) — Inserta existencias iniciales en consignación (rutina de inicialización) · Tablas: inv_cuentasalm, inv_cuentasconsig, inv_existencia, inv_existenciaalm
+- **dbo.ins0_inv_existenciacust** (trigger) — Inserta existencias iniciales en custodia (rutina de inicialización) · Tablas: inv_cuentascust, inv_existencia, inv_existenciaalm, inv_existenciaconsig
+- **dbo.mod0_inv_documento** (trigger) — Modifica el documento de inventario (rutina de mantenimiento)
+- **dbo.mod0_inv_documentoalm** (trigger) — Modifica el documento de inventario de almacén (rutina de mantenimiento) · Tablas: inv_documento
+- **dbo.mod0_inv_documentocust** (trigger) — Modifica el documento de inventario en custodia (rutina de mantenimiento) · Tablas: inv_documento
+- **dbo.mod0_inv_existencia** (trigger) — Modifica existencias de inventario (rutina de mantenimiento)
+- **dbo.mod0_inv_existenciaalm** (trigger) — Modifica existencias de almacén (rutina de mantenimiento)
+- **dbo.mod0_inv_existenciaconsig** (trigger) — Modifica existencias en consignación (rutina de mantenimiento)
+- **dbo.mod0_inv_existenciacust** (trigger) — Modifica existencias en custodia (rutina de mantenimiento)
+- **dbo.mod1_inv_documento** (trigger) — Modifica el documento de inventario, variante 1 (rutina de mantenimiento) · Tablas: gen_ejercicio, gen_periodo, inv_configempresa, inv_configgeneral, inv_documento, inv_documentoalm
+- **dbo.mod2_inv_documento** (trigger) — Modifica el documento de inventario, variante 2 (rutina de mantenimiento) · Tablas: inv_documento, inv_documentoalm, inv_documentocust
+- **dbo.mod_fac_factura** (trigger) — Modifica la factura (rutina de mantenimiento)
+- **dbo.numero_fac_factura** (trigger) — Trigger que asigna el número consecutivo a la factura al insertarla · Tablas: fac_factura
+- **dbo.precioMaterialEj** (function) — Función que devuelve el precio del material en el ejercicio · Tablas: gen_ejercicio, pln_ConfMaterial
+- **dbo.split_columnas** (function) — Función que divide una cadena en columnas (split) para reportes
+- **dbo.strIncluyeChar** (function) — Función que indica si una cadena incluye determinado carácter
+- **dbo.strLastIndex** (function) — Función que devuelve la última posición de un carácter en una cadena
+- **dbo.subroleTieneAcceso** (procedure) — Verifica el acceso de un usuario a un rol (devuelve sus unidades); la carga de roles está comentada · Tablas: gen_nivelacceso, gen_usuariopermiso
+- **dbo.opt_ActualizarOptimizacion** (procedure) — Actualiza las tablas de optimización con los comprobantes asentados (agregados precalculados para reportes) · Tablas: con_comprobante, con_comprobanteoperacion, con_cuenta, con_pase, con_registroanexo, cos_centro
+- **dbo.opt_ActualizarOptimizacionMO** (procedure) — Actualiza las tablas de optimización con los comprobantes asentados (agregados precalculados para reportes) · Tablas: con_comprobante, con_comprobanteoperacion, con_cuenta, con_pase, con_registroanexo, cos_centro
+- **dbo.opt_CargaInicial** (procedure) — Carga inicial de las tablas de optimización (agregados de comprobantes por cuenta/centro/período) · Tablas: con_comprobante, con_comprobanteMO, con_comprobanteoperacion, con_cuenta, con_pase, con_registroanexo
+- **dbo.opt_crearJob** (procedure) — Crea el job de SQL Server Agent que refresca las tablas de optimización · Tablas: msdb.dbo.syscategories, msdb.dbo.sysjobs, msdb.dbo.sysjobservers
+- **dbo.opt_crearJobMO** (procedure) — Crea el job de SQL Server Agent que refresca las tablas de optimización · Tablas: msdb.dbo.syscategories, msdb.dbo.sysjobs, msdb.dbo.sysjobservers
+- **dbo.prc_selcatalogo** (procedure) — Selecciona el catálogo de productos/servicios con precio · Tablas: Catalogo, Fac_CodProduccion, Fac_CodServicios, gen_clasificadorprod, gen_producto
+- **dbo.prc_selconfclientes** (procedure) — Selecciona la configuración de precios por cliente · Tablas: Fac_CodCtaBanco, Fac_CodOperacion, Fac_Comercial, Fac_ConceptoVenta, Fac_FormaPago, fac_talonregistro
+- **dbo.prc_selconfxalmacen** (procedure) — Selecciona la configuración de precios por almacén · Tablas: fac_ctocontrap, gen_almacen, inv_categoria, inv_subcategoria, prc_ConfCliente, prc_ConfClientexAlmacen
+- **dbo.prc_selconfxservicio** (procedure) — Selecciona la configuración de precios por servicio · Tablas: Fac_CodServicios, fac_ctocontrap, prc_ConfCliente, prc_ConfClientexservicio
+- **dbo.prc_sellistaprecio** (procedure) — Selecciona las listas de precios definidas · Tablas: prc_listaprecios
+- **dbo.prc_selprecios** (procedure) — Selecciona los precios de un producto o servicio en las listas de precios · Tablas: gen_medida, prc_listaPrecioProducto, prc_listaPrecioServicio, prc_listaPrecios
+- **dbo.sys_isregeister** (procedure) — Verifica si el subsistema está registrado/licenciado (sys_register) · Tablas: sysSecurity, sys_register
+- **dbo.sys_oprregeister** (procedure) — Registra o actualiza la licencia del subsistema (clave en sys_register)
+- **dbo.sys_oprregisterhist** (procedure) — Registra el historial de licenciamiento del sistema · Tablas: sys_historyreg
+- **dbo.sys_versatsystem** (procedure) — Desactiva las trazas SQL Server activas del sistema · Tablas: sys.traces
+- **dbo.wdu_syssecurity_Update** (trigger) — Trigger que impide modificar las trazas de seguridad del sistema
+- **dbo.wdu_syssecurity_delete** (trigger) — Trigger que impide eliminar las trazas de seguridad del sistema
+
+## Facturación (79)
+
+- **dbo.fac_Comercial1** (procedure) — Análisis comercial por producto: compras, ventas, traslados, rotación e inventarios inicial/final (identifica los tipos de documento por GUID). · Tablas: inv_concepto, inv_regdocum, inv_movimiento, inv_documento, inv_movimientocmp, inv_documentocomp
+- **dbo.fac_Comercial2** (procedure) — Variante del análisis comercial por cantidades: compras, ventas y traslados por producto. · Tablas: inv_concepto, inv_regdocum, inv_movimiento, inv_documento, inv_existencia, inv_existenciaalm
+- **dbo.fac_Comercial3** (procedure) — Análisis comercial financiero: importes comprados, facturados, cobrados y pagados por producto. · Tablas: inv_obligacion, inv_documento, fin_documento, fin_obligmn, fin_obligmlc, fac_obligacion
+- **dbo.fac_ConfigGeneral_insert** (trigger) — Al crear la configuración de facturación genera automáticamente las filas de configuración por unidad y tipo de factura. · Tablas: fac_configfactunidad, inserted, fac_configimpresion
+- **dbo.fac_ElementosFactura** (procedure) — Elementos de una factura: producto, almacén, categoría, lote y cantidad por línea. · Tablas: fac_detallebs, fac_detallebsi, fac_detallebslote
+- **dbo.fac_ElementosPFactura** (procedure) — Elementos de una prefactura con cantidades agregadas por producto/almacén/lote. · Tablas: fac_pfdetallebs, fac_pfdetallebsi
+- **dbo.fac_EsPosibleCerrarPer** (procedure) — Indica si se puede cerrar el periodo de facturación: exige estar en el periodo contable, amortización hecha y todas las facturas confirmadas. · Tablas: con_periodo, fac_factura, fac_periodo
+- **dbo.fac_ExistProdAlmacen** (procedure) — Disponibilidad real de un producto/lote en almacén descontando las cantidades comprometidas en facturas en proceso. · Tablas: inv_existencia, inv_existenciaalm, inv_existencia_lote, inv_movimiento, inv_movimientolote, inv_documento
+- **dbo.fac_FactNoContrato** (procedure) — Facturas emitidas sin contrato asociado, por entidad y periodo. · Tablas: gen_moneda, fac_factura, fac_detallebs, fac_contratofactura, fac_monedafac, gen_entidad
+- **dbo.fac_GenerarNumConsecutivo** (procedure) — Genera un identificador único aleatorio (hash MD5 de un GUID nuevo) para numeración interna.
+- **dbo.fac_ProdProcesoFactura** (procedure) — Cantidades de un producto ya comprometidas en otras facturas en proceso (estado 1), por lote. · Tablas: fac_factura, fac_detallebs, fac_detallebsi, fac_detallebslote
+- **dbo.fac_ProductosAFacturar** (procedure) — Productos con existencia en un almacén disponibles para facturar, con precios MN/MLC. · Tablas: gen_producto, inv_existencia, inv_existenciaalm, gen_medida
+- **dbo.fac_ReportCalculate** (procedure) — Ejecuta reportes de facturación parametrizados mediante SQL dinámico. · Tablas: gen_producto, fac_codservicios, mb_activo, fac_factura, fac_detallebs, fac_detallebsi
+- **dbo.fac_ReservaCliente** (procedure) — Reservas de productos por cliente provenientes de prefacturas activas. · Tablas: fac_prefactura, fac_pfdetallebs, fac_pfdetallebsi, gen_entidad, gen_producto, gen_medida
+- **dbo.fac_ReservaClienteProd** (procedure) — Variante de las reservas de productos por cliente desde prefacturas. · Tablas: fac_prefactura, fac_pfdetallebs, fac_pfdetallebsi, gen_entidad, gen_producto, gen_medida
+- **dbo.fac_ReservarPFactura** (procedure) — Crea, actualiza o elimina la reserva de existencias de una prefactura en inv_existenciareserva (MERGE) y lanza error si no hay disponibilidad. · Tablas: fac_prefactura, fac_pfdetallebs, fac_pfdetallebsi, inv_existencia, inv_existenciaalm, inv_existenciareserva
+- **dbo.fac_SubmayorContrato** (procedure) — Submayor de facturación por contrato y entidad en un periodo. · Tablas: gen_moneda, fac_factura, fac_detallebs, fac_contratofactura, fac_monedafac, fac_contratomoneda
+- **dbo.fac_ValidarContratoMC** (procedure) — Valida que la factura no exceda los importes pactados en el contrato en moneda contable, por grupo de producción/servicio. · Tablas: fac_factura, fac_contratofactura, fac_detallebs, fac_detallebsi, fac_producciongrupo, fac_contratodetalle
+- **dbo.fac_ValidarContratoOM** (procedure) — Valida que la factura no exceda los importes pactados en el contrato en otra moneda. · Tablas: fac_factura, fac_contratofactura, fac_monedafac, fac_detallebs, fac_detallebsi, fac_producciongrupo
+- **dbo.fac_VentaRInv** (procedure) — Reporte de ventas de productos de inventario por periodo, unidad, empresa y almacén. · Tablas: fac_factura, fac_detallebs, fac_detallebsi, gen_producto, gen_medida
+- **dbo.fac_VentaRSer** (procedure) — Reporte de ventas de servicios por periodo, unidad y empresa. · Tablas: fac_factura, fac_detallebs, fac_detallebss, fac_codservicios, gen_medida
+- **dbo.fac_cerrarPeriodo** (procedure) — Cierra el periodo de facturación: avanza la unidad al siguiente periodo y lo registra como procesado. · Tablas: fac_periodo, con_periodo, gen_periodo, fac_periodoprocesado
+- **dbo.fac_checkventas** (procedure) — Lista las líneas de una factura cuyo importe total es menor o igual a cero (posibles errores de precio). · Tablas: fac_detallebs, fac_detallebsi, gen_almacen, gen_producto, fac_detallebss, fac_codservicios
+- **dbo.fac_configfactunidad_insert** (trigger) — Al crear la configuración de facturación por unidad genera automáticamente los tipos de factura. · Tablas: fac_configtipo, inserted
+- **dbo.fac_existectaindocinv** (procedure) — Devuelve los documentos de inventario vinculados a una factura que no tienen cuenta contable asignada (bloquean su contabilización). · Tablas: inv_configgeneral, fac_documentoinv, inv_documentocta
+- **dbo.fac_getpreciocostoinicial** (procedure) — Precio de costo inicial de un producto en un almacén (campo preciocostoi de la existencia). · Tablas: inv_existencia, inv_existenciaalm
+- **dbo.fac_ins_DetalleBSI** (trigger) — Al insertar o modificar el detalle de producto de la factura copia el PrecioIden desde el catálogo de producción. · Tablas: d, fac_detallebs, inserted, fac_codproduccion
+- **dbo.fac_ins_numero_prefactura** (trigger) — Numera automáticamente cada prefactura nueva con el siguiente consecutivo del ejercicio. · Tablas: co, fac_prefactura, fac_periodo, gen_ejercicio, inserted
+- **dbo.fac_mod_Estado_fac_factura** (trigger) — Bloquea la confirmación de la factura si la obligación en Finanzas o los documentos de inventario vinculados no están confirmados. · Tablas: fac_obligacion, inserted, fin_documento, fac_documentoinv, inv_documento
+- **dbo.fac_mod_inv_configgeneral** (trigger) — Controla los cambios de fecha en la configuración general de inventario cuando se modifican desde facturación. · Tablas: sysobjects, fac_periodo, inserted, fac_configgeneral, fac_configfactunidad, fac_configtipo
+- **dbo.fac_prcOprConceptoVenta** (procedure) — CRUD de conceptos de venta: código, descripción, concepto financiero y cuenta contable (idOp 0=insertar, 1=modificar, 2=eliminar). · Tablas: fac_conceptoventa, fac_conceptoventamoneda
+- **dbo.fac_prcOprConceptoVentaMoneda** (procedure) — CRUD de la cuenta contable por moneda de un concepto de venta. · Tablas: fac_conceptoventamoneda
+- **dbo.fac_prcOprConfigAdeudo** (procedure) — CRUD de la configuración de adeudo (obligación a generar) con concepto y cuenta de contrapartida. · Tablas: fac_configadeudo, fac_configadeudocontrapmoneda, fac_configadeudomoneda, fac_configadeudocontrap
+- **dbo.fac_prcOprConfigAdeudoContrap** (procedure) — CRUD de las contrapartidas contables del adeudo. · Tablas: fac_configadeudocontrap
+- **dbo.fac_prcOprConfigAdeudoContrapMoneda** (procedure) — CRUD de las contrapartidas del adeudo por moneda. · Tablas: fac_configadeudocontrapmoneda
+- **dbo.fac_prcOprConfigAdeudoFondo** (procedure) — CRUD de la configuración de adeudo con fondo. · Tablas: fac_configadeudofondo, fac_configadeudofondocontrapmoneda, fac_configadeudofondomoneda, fac_configadeudofondocontrap
+- **dbo.fac_prcOprConfigAdeudoFondoContrap** (procedure) — CRUD de las contrapartidas del adeudo con fondo. · Tablas: fac_configadeudofondocontrap
+- **dbo.fac_prcOprConfigAdeudoFondoContrapMoneda** (procedure) — CRUD de las contrapartidas del adeudo con fondo por moneda. · Tablas: fac_configadeudofondocontrapmoneda
+- **dbo.fac_prcOprConfigAdeudoFondoMoneda** (procedure) — CRUD de las monedas del adeudo con fondo. · Tablas: fac_configadeudofondomoneda
+- **dbo.fac_prcOprConfigAdeudoMoneda** (procedure) — CRUD de las monedas del adeudo. · Tablas: fac_configadeudomoneda
+- **dbo.fac_prcOprConfigArancel** (procedure) — CRUD del arancel (porciento por moneda) de la configuración de facturación. · Tablas: fac_configarancel
+- **dbo.fac_prcOprConfigContab** (procedure) — CRUD de criterios contables por tipo de factura (crea el criterio en con_criterio del subsistema de facturación). · Tablas: gen_subsistema, con_criterio, fac_configtipocontab
+- **dbo.fac_prcOprConfigContabDebajoCosto** (procedure) — CRUD de las cuentas contables a usar cuando la venta se hace por debajo del costo. · Tablas: fac_configtipodebajocosto
+- **dbo.fac_prcOprConfigContabEnsimaCosto** (procedure) — CRUD de las cuentas contables a usar cuando la venta se hace por encima del costo. · Tablas: fac_configtipoensimacosto
+- **dbo.fac_prcOprConfigImpresion** (procedure) — CRUD de la configuración de impresión de la factura (dimensiones y orientación). · Tablas: fac_configimpresion
+- **dbo.fac_prcOprConfigTipoMonedaDebajo** (procedure) — CRUD de la cuenta por tipo de moneda para ventas por debajo del costo. · Tablas: fac_configtipomonedadebajo
+- **dbo.fac_prcOprConfigTipoMonedaEnsima** (procedure) — CRUD de la cuenta por tipo de moneda para ventas por encima del costo. · Tablas: fac_configtipomonedaensima
+- **dbo.fac_prcOprConfiguracion** (procedure) — CRUD de la configuración general de facturación por unidad (monedas, arancel, creación de adeudos). · Tablas: fac_configgeneral, fac_configimpresion
+- **dbo.fac_prcOprMonedaCuenta** (procedure) — CRUD genérico de moneda-cuenta despachado por clase Delphi (dispatcher).
+- **dbo.fac_prcOprTipoFactura** (procedure) — CRUD de tipos de factura por unidad: formato y si genera documento de inventario. · Tablas: fac_configfactunidad, fac_configtipo
+- **dbo.fac_prcSelConceptoVenta** (procedure) — Lee conceptos de venta, por identificador o por configuración. · Tablas: fac_conceptoventa
+- **dbo.fac_prcSelConceptoVentaMoneda** (procedure) — Lee las cuentas por moneda de un concepto de venta. · Tablas: fac_conceptoventamoneda
+- **dbo.fac_prcSelConfigAdeudo** (procedure) — Lee la configuración de adeudo. · Tablas: fac_configadeudo
+- **dbo.fac_prcSelConfigAdeudoContrap** (procedure) — Lee las contrapartidas del adeudo. · Tablas: fac_configadeudocontrap
+- **dbo.fac_prcSelConfigAdeudoContrapMoneda** (procedure) — Lee las contrapartidas del adeudo por moneda. · Tablas: fac_configadeudocontrapmoneda
+- **dbo.fac_prcSelConfigAdeudoFondo** (procedure) — Lee la configuración de adeudo con fondo. · Tablas: fac_configadeudofondo
+- **dbo.fac_prcSelConfigAdeudoFondoContrap** (procedure) — Lee las contrapartidas del adeudo con fondo. · Tablas: fac_configadeudofondocontrap
+- **dbo.fac_prcSelConfigAdeudoFondoContrapMoneda** (procedure) — Lee las contrapartidas del adeudo con fondo por moneda. · Tablas: fac_configadeudofondocontrapmoneda
+- **dbo.fac_prcSelConfigAdeudoFondoMoneda** (procedure) — Lee las monedas del adeudo con fondo. · Tablas: fac_configadeudofondomoneda
+- **dbo.fac_prcSelConfigAdeudoMoneda** (procedure) — Lee las monedas del adeudo. · Tablas: fac_configadeudomoneda
+- **dbo.fac_prcSelConfigArancel** (procedure) — Lee el arancel configurado. · Tablas: fac_configarancel
+- **dbo.fac_prcSelConfigContab** (procedure) — Lee los criterios contables por tipo de factura. · Tablas: fac_configtipocontab
+- **dbo.fac_prcSelConfigContabDebajoCosto** (procedure) — Lee las cuentas para ventas por debajo del costo. · Tablas: fac_configtipodebajocosto
+- **dbo.fac_prcSelConfigContabEnsimaCosto** (procedure) — Lee las cuentas para ventas por encima del costo. · Tablas: fac_configtipoensimacosto
+- **dbo.fac_prcSelConfigImpresion** (procedure) — Lee la configuración de impresión de la factura. · Tablas: fac_configimpresion
+- **dbo.fac_prcSelConfigTipoMonedaDebajo** (procedure) — Lee la cuenta por tipo de moneda para ventas bajo costo. · Tablas: fac_configtipomonedadebajo
+- **dbo.fac_prcSelConfigTipoMonedaEnsima** (procedure) — Lee la cuenta por tipo de moneda para ventas sobre costo. · Tablas: fac_configtipomonedaensima
+- **dbo.fac_prcSelConfiguracion** (procedure) — Lee la configuración general de facturación de la unidad. · Tablas: fac_configgeneral
+- **dbo.fac_prcSelMonedaAlternativa** (procedure) — Devuelve la moneda alternativa configurada para facturación. · Tablas: fac_configmonedaalternativa
+- **dbo.fac_prcSelMonedaCont** (procedure) — Devuelve la moneda contable configurada para facturación. · Tablas: fac_configmonedacontable
+- **dbo.fac_prcSelMonedaCuenta** (procedure) — Dispatcher de lectura de moneda-cuenta según la clase Delphi que lo invoca.
+- **dbo.fac_prcSelProducto** (procedure) — Selector de productos de una prefactura para el formulario (usa la última fecha de documento de inventario). · Tablas: inv_documento, inv_documentoalm, fac_prefactura, fac_pfdetallebs, fac_pfdetallebsi, gen_almacen
+- **dbo.fac_prcSelTipoFactura** (procedure) — Lee los tipos de factura de una configuración. · Tablas: fac_configfactunidad, fac_configtipo
+- **dbo.fac_preciocostoinicial** (procedure) — Precio de costo inicial en MN y MLC de un producto en un almacén. · Tablas: inv_existencia, inv_existenciaalm
+- **dbo.fac_reservaPF** (procedure) — Prefacturas con reserva de productos filtradas por unidad, almacén, entidad y fecha. · Tablas: fac_prefactura, fac_pfdetallebs, fac_pfdetallebsi, gen_entidad
+- **dbo.fac_reservaprod** (procedure) — Productos reservados por prefacturas activas (estado 1) con marca de reserva. · Tablas: fac_prefactura, fac_pfdetallebs, fac_pfdetallebsi, gen_entidad, gen_producto, gen_medida
+- **dbo.fac_resumenvta_para_agregacion** (procedure) — Resumen de ventas por factura (con arancel y detalles) para la agregación entre unidades. · Tablas: gen_grupounidad, gen_moneda, fac_factura, fac_talonregistro, fac_talon, gen_entidad
+- **dbo.fac_resumenvtadetalles_para_agregacion** (procedure) — Detalle por línea de las ventas para la agregación entre unidades. · Tablas: gen_grupounidad, gen_moneda, fac_factura, fac_talonregistro, fac_talon, gen_entidad
+- **dbo.fac_selcontrato** (procedure) — Contratos vigentes de una entidad a una fecha dada. · Tablas: fac_contrato
+
+## Finanzas (335)
+
+- **dbo.fin_Anticipos** (procedure) — Reporte de anticipos entregados a trabajadores/áreas por cuenta, moneda, estado (pendiente/liquidado/reembolsado/cancelado) y rango de fechas. · Tablas: fin_configgeneral, fin_contrapartida, fin_documento, fin_estado_egresocaja_documento, fin_monedatasadoc, fin_docanticipo
+- **dbo.fin_AperturaBanco** (procedure) — Devuelve la apertura bancaria del depósito: último saldo de estado de cuenta (o saldo de apertura), nro. de cuenta, sucursal y moneda. · Tablas: fin_estadocta, fin_deposito, fin_depositobanco, gen_sucursalbanco, gen_moneda
+- **dbo.fin_Concepto_Contrapartida_CuentaEjercicioHastafecha** (procedure) — Consulta analítica de contrapartidas por concepto y cuenta con saldo (hasta una fecha o por rango de fechas), para varias unidades. · Tablas: gen_ejercicio
+- **dbo.fin_Concepto_Contrapartida_Cuentarangofecha** (procedure) — Consulta analítica de contrapartidas por concepto y cuenta con saldo (hasta una fecha o por rango de fechas), para varias unidades. · Tablas: gen_moneda, gen_unidadcontable, gen_unidadagrupada, gen_grupounidad, con_cuenta, con_aperturasubordinada
+- **dbo.fin_Concepto_Documento_CuentaEjercicioHastafecha** (procedure) — Consulta analítica de documentos por concepto y cuenta con saldo (hasta una fecha o por rango de fechas), para varias unidades. · Tablas: gen_ejercicio
+- **dbo.fin_Concepto_Documento_Cuentarangofecha** (procedure) — Consulta analítica de documentos por concepto y cuenta con saldo (hasta una fecha o por rango de fechas), para varias unidades. · Tablas: gen_moneda, gen_unidadcontable, gen_unidadagrupada, gen_grupounidad, fin_concepto, fin_configconceptoobligacion
+- **dbo.fin_CuentaBancaria** (view) — Vista de cuentas bancarias: depósito, nro. de cuenta, nombre, moneda, unidad contable, sucursal y clasificación del banco. · Tablas: fin_deposito, fin_depositobanco, gen_moneda, gen_unidadcontable, gen_sucursalbanco, gen_clasifbanco
+- **dbo.fin_FechaEstCtaCorrecta** (procedure) — Valida que la fecha de un estado de cuenta respete el orden cronológico de los estados del depósito. · Tablas: fin_estadocta
+- **dbo.fin_HistContabDocum** (procedure) — Historial contable de una lista de documentos: operaciones, tipo, fecha y usuario que los procesó. · Tablas: fin_operacion, fin_operaciondoc, fin_tipoperacion, gen_usuario, fin_documento, fin_regdocum
+- **dbo.fin_OperAnticipadas** (procedure) — Reporte de operaciones anticipadas con sus contrapartidas y estados. · Tablas: fin_dcoperant, fin_contrapartida, fin_documento, fin_monedatasadoc, con_cuenta, fin_regdocum
+- **dbo.fin_OperCtaBanco** (procedure) — Lista las operaciones de documentos en tránsito de una cuenta bancaria no incluidas aún en un estado de cuenta (insumo de la conciliación). · Tablas: fin_operacion, fin_operaciondoc, fin_tipoperacion, fin_asiento, fin_asientodeposito, fin_documento
+- **dbo.fin_OperCtaBancoDocs** (procedure) — Lista las operaciones de documentos en tránsito de una cuenta bancaria no incluidas aún en un estado de cuenta (insumo de la conciliación). · Tablas: fin_operacion, fin_operaciondoc, fin_tipoperacion, fin_asiento, fin_asientodeposito, fin_documento
+- **dbo.fin_OperEstCta** (procedure) — Lista las operaciones de un estado de cuenta bancaria (detalle de la conciliación). · Tablas: fin_estadoctaoper, fin_estadocta, fin_operacion, fin_operaciondoc, fin_tipoperacion, fin_asiento
+- **dbo.fin_OprArqueo** (procedure) — Operador de arqueos de depósito de caja: inserta/actualiza/elimina el arqueo (cabecera) según @idOp. · Tablas: fin_arqueodeposito, fin_arqueofondootro, fin_arqueoajustes, fin_arqueobillete, fin_arqueodocumento, fin_arqueofondofijo
+- **dbo.fin_OprArqueoBillete** (procedure) — Operador del desglose por billetes/monedas de un arqueo de depósito según @idOp. · Tablas: fin_arqueobillete
+- **dbo.fin_OprArqueoFondoDep** (procedure) — Operador de arqueos de fondos en depósito según @idOp. · Tablas: fin_arqueodocumento, fin_arqueofondodep, fin_arqueobillete
+- **dbo.fin_OprArqueoFondofijo** (procedure) — Operador de arqueos de fondos fijos de caja según @idOp. · Tablas: fin_arqueodocumento, fin_arqueofondofijo, fin_arqueobillete
+- **dbo.fin_SaldoEstCta** (procedure) — Devuelve el saldo del último estado de cuenta del depósito (o el saldo de apertura si no hay estados). · Tablas: fin_estadocta, gen_periodo, con_periodo, fin_deposito
+- **dbo.fin_SelArqueo** (procedure) — Devuelve el cabecero/detalle de un arqueo de caja (o su desglose por billetes). · Tablas: fin_arqueodeposito, fin_arqueofondootro, fin_arqueoajustes
+- **dbo.fin_SelArqueoBillete** (procedure) — Devuelve el cabecero/detalle de un arqueo de caja (o su desglose por billetes). · Tablas: fin_arqueobillete
+- **dbo.fin_SelArqueoFondoDep** (procedure) — Devuelve el cabecero/detalle de un arqueo de caja (o su desglose por billetes). · Tablas: fin_arqueodocumento, fin_arqueofondodep
+- **dbo.fin_SelArqueoFondofijo** (procedure) — Devuelve el cabecero/detalle de un arqueo de caja (o su desglose por billetes). · Tablas: fin_arqueodocumento, fin_arqueofondofijo
+- **dbo.fin_SelDocDeudasValuar** (procedure) — Selecciona los documentos de deuda en moneda extranjera a revaluar (valuación cambiaria). · Tablas: fin_dcoperant, fin_contrapartida, fin_documento, fin_monedatasadoc, fin_contraptasa, gen_moneda
+- **dbo.fin_abrirmovfondonoremb** (procedure) — Abre un nuevo movimiento/período de un fondo de caja (reembolsable o no). · Tablas: fin_deposito, fin_movfondocaja, fin_configgeneral
+- **dbo.fin_abrirmovfondoremb** (procedure) — Abre un nuevo movimiento/período de un fondo de caja (reembolsable o no). · Tablas: fin_movfondocajarembolso, fin_movfondocaja
+- **dbo.fin_act_fin_talonfcfila** (trigger) — Impide cambiar el número de una fila del plan de flujo de caja si está usada en una expresión de cálculo de otra fila. · Tablas: fin_talonfcfila, fin_fcfilacalculadadependencias
+- **dbo.fin_actividad_all** (trigger) — Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_actividad (rollback con mensaje de no modificación). · Tablas: fin_actividad
+- **dbo.fin_actualizartasadoc** (procedure) — Actualiza la tasa de cambio de un documento en letras, obligaciones MLC, obligaciones pendientes y compra-venta de moneda. · Tablas: fin_docletra, fin_obligmlc, fin_obligpenddocummlc, fin_doccompventmon
+- **dbo.fin_arqueodepositoConfirmar** (trigger) — Impide confirmar un arqueo de caja si contiene documentos aún en estado de edición. · Tablas: fin_arqueodeposito, fin_arqueodocumento, fin_documento
+- **dbo.fin_arqueodepositoinsup** (trigger) — Impide tener más de un arqueo en edición por fondo y más de un arqueo de cierre por período. · Tablas: fin_arqueodeposito, gen_periodo, con_periodo
+- **dbo.fin_asiento_insert** (trigger) — Valida que la unidad contable del asiento coincida con la del comprobante contable al que se enlaza; si no, hace rollback. · Tablas: fin_asiento, con_pase, con_comprobante
+- **dbo.fin_asiento_update** (trigger) — Valida la actualización de asientos contables (coherencia con el comprobante). · Tablas: fin_asiento
+- **dbo.fin_asientocontabadicional_update** (trigger) — Valida la actualización de asientos contables adicionales. · Tablas: fin_asientocontabadicional, fin_asiento
+- **dbo.fin_asientodeposito_update** (trigger) — Valida la actualización de asientos de depósito bancario/caja. · Tablas: fin_asientodeposito, fin_asiento
+- **dbo.fin_asientodocumento_update** (trigger) — Valida la actualización de asientos vinculados a documentos. · Tablas: fin_asientodocumento, fin_asiento
+- **dbo.fin_asientoentidad_update** (trigger) — Valida la actualización de asientos por entidad. · Tablas: fin_asientoentidad, fin_asiento
+- **dbo.fin_asientofinanciamiento_update** (trigger) — Valida la actualización de asientos de financiamiento. · Tablas: fin_asientofinanciamiento, fin_asiento
+- **dbo.fin_asientogasto_update** (trigger) — Valida la actualización de asientos de gasto. · Tablas: fin_asientogasto, fin_asiento
+- **dbo.fin_asientotrabajador_update** (trigger) — Valida la actualización de asientos por trabajador. · Tablas: fin_asientotrabajador, fin_asiento
+- **dbo.fin_asignacionesdietas** (procedure) — Reporte de asignaciones de dietas (anticipos para viajes) por trabajador/área, cuenta y estado. · Tablas: fin_configgeneral, fin_contrapartida, fin_documento, fin_estado_egresocaja_documento, fin_monedatasadoc, fin_docanticipo
+- **dbo.fin_caducidadentidad** (procedure) — Calcula los plazos de caducidad de cobro/pago por entidad según la configuración de la unidad. · Tablas: gen_entidad, t, fin_configcobroentidad
+- **dbo.fin_calculofilaagregada** (procedure) — Calcula una fila agregada del plan de flujo de caja a partir de sus filas componentes. · Tablas: fin_asientodeposito, fin_asiento, fin_criterio, fin_operacion, fin_operaciondoc, fin_conceptocontrap
+- **dbo.fin_calculofiladeposito** (procedure) — Calcula una fila del plan de flujo de caja por depósito bancario/caja. · Tablas: fin_fcfiladeposito, calcdeposito, fin_asientodeposito, fin_asiento, fin_operacion, fin_deposito
+- **dbo.fin_calculointeres** (procedure) — Calcula día por día los intereses devengados de las remesas de créditos no amortizadas (tasa/360), considerando prórrogas, vencidas y remesas de respaldo; alimenta la contabilización de intereses (fin_dcinteres). · Tablas: fin_configcredunidad, fin_dcremesa, fin_contrapartida, fin_documento, fin_operacion, fin_operaciondoc
+- **dbo.fin_calculorealplan** (procedure) — Compara el flujo de caja real contra el planificado por fila. · Tablas: gen_periodo, cur_periodo, cur_realplan, fin_fcplan, fin_fcplanfila
+- **dbo.fin_cambioctaanticipo** (procedure) — Reclasifica la cuenta contable de un documento/obligación/letra/anticipo/operación anticipada: genera los asientos de ajuste (reversa + nueva imputación) con variación cambiaria y marca el documento como revalorizado (estado=4). · Tablas: fin_dcanticipo, fin_contrapartida, fin_documento, fin_docanticipo, asiento, fin_contraptasa
+- **dbo.fin_cambioctadoc** (procedure) — Reclasifica la cuenta contable de un documento/obligación/letra/anticipo/operación anticipada: genera los asientos de ajuste (reversa + nueva imputación) con variación cambiaria y marca el documento como revalorizado (estado=4). · Tablas: fin_configgeneral, con_pase, con_cuentanatur, con_cuentamoneda, fin_criterio, fin_configcambiocta
+- **dbo.fin_cambioctaletra** (procedure) — Reclasifica la cuenta contable de un documento/obligación/letra/anticipo/operación anticipada: genera los asientos de ajuste (reversa + nueva imputación) con variación cambiaria y marca el documento como revalorizado (estado=4). · Tablas: fin_docletra, fin_docentidad, fin_doctrabajador, fin_documento, fin_idssalida
+- **dbo.fin_cambioctaoblig** (procedure) — Reclasifica la cuenta contable de un documento/obligación/letra/anticipo/operación anticipada: genera los asientos de ajuste (reversa + nueva imputación) con variación cambiaria y marca el documento como revalorizado (estado=4). · Tablas: gen_moneda, fin_obligmlc, fin_obligpenddocummlc, fin_docentidad, fin_doctrabajador, fin_obligacion
+- **dbo.fin_cambioctaoperant** (procedure) — Reclasifica la cuenta contable de un documento/obligación/letra/anticipo/operación anticipada: genera los asientos de ajuste (reversa + nueva imputación) con variación cambiaria y marca el documento como revalorizado (estado=4). · Tablas: fin_dcoperant, fin_contrapartida, fin_documento, asiento, fin_contraptasa, fin_docentidad
+- **dbo.fin_cambiocuentacredito** (procedure) — Cambia la cuenta contable asociada a un crédito bancario. · Tablas: fin_remesa, fin_credito, fin_opercambioorigendestino
+- **dbo.fin_cambiocuentadeposito** (procedure) — Cambia la cuenta contable asociada a un depósito bancario/caja.
+- **dbo.fin_chequeactacontrolada** (procedure) — Verifica si una cuenta está configurada como cuenta controlada para cheques y devuelve el tipo de configuración. · Tablas: fin_cuentacontrolada, fin_tipoconfiguracion, con_subsistemacta, gen_subsistema
+- **dbo.fin_chequecertif_cuenta** (trigger) — Valida la cuenta contable y la moneda del cheque certificado contra la configuración de cuentas. · Tablas: fin_chequecertif, fin_documento, con_aperturasubordinada, con_apertura
+- **dbo.fin_comprobacionsaldos** (procedure) — Compara los saldos del módulo de Finanzas contra los de Contabilidad por cuenta y unidad, reportando diferencias. · Tablas: fin_sccuenta, con_cuenta, fin_sccontrap, fin_conceptocontrap, fin_concepto, fin_tipocontrapartida
+- **dbo.fin_concepto_delete** (trigger) — Bloquea el borrado de un concepto si está en uso en contrapartidas o documentos. · Tablas: fin_concepto, fin_conceptopredeterminado
+- **dbo.fin_concepto_update** (trigger) — Valida la actualización de conceptos financieros. · Tablas: fin_concepto, fin_criterio, cc, con_criterio
+- **dbo.fin_conceptocontrap_delete** (trigger) — Bloquea el borrado de una asociación concepto-contrapartida si está en uso. · Tablas: fin_conceptocontrap, fin_criterio, fin_concepto
+- **dbo.fin_conceptocontrap_insert** (trigger) — Valida la inserción de una asociación concepto-contrapartida. · Tablas: fin_conceptocontrap, gen_subsistema, fin_concepto, fin_toperacioncontrap, fin_tipoperacion, tmpins
+- **dbo.fin_conceptocontrap_update** (trigger) — Valida la actualización de una asociación concepto-contrapartida. · Tablas: fin_conceptocontrap, fin_contrapartida, fin_criterio, cc, con_criterio
+- **dbo.fin_conceptocontrap_updatepred** (trigger) — Valida el cambio de la asociación concepto-contrapartida predeterminada. · Tablas: fin_conceptocontrap, fin_conceptopredeterminado
+- **dbo.fin_conceptodocum_delete** (trigger) — Bloquea el borrado de una asociación concepto-documento si está en uso. · Tablas: fin_conceptodocum, fin_criterio, fin_concepto
+- **dbo.fin_conceptodocum_insert** (trigger) — Valida la inserción de una asociación concepto-documento. · Tablas: fin_conceptodocum, gen_subsistema, fin_concepto, fin_toperaciondocum, fin_tipoperacion, tmpins
+- **dbo.fin_conceptodocum_update** (trigger) — Valida la actualización de una asociación concepto-documento. · Tablas: fin_conceptodocum, fin_conceptopredeterminado
+- **dbo.fin_conceptofinanciamiento_insert** (trigger) — Valida la inserción de un concepto de financiamiento. · Tablas: fin_conceptofinanciamiento, fin_configvistafinanciamiento
+- **dbo.fin_configcredunidad_fecha** (trigger) — Valida las fechas de la configuración de créditos por unidad (no pueden retroceder). · Tablas: fin_configcredunidad
+- **dbo.fin_configgeneral_fecha** (trigger) — Valida la fecha de procesamiento de la configuración general de la unidad. · Tablas: fin_configgeneral, c, gen_subsistema, fin_cuentacontrolada, con_subsistemacta, fin_doccontrolmovimientos
+- **dbo.fin_configgeneral_fechaatras** (trigger) — Impide mover hacia atrás la fecha de procesamiento de la unidad. · Tablas: fin_configgeneral, gen_periodo, con_periodo, gen_subsistema, fin_documento, fin_obligacion
+- **dbo.fin_configoblig_cuenta** (trigger) — Exige que las cuentas configuradas para obligaciones sean de último nivel del plan contable. · Tablas: fin_configobligcuenta, fin_configoblig, con_aperturasubordinada, con_apertura
+- **dbo.fin_configuracuentasmoneda** (procedure) — Al crear una moneda nueva, clona las cuentas configuradas de Finanzas y las asocia a la nueva moneda (banco, caja, etc.). · Tablas: fin_configcuentabanco, con_cuenta, con_aperturasubordinada, con_apertura, con_cuentanat, gen_moneda
+- **dbo.fin_contrapartidaCuentaUnidades_cuentaunidad** (trigger) — Valida la coherencia cuenta-unidad contable en la configuración de contrapartidas. · Tablas: fin_contrapartidacuentaunidades, fin_contrapartida, fin_documento, con_aperturasubordinada, con_apertura
+- **dbo.fin_contrapartidaCuentaUnidades_cuentaunidadusuaria** (trigger) — Valida la coherencia cuenta-unidad usuaria en la configuración de contrapartidas. · Tablas: fin_contrapartidacuentaunidades, fin_contrapartida, fin_documento, con_aperturasubordinada, con_apertura
+- **dbo.fin_contrapartida_importe** (trigger) — Valida que el importe de la contrapartida sea mayor o igual a cero. · Tablas: fin_contrapartida
+- **dbo.fin_contrapartida_insert** (trigger) — Exige que el concepto de la contrapartida esté asociado a la actividad del documento; si no, rechaza el registro. · Tablas: fin_contrapartida, fin_documento, fin_actividadconcep, fin_concepto, fin_actividad
+- **dbo.fin_contrapartida_update** (trigger) — Impide cambiar la referencia al documento o al concepto de una contrapartida ya creada. · Tablas: fin_contrapartida
+- **dbo.fin_contrapartida_update_unidad** (trigger) — Valida el cambio de unidad contable en una contrapartida. · Tablas: fin_contrapartida, fin_documento, fin_contrapfondo, fin_docpago, fin_depositofondo, fin_fondounidadusuaria
+- **dbo.fin_contrapfondo_update** (trigger) — Valida la actualización de la contrapartida de un fondo de caja. · Tablas: fin_contrapfondo, fin_contrapartida, fin_docpago, fin_depositofondo, fin_fondounidadusuaria, fin_doccompventmon
+- **dbo.fin_correccBanco** (procedure) — Lista las correcciones aplicadas a errores del banco en un estado de cuenta. · Tablas: fin_correccionbanco, fin_estadocta, fin_errorbanco
+- **dbo.fin_correccionbanco_importe** (trigger) — Valida que el importe de la corrección bancaria sea mayor o igual a cero. · Tablas: fin_correccionbanco
+- **dbo.fin_creardocliquidcargainicialoperant** (procedure) — Crea el documento de liquidación de la carga inicial de operaciones anticipadas. · Tablas: fin_docliquidcargainic, fin_documento, fin_regdocum, fin_monedatasadoc, fin_docentidad, fin_doctrabajador
+- **dbo.fin_credito_fecha** (trigger) — Valida las fechas del crédito bancario (aprobación/amortización coherentes). · Tablas: fin_credito
+- **dbo.fin_credito_importe** (trigger) — Valida que los importes del crédito sean mayor o igual a cero. · Tablas: fin_credito
+- **dbo.fin_creditotorgado_update** (trigger) — Valida la actualización de un crédito otorgado. · Tablas: fin_creditotorgado, fin_credito, fin_tipocredito
+- **dbo.fin_criterio_delete** (trigger) — Bloquea el borrado de un criterio de contabilización si está en uso en asientos. · Tablas: fin_criterio, con_grupocriterios, con_criterio
+- **dbo.fin_dcctacont_importe** (trigger) — Valida que el importe en fin_dcctacont sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcctacont
+- **dbo.fin_dcctagasto_importe** (trigger) — Valida que el importe en fin_dcctagasto sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcctagasto
+- **dbo.fin_dcfondocaja_importe** (trigger) — Valida que el importe en fin_dcfondocaja sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcfondocaja
+- **dbo.fin_dcinteres_importe** (trigger) — Valida que el importe en fin_dcinteres sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcinteres
+- **dbo.fin_dcletra_importe** (trigger) — Valida que el importe en fin_dcletra sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcletra
+- **dbo.fin_dcliquidoperant_importe** (trigger) — Valida que el importe en fin_dcliquidoperant sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcliquidoperant
+- **dbo.fin_dcoblig_penddocummlc_importe** (trigger) — Valida que el importe en fin_dcoblig_penddocummlc sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcoblig_penddocummlc
+- **dbo.fin_dcoblig_penddocummn_importe** (trigger) — Valida que el importe en fin_dcoblig_penddocummn sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcoblig_penddocummn
+- **dbo.fin_dcobligacion_importe** (trigger) — Valida que el importe en fin_dcobligacion sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcobligacion
+- **dbo.fin_dcoperant_cuenta** (trigger) — Valida la cuenta contable del detalle de operación anticipada (último nivel y coherente). · Tablas: fin_dcoperant, fin_contrapartida, fin_documento, con_aperturasubordinada, con_apertura
+- **dbo.fin_dcoperant_importe** (trigger) — Valida que el importe en fin_dcoperant sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcoperant
+- **dbo.fin_dcremesa_importe** (trigger) — Valida que el importe en fin_dcremesa sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_dcremesa
+- **dbo.fin_del_cuentacontrolada** (trigger) — Bloquea el borrado de una cuenta controlada si está en uso en la configuración. · Tablas: fin_cuentacontrolada, con_subsistemacta
+- **dbo.fin_del_fin_talonfc** (trigger) — Bloquea el borrado de una fila del plan de flujo de caja si está en uso. · Tablas: fin_talonfc
+- **dbo.fin_del_fin_talonfcfila** (trigger) — Bloquea el borrado de una fila de depósito del plan de flujo de caja si está en uso. · Tablas: fin_talonfcfila, fin_fcfilacalculadadependencias
+- **dbo.fin_del_tipocredcta** (trigger) — Bloquea el borrado de un tipo de cuenta de crédito si está en uso. · Tablas: fin_tipocredcta, fin_cuentacontrolada
+- **dbo.fin_delctactrl_configcuentaletra** (trigger) — Valida el borrado/actualización de cuentas controladas (fin_configcuentaletra) para no dejar la configuración inconsistente. · Tablas: fin_configcuentaletra, fin_cuentacontrolada
+- **dbo.fin_delctactrl_configoblig** (trigger) — Valida el borrado/actualización de cuentas controladas (fin_configobligcuenta) para no dejar la configuración inconsistente. · Tablas: fin_configobligcuenta, fin_cuentacontrolada, fin_configoblig
+- **dbo.fin_delctactrl_dep_fondo** (trigger) — Valida el borrado/actualización de cuentas controladas (fin_depositofondo) para no dejar la configuración inconsistente. · Tablas: fin_depositofondo, fin_cuentacontrolada, fin_deposito
+- **dbo.fin_delctactrl_sccuenta** (trigger) — Valida el borrado/actualización de cuentas controladas (fin_sccuenta) para no dejar la configuración inconsistente. · Tablas: fin_sccuenta, fin_cuentacontrolada, fin_sccontrap
+- **dbo.fin_deposito_fecha** (trigger) — Normaliza la fecha de apertura del depósito truncando la hora. · Tablas: fin_deposito
+- **dbo.fin_deposito_insert** (trigger) — Impide que una operación deje el saldo del depósito por debajo de cero. · Tablas: fin_deposito
+- **dbo.fin_deposito_update** (trigger) — Valida la actualización del depósito (saldo no negativo, coherencia de datos). · Tablas: fin_deposito, fin_asientodeposito, fin_depositobanco, fin_depositocaja, fin_depositocajafijo, t
+- **dbo.fin_depositobanco_delete** (trigger) — Bloquea el borrado de un depósito bancario si tiene movimientos o está en uso. · Tablas: fin_depositobanco, fin_deposito
+- **dbo.fin_depositobanco_insert** (trigger) — Valida la inserción de un depósito bancario (nro. de cuenta, sucursal, moneda). · Tablas: fin_depositobanco, fin_depositocaja
+- **dbo.fin_depositocaja_delete** (trigger) — Bloquea el borrado de un depósito de caja si tiene movimientos. · Tablas: fin_depositocaja, fin_deposito
+- **dbo.fin_depositocaja_insert** (trigger) — Valida la inserción de un depósito de caja. · Tablas: fin_depositocaja, fin_depositobanco
+- **dbo.fin_depositocajafijo_insert** (trigger) — Valida la inserción de un depósito de caja de fondo fijo. · Tablas: fin_depositocajafijo, fin_depositocajafijohistoria
+- **dbo.fin_depositofondo_cuenta** (trigger) — Valida la cuenta contable del fondo en depósito (último nivel). · Tablas: fin_depositofondo, fin_deposito, con_aperturasubordinada, con_apertura
+- **dbo.fin_depositofondo_delete** (trigger) — Bloquea el borrado de un fondo en depósito si está usado en documentos o su saldo no es cero. · Tablas: fin_depositofondo, fin_docpago, fin_contrapartida, fin_contrapfondo
+- **dbo.fin_depositofondo_update** (trigger) — Valida la actualización de un fondo en depósito. · Tablas: fin_depositofondo, fin_deposito, t, d
+- **dbo.fin_detallecontrapAnticipo** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcanticipo, con_cuenta, con_cuentadescrip
+- **dbo.fin_detallecontrapbanco** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcctabanco, fin_deposito, fin_depositobanco, fin_contrapartida, fin_depositofondo
+- **dbo.fin_detallecontrapcheqcert** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dccheqcont, fin_documento, fin_docpago
+- **dbo.fin_detallecontrapcheqrec** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dccheqrec, fin_documento, fin_docpago
+- **dbo.fin_detallecontrapcobropago** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dccobropago, fin_documento, fin_docpago
+- **dbo.fin_detallecontrapcreaobligacion** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dccreaobligacion, fin_documento, fin_doctrabajador, fin_docentidad, gen_trabajador, gen_entidad
+- **dbo.fin_detallecontrapcredito** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcremesa, fin_contrapartida, fin_documento, fin_regdocum, fin_remesa, fin_credito
+- **dbo.fin_detallecontrapcuenta** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcctacont, cta_cursor, con_cuenta, con_cuentadescrip, gen_moneda, fin_dcctagasto
+- **dbo.fin_detallecontrapfcaja** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcfondocaja, fin_deposito, fin_depositocaja
+- **dbo.fin_detallecontrapfinanciamiento** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcctacont, gen_moneda, fin_dcfinanciamiento, con_cuenta, con_cuentadescrip, gen_unidadcontable
+- **dbo.fin_detallecontraphojagasto** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dchojagasto, fin_dcctacont, fin_dcctagasto, con_cuenta, con_cuentanat, cos_centro
+- **dbo.fin_detallecontrapinteres** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcinteres, fin_remesa
+- **dbo.fin_detallecontrapletra** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcletra, fin_documento, fin_docletra
+- **dbo.fin_detallecontrapliqoperant** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcliquidoperant, fin_dcoperant
+- **dbo.fin_detallecontrapoblig** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcobligacion, fin_contrapartida, fin_monedatasadoc, gen_moneda, fin_documento, fin_obligmn
+- **dbo.fin_detallecontrapobligpenddocum** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcoblig_penddocum, fin_documento, fin_dcoblig_penddocummn, fin_dcoblig_penddocummlc, fin_obligpenddocummn, fin_obligpenddocummlc
+- **dbo.fin_detallecontrapoperant** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcoperant, con_cuenta, con_cuentadescrip
+- **dbo.fin_detallecontraprecing** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcrecing, fin_documento, fin_docpago
+- **dbo.fin_detallecontraprembolso** (procedure) — Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa. · Tablas: fin_dcrembolso, fin_deposito
+- **dbo.fin_diferenciabanco** (procedure) — Lista los errores del banco pendientes de liquidar por cuenta (importe del error menos correcciones aplicadas) para la conciliación bancaria. · Tablas: fin_estadocta, fin_errorbanco, fin_correccionbanco
+- **dbo.fin_disponibilidad_importe** (trigger) — Valida que el importe en fin_disponibilidad sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_disponibilidad
+- **dbo.fin_doccancelado_fecha** (trigger) — Valida la fecha de un documento cancelado. · Tablas: fin_doccancelado
+- **dbo.fin_doccancemision_fecha** (trigger) — Valida la fecha de cancelación de emisión de un documento. · Tablas: fin_doccancemision
+- **dbo.fin_doccontrolmovimiento_insert** (trigger) — Valida la inserción de un movimiento de documento bajo control. · Tablas: fin_doccontrolmovimientos
+- **dbo.fin_docemitidotalon_insert** (trigger) — Valida la emisión de un documento desde talonario (consecutivo y talonario vigente). · Tablas: fin_docemitidotalon, fin_documento, fin_talonario
+- **dbo.fin_docentidad_insert** (trigger) — Valida la asociación documento-entidad. · Tablas: fin_docentidad, fin_doctrabajador
+- **dbo.fin_docletra_cuenta** (trigger) — Valida la cuenta contable de la letra de cambio (último nivel). · Tablas: fin_docletra, fin_documento, con_aperturasubordinada, con_apertura
+- **dbo.fin_docletra_fecha** (trigger) — Valida las fechas de la letra de cambio (emisión, aceptación, vencimiento). · Tablas: fin_docletra
+- **dbo.fin_docletra_update** (trigger) — Valida que lo pagado de la letra no sobrepase su importe y que los importes no sean negativos. · Tablas: fin_docletra
+- **dbo.fin_docnomodificable_insert** (trigger) — Inserción idempotente (instead-of) en la lista de documentos no modificables. · Tablas: fin_docnomodificable
+- **dbo.fin_docpago_importe** (trigger) — Valida que el importe en fin_docpago sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_docpago
+- **dbo.fin_docpago_insert** (trigger) — Valida la inserción de un documento de pago (depósito, importe, coherencia). · Tablas: fin_docpago, fin_documento, fin_deposito, fin_depositofondo, fin_fondounidadusuaria
+- **dbo.fin_docpagogastofin_importe** (trigger) — Valida que el importe en fin_docpagogastofin sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_docpagogastofin
+- **dbo.fin_docrecibido_fecha** (trigger) — Valida la fecha de recepción del documento. · Tablas: fin_docrecibido
+- **dbo.fin_doctrabajador_insert** (trigger) — Valida la asociación documento-trabajador. · Tablas: fin_doctrabajador, fin_docentidad
+- **dbo.fin_documento_delete** (trigger) — Solo permite borrar un documento si está en estado de edición (estado=1). · Tablas: fin_documento, fin_configgeneral
+- **dbo.fin_documento_fecha** (trigger) — Valida la fecha de emisión/procesamiento del documento contra la fecha de la unidad. · Tablas: fin_documento, fin_configgeneral
+- **dbo.fin_documento_update** (trigger) — Valida la actualización de la cabecera del documento. · Tablas: fin_documento, fin_actividaddocum, fin_docentidad
+- **dbo.fin_documliquid_cuenta** (trigger) — Valida la cuenta contable del documento de liquidación (último nivel). · Tablas: fin_documliquid, fin_documento, con_aperturasubordinada, con_apertura
+- **dbo.fin_documliquid_importe** (trigger) — Valida que el importe en fin_documliquid sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_documliquid
+- **dbo.fin_documprocesados** (procedure) — Devuelve los documentos ya procesados/contabilizados en el período. · Tablas: fin_asiento, fin_criterio, fin_operacion, fin_documento, fin_regdocum, fin_actividad
+- **dbo.fin_edit_asociaciondoccontrap** (trigger) — Trigger de solo lectura: bloquea cualquier modificación en la asociación documento-contrapartida. · Tablas: fin_asociaciondoccontrap
+- **dbo.fin_edit_conceptopred** (trigger) — Trigger de solo lectura: bloquea modificaciones en conceptos predeterminados. · Tablas: fin_conceptopredeterminado
+- **dbo.fin_edit_grupocomppredet** (trigger) — Trigger de solo lectura: bloquea modificaciones en grupos de comprobantes predeterminados. · Tablas: fin_grupocomppredet
+- **dbo.fin_edit_tipoconfiguracion** (trigger) — Trigger de solo lectura: bloquea modificaciones en tipos de configuración. · Tablas: fin_tipoconfiguracion
+- **dbo.fin_eliminDocLetraCambio** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_eliminDocPago** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_docrenovado
+- **dbo.fin_eliminDocumLiquid** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_eliminEstCta** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.
+- **dbo.fin_elimindocchequecertif** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_elimindoccompventmon** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doctrabajador, fin_docentidad
+- **dbo.fin_elimindocpagoenttrab** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_elimindocpagoenttrabfecharecep** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_elimindocpagoenttrabfin** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_elimindocpagoenttrabotro** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_elimindocpagoenttrabtalon** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_elimindocreciboingreso** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_eliminobligfactura** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_doccontrato, fin_obligacion_fecha_vencim_parcial, fin_obligacion_fecha_vencim, fin_docrecibido
+- **dbo.fin_eliminobligpenddocum** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_obligacion_fecha_vencim_parcial, fin_obligacion_fecha_vencim, fin_docrecibido, fin_doctrabajador
+- **dbo.fin_eliminobligpresup** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_obligacion_fecha_vencim_parcial, fin_obligacion_fecha_vencim, fin_obligmn, fin_obligmlc
+- **dbo.fin_eliminobligreclamacion** (procedure) — Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados. · Tablas: fin_documento, fin_contrapartida, fin_obligacion_fecha_vencim_parcial, fin_obligacion_fecha_vencim, fin_docrecibido, fin_doctrabajador
+- **dbo.fin_errorbanco_importe** (trigger) — Valida que el importe en fin_errorbanco sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_errorbanco
+- **dbo.fin_estadocta_fecha** (trigger) — Valida la fecha del estado de cuenta bancaria (orden cronológico por depósito). · Tablas: fin_estadocta
+- **dbo.fin_estadooperacion_all** (trigger) — Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_estadooperacion (rollback con mensaje de no modificación). · Tablas: fin_estadooperacion
+- **dbo.fin_estadooperacionesdocumentos** (procedure) — Devuelve el estado de las operaciones asociadas a documentos (para seguimiento). · Tablas: fin_documento, gen_unidadcontable, fin_regdocum
+- **dbo.fin_estadotalonario** (view) — Vista del módulo de Finanzas. · Tablas: fin_docemitidotalon, fin_doccancemision, fin_talonario
+- **dbo.fin_fccalculados** (procedure) — Calcula los valores del flujo de caja (plan vs. real) a partir de parámetros de filas.
+- **dbo.fin_fcplanlistafilas** (procedure) — Mantiene el plan de flujo de caja: lista/salva las filas del plan por período. · Tablas: gen_periodo, gen_ejercicio, fin_talonfc, fin_talonfcfila, fin_fcordenfila, fin_fcnivelrupturafila
+- **dbo.fin_fcplansalvar** (procedure) — Mantiene el plan de flujo de caja: lista/salva las filas del plan por período. · Tablas: fin_fcplan, fin_fcplanfila, fin_talonfc
+- **dbo.fin_financiamientoenviado** (procedure) — Registra/marca financiamientos enviados (al banco o al ministerio) con sus importes. · Tablas: gen_periodo, gen_ejercicio, planp, realp, gen_unidadcontable, gen_unidadagrupada
+- **dbo.fin_financiamientoenviadoMF** (procedure) — Registra/marca financiamientos enviados (al banco o al ministerio) con sus importes. · Tablas: gen_periodo, gen_ejercicio, realp, gen_unidadcontable, gen_unidadagrupada, fin_asientofinanciamiento
+- **dbo.fin_guardar_cuenta_submayor** (procedure) — Guarda/actualiza el submayor auxiliar por cuenta, entidad, trabajador u obligación. · Tablas: con_cuenta, con_cuentadescrip, con_cuentanatur, fin_cuenta_submayor
+- **dbo.fin_guardar_entidad_submayor** (procedure) — Guarda/actualiza el submayor auxiliar por cuenta, entidad, trabajador u obligación. · Tablas: gen_entidad, fin_entidad_submayor
+- **dbo.fin_guardar_submayor_obligacion** (procedure) — Guarda/actualiza el submayor auxiliar por cuenta, entidad, trabajador u obligación. · Tablas: fin_documento, fin_regdocum, fin_configcobroentidad, fin_configcaducidad, gen_tasacambio, fin_submayor_obligacion
+- **dbo.fin_guardar_trabajador_submayor** (procedure) — Guarda/actualiza el submayor auxiliar por cuenta, entidad, trabajador u obligación. · Tablas: gen_trabajador, fin_trabajador_submayor
+- **dbo.fin_guardarmovfondonoreemb** (procedure) — Guarda el movimiento de un fondo (reembolsable o no reembolsable) de caja. · Tablas: fin_movfondocaja
+- **dbo.fin_guardarmovfondoreemb** (procedure) — Guarda el movimiento de un fondo (reembolsable o no reembolsable) de caja. · Tablas: fin_movfondocaja, fin_movfondocajarembolso
+- **dbo.fin_impcontrapdoc** (procedure) — Imprime el detalle de las contrapartidas de un documento (itera los procs de detalle). · Tablas: fin_contrapartida, fin_concepto, fin_conceptocontrap, fin_tipocontrapartida, contrap, gen_unidadcontable
+- **dbo.fin_imprimirfilaagregada** (procedure) — Prepara la fila agregada del flujo de caja para impresión. · Tablas: fin_asientodeposito, fin_asiento, fin_criterio, fin_operacion, fin_conceptocontrap, fin_fcfilaagregada
+- **dbo.fin_ins_conceptopred** (trigger) — Valida la inserción de un concepto predeterminado. · Tablas: fin_conceptopredeterminado, fin_concepto
+- **dbo.fin_ins_cuentacontrolada** (trigger) — Valida la inserción de una cuenta controlada. · Tablas: fin_cuentacontrolada, con_subsistemacta, fin_configgeneral, gen_subsistema
+- **dbo.fin_ins_grupocomppredet** (trigger) — Valida la inserción de un grupo de comprobantes predeterminado. · Tablas: fin_grupocomppredet, con_grupo
+- **dbo.fin_inscfgpredactivconcep** (procedure) — Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad. · Tablas: fin_actividad, fin_conceptopredeterminado, fin_actividadconcep
+- **dbo.fin_inscfgpredactivdoc** (procedure) — Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad. · Tablas: fin_actividad, fin_regdocum, fin_actividaddocum
+- **dbo.fin_inscfgpredcompconcep** (procedure) — Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad. · Tablas: fin_grupocomppredet, fin_conceptopredeterminado, fin_criterio
+- **dbo.fin_inscfgpredcompconcepdocum** (procedure) — Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad. · Tablas: fin_grupocomppredet, fin_concepto, fin_criterio
+- **dbo.fin_inscfgpredconcepcontrap** (procedure) — Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad. · Tablas: fin_conceptopredeterminado, fin_concepto, fin_tipocontrapartida, fin_conceptocontrap
+- **dbo.fin_inscfgpredconcepdoc** (procedure) — Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad. · Tablas: fin_conceptopredeterminado, fin_concepto, fin_regdocum
+- **dbo.fin_inscfgpredtipocomp** (procedure) — Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad. · Tablas: fin_grupocomppredet, con_contabilizacion, gen_subsistema, con_grupo
+- **dbo.fin_insertaremesa** (procedure) — Crea una remesa de crédito: genera el documento financiero (Remesa solicitada/otorgada según ingreso/egreso) y la remesa con número, fechas de aprobación/amortización, importes MN/MLC, intereses y tasa. · Tablas: fin_credito, fin_tipocredito, fin_regdocum, fin_configgeneral, fin_actividad, fin_documento
+- **dbo.fin_liquidoperant_importe** (trigger) — Valida que el importe en fin_liquidoperant sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_liquidoperant
+- **dbo.fin_listacuentasbanco** (procedure) — Listado de las cuentas bancarias de la empresa con sus depósitos. · Tablas: fin_depositobanco, fin_deposito, fin_depositofondo, gen_sucursalbanco, gen_moneda, gen_unidadcontable
+- **dbo.fin_listadepositosborrar** (procedure) — Listado de depósitos bancarios/caja elegibles para borrado (sin movimientos). · Tablas: fin_deposito, fin_depositobanco, depositobanco_curr, fin_talonario, fin_talonipago, fin_estadotalonario
+- **dbo.fin_listadoctalonario** (procedure) — Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo). · Tablas: fin_talonario, fin_estadotalonario, fin_talonipago, talonarios_cursor, fin_docperdidotalon, fin_documento
+- **dbo.fin_listadoctalonarioenuso** (procedure) — Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo). · Tablas: fin_talonario, fin_estadotalonario, fin_talonipago, talonarios_cursor, fin_docperdidotalon, fin_documento
+- **dbo.fin_listadoctalonarioenusonodeposito** (procedure) — Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo). · Tablas: fin_talonario, fin_estadotalonario, talonarios_cursor, fin_docperdidotalon, fin_documento, fin_docemitidotalon
+- **dbo.fin_listadoctalonarioletra** (procedure) — Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo). · Tablas: fin_talonario, fin_estadotalonario, talonarios_cursor, fin_docperdidotalon, fin_documento, fin_docemitidotalon
+- **dbo.fin_listadoctalonarioletraenuso** (procedure) — Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo). · Tablas: fin_talonario, fin_estadotalonario, talonarios_cursor, fin_docperdidotalon, fin_documento, fin_docemitidotalon
+- **dbo.fin_listadoctalonarionodeposito** (procedure) — Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo). · Tablas: fin_talonario, fin_estadotalonario, talonarios_cursor, fin_docperdidotalon, fin_documento, fin_docemitidotalon
+- **dbo.fin_listadoctalonnoconsec** (procedure) — Lista los talonarios de cheques/letras sin consecutivo asignado. · Tablas: fin_talonario, fin_documento, fin_docemitidotalon, fin_docpago, fin_docletra, fin_doccancemision
+- **dbo.fin_listadocumentospago** (procedure) — Listado de documentos de pago para selección (pantalla de pagos). · Tablas: fin_regdocum, fin_documento, fin_actividaddocum, fin_estadooperacion, fin_actividad, fin_docpago
+- **dbo.fin_listaobligaciones** (procedure) — Listado de obligaciones (cuentas por pagar) con importes MN/MLC, pagado, estado, entidad/trabajador y concepto. · Tablas: fin_obligacion, fin_obligmn, fin_obligmlc, gen_moneda, fin_documento, fin_docentidad
+- **dbo.fin_monedasarqueo** (procedure) — Devuelve las monedas disponibles para un arqueo de caja. · Tablas: fin_arqueobillete, gen_monedas
+- **dbo.fin_movfondocajaoper** (procedure) — Calcula el débito y crédito (entradas/salidas) de un fondo de caja en un rango de fechas a partir de los asientos. · Tablas: fin_operacion, fin_operaciondoc, fin_tipoperacion, fin_asiento, fin_asientodeposito, fin_documento
+- **dbo.fin_movfondovalidado** (procedure) — Valida el movimiento de un fondo de caja: compara saldo inicial + ingresos − egresos contra el efectivo y anticipos del período. · Tablas: fin_movfondocaja, fin_movfondocajarembolso
+- **dbo.fin_obligacionessubsistemas** (procedure) — Devuelve, por subsistema y unidad, la fecha de procesamiento mínima de las obligaciones para el cierre. · Tablas: fin_subsistema, cur_subs, gen_unidadcontable, cur_un, gen_subsistema, fin_obligacion
+- **dbo.fin_obligmlc_cuenta** (trigger) — Valida la cuenta contable de la obligación en MLC (último nivel). · Tablas: fin_obligmlc, fin_documento, con_aperturasubordinada, con_apertura
+- **dbo.fin_obligmlc_update** (trigger) — Valida la actualización de una obligación en MLC (importe/tasa coherentes). · Tablas: fin_obligmlc
+- **dbo.fin_obligmn_cuenta** (trigger) — Valida la cuenta contable de la obligación en MN (último nivel). · Tablas: fin_obligmn, fin_documento, con_aperturasubordinada, con_apertura
+- **dbo.fin_obligmn_update** (trigger) — Valida la actualización de una obligación en MN. · Tablas: fin_obligmn
+- **dbo.fin_obligpenddocummlc_cuenta** (trigger) — Valida la cuenta contable de la obligación pendiente de documento en MLC. · Tablas: fin_obligpenddocummlc, fin_documento, con_aperturasubordinada, con_apertura
+- **dbo.fin_obligpenddocummlc_update** (trigger) — Valida la actualización de una obligación pendiente de documento en MLC. · Tablas: fin_obligpenddocummlc
+- **dbo.fin_obligpenddocummn_cuenta** (trigger) — Valida la cuenta contable de la obligación pendiente de documento en MN. · Tablas: fin_obligpenddocummn, fin_documento, con_aperturasubordinada, con_apertura
+- **dbo.fin_obligpenddocummn_update** (trigger) — Valida la actualización de una obligación pendiente de documento en MN. · Tablas: fin_obligpenddocummn
+- **dbo.fin_operacion_fecha** (trigger) — Valida la fecha de la operación financiera contra la fecha de procesamiento de la unidad. · Tablas: fin_operacion
+- **dbo.fin_operacion_update** (trigger) — Bloquea update/delete de operaciones financieras: solo se permiten inserciones (integridad del diario). · Tablas: fin_operacion, fin_configgeneral, fin_documento, fin_operaciondoc
+- **dbo.fin_operaciondoc_insert** (trigger) — Valida la vinculación operación-documento. · Tablas: fin_operaciondoc, fin_operacion, fin_documento, fin_regdocum
+- **dbo.fin_operaciondoc_update** (trigger) — Valida la actualización de la vinculación operación-documento. · Tablas: fin_operaciondoc, fin_configgeneral, fin_documento
+- **dbo.fin_opercargainicial** (procedure) — Crea la operación contable de carga inicial de la unidad (saldos de apertura). · Tablas: fin_documento, operacion_cursor, o, fin_operacion, fin_operaciondoc
+- **dbo.fin_oprdoccontroldisponibilidad** (procedure) — Operador de documentos de control de disponibilidad según @idOp. · Tablas: fin_doccontroldisponibilidad
+- **dbo.fin_oprdoccontroldisprango** (procedure) — Operador de rangos de documentos de control de disponibilidad según @idOp. · Tablas: fin_doccontroldisprangos
+- **dbo.fin_oprdoccontrolmovrango** (procedure) — Operador de rangos de movimientos de documentos bajo control según @idOp. · Tablas: fin_doccontrolmovrangos
+- **dbo.fin_oprmovimientodoccontrol** (procedure) — Operador de movimientos de documentos bajo control según @idOp. · Tablas: fin_doccontrolmovimientos
+- **dbo.fin_reconstruir_submayor_cliente_cuenta_todos_periodos** (procedure) — Reconstruye el submayor (cliente/cuenta u obligaciones) para todos los períodos a partir de las operaciones. · Tablas: fin_submayor_obligacion, gen_periodo, fin_submayor_ultimo_en_periodo, obligperiodo, ultimasfechasoblig, ultimasoblig
+- **dbo.fin_reconstruir_submayor_obligaciones** (procedure) — Reconstruye el submayor (cliente/cuenta u obligaciones) para todos los períodos a partir de las operaciones. · Tablas: fin_obligmn, fin_obligmlc, fin_obligpenddocummn, fin_obligpenddocummlc, obligstotal, fin_documento
+- **dbo.fin_regdocum_all** (trigger) — Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_regdocum (rollback con mensaje de no modificación). · Tablas: fin_regdocum
+- **dbo.fin_regdocumtalon_all** (trigger) — Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_regdocumtalon (rollback con mensaje de no modificación). · Tablas: fin_regdocumtalon
+- **dbo.fin_reginstpago_all** (trigger) — Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_reginstpago (rollback con mensaje de no modificación). · Tablas: fin_reginstpago
+- **dbo.fin_remesa_cargaini** (trigger) — Valida la inserción de remesas de carga inicial. · Tablas: fin_remesa, fin_configgeneral, fin_credito, fin_remesacargainicial, ci
+- **dbo.fin_remesa_delete** (trigger) — Bloquea el borrado de una remesa con movimientos o intereses contabilizados. · Tablas: fin_remesa, fin_remesacargainicial, fin_operaciondoc, fin_operacion, d, fin_documento
+- **dbo.fin_remesa_fecha** (trigger) — Valida las fechas de la remesa (aprobación/amortización). · Tablas: fin_remesa
+- **dbo.fin_remesa_importe** (trigger) — Valida que el importe en fin_remesa sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_remesa
+- **dbo.fin_remesa_update** (trigger) — Actualiza automáticamente el estado de la remesa (vigente/utilizada/amortizada/prorrogada/vencida) según utilizado y amortizado. · Tablas: fin_remesa, r, fin_remesacargainicial, fin_remesavencida, fin_remesaprorroga
+- **dbo.fin_remesacargainicial_importe** (trigger) — Valida que el importe en fin_remesacargainicial sea mayor o igual a cero (rollback si es negativo). · Tablas: fin_remesacargainicial
+- **dbo.fin_remesaprorroga_estado** (trigger) — Al registrar una prórroga, marca la remesa como prorrogada (idestado=4). · Tablas: fin_remesaprorroga, r, fin_remesa
+- **dbo.fin_remesaprorroga_fecha** (trigger) — Valida las fechas de la prórroga de remesa. · Tablas: fin_remesaprorroga
+- **dbo.fin_remesavencida_estado** (trigger) — Al registrar el vencimiento, marca la remesa como vencida (idestado=5). · Tablas: fin_remesavencida, r, fin_remesa
+- **dbo.fin_remesavencida_fecha** (trigger) — Valida las fechas de vencimiento de la remesa. · Tablas: fin_remesavencida
+- **dbo.fin_repoOperAntedades** (procedure) — Reporte de operaciones anticipadas pendientes por edades. · Tablas: con_cuenta, fin_configgeneral, tmpcursor, fin_documento, fin_regdocum, fin_contrapartida
+- **dbo.fin_repocobropagoedades** (procedure) — Reporte de cobros/pagos pendientes por edades (antigüedad de saldos). · Tablas: con_cuenta, fin_configgeneral, tmpcursor, fin_documento, fin_regdocum, fin_obligacion
+- **dbo.fin_repocobropagoedades2** (procedure) — Reporte de cobros/pagos pendientes por edades (antigüedad de saldos). · Tablas: con_cuenta, fin_configgeneral, tmpcursor, fin_documento, fin_regdocum, fin_obligacion
+- **dbo.fin_repocobropagoedadesct** (procedure) — Reporte de cobros/pagos pendientes por edades (antigüedad de saldos). · Tablas: con_cuenta, fin_configgeneral, tmpcursor, fin_documento, fin_regdocum, fin_obligacion
+- **dbo.fin_repocobropagopendana** (procedure) — Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar. · Tablas: con_cuenta, fin_documento, fin_regdocum, fin_obligacion, fin_configgeneral, fin_obligmn
+- **dbo.fin_repocobropagopendconciliacion** (procedure) — Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar. · Tablas: fin_documento, fin_regdocum, fin_obligacion, fin_configgeneral, fin_obligmn, con_cuenta
+- **dbo.fin_repocobropagopendctadoc** (procedure) — Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar. · Tablas: fin_documento, fin_regdocum, fin_obligacion, fin_configgeneral, fin_obligmn, con_cuenta
+- **dbo.fin_repocobropagopenddoc** (procedure) — Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar. · Tablas: con_cuenta, fin_documento, fin_regdocum, fin_obligacion, fin_configgeneral, fin_obligmn
+- **dbo.fin_repocobropagopenddocPend** (procedure) — Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar. · Tablas: con_cuenta, fin_documento, fin_regdocum, fin_obligpenddocum, fin_configgeneral, fin_obligpenddocummn
+- **dbo.fin_repocobropagopendent** (procedure) — Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar. · Tablas: fin_dcobligacion, fin_contrapartida, fin_documento, fin_operaciondoc, fin_operacion, fin_docentidad
+- **dbo.fin_repocobropagopendestadooblig** (procedure) — Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar. · Tablas: fin_documento, fin_regdocum, fin_obligacion, fin_configgeneral, fin_obligmn, con_cuenta
+- **dbo.fin_repocobropagopendtrab** (procedure) — Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar. · Tablas: gen_moneda, fin_dcobligacion, fin_contrapartida, fin_documento, fin_docpago, fin_deposito
+- **dbo.fin_repocobropagorealizent** (procedure) — Reporte de cobros y pagos realizados contra entidades. · Tablas: fin_dcobligacion, fin_contrapartida, fin_documento, fin_operaciondoc, fin_operacion, fin_docentidad
+- **dbo.fin_repocobropagosubmayor** (procedure) — Submayor de cobros y pagos por cuenta, análisis, destino y documentos, con saldo inicial y movimientos del período. · Tablas: con_cuenta, fin_configgeneral, t, con_cuentanatur, gen_trabajador, gen_entidad
+- **dbo.fin_repocobropagpendctaana** (procedure) — Reporte de pendientes de cobro/pago agrupados por cuenta de análisis. · Tablas: fin_documento, fin_regdocum, fin_obligacion, fin_configgeneral, fin_obligmn, con_cuenta
+- **dbo.fin_repocreditoamort** (procedure) — Reporte del ciclo de créditos bancarios (amortización, aprobación, disponibilidad, submayor). · Tablas: fin_remesa, fin_credito, fin_tipocredito, fin_configgeneral, fin_creditoentidad, fin_asientodocumento
+- **dbo.fin_repocreditoaprob** (procedure) — Reporte del ciclo de créditos bancarios (amortización, aprobación, disponibilidad, submayor). · Tablas: fin_credito, fin_tipocredito, fin_creditoentidad, gen_entidad
+- **dbo.fin_repocreditodisp** (procedure) — Reporte del ciclo de créditos bancarios (amortización, aprobación, disponibilidad, submayor). · Tablas: fin_credito, fin_tipocredito, fin_creditoentidad, fin_remesa, c, gen_entidad
+- **dbo.fin_repocreditosubmayor** (procedure) — Reporte del ciclo de créditos bancarios (amortización, aprobación, disponibilidad, submayor). · Tablas: fin_remesa, fin_dcremesa, fin_contrapartida, fin_documento, fin_regdocum, fin_credito
+- **dbo.fin_repodispinstpagoproc** (procedure) — Reporte de disponibilidad de instrumentos de pago en proceso. · Tablas: fin_docemitidotalon, fin_doccancelado, fin_talonario, fin_regdocum, fin_talonipago, fin_estadotalonario
+- **dbo.fin_repodispinstpagoterm** (procedure) — Reporte de disponibilidad de instrumentos de pago terminados/emitidos. · Tablas: fin_doccancelado, fin_docemitidotalon, fin_documento, fin_doccanceladootras, fin_talonario, fin_regdocum
+- **dbo.fin_repodisponefectivo** (procedure) — Reporte de disponibilidad de efectivo e instrumentos de pago (efectivo y en tránsito). · Tablas: fin_deposito, fin_configgeneral, fin_asientodeposito, fin_asiento, fin_operacion, fin_operaciondoc
+- **dbo.fin_repodoccaducado** (procedure) — Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito). · Tablas: fin_configbanco, fin_docpago, fin_deposito, fin_documento, gen_unidadcontable, fin_talonario
+- **dbo.fin_repodoccancelado** (procedure) — Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito). · Tablas: fin_docpago, fin_documento, fin_deposito, fin_doccancelado, gen_unidadcontable, fin_docrenovado
+- **dbo.fin_repodocemitido** (procedure) — Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito). · Tablas: fin_docemitidotalon, fin_docpago, fin_deposito, gen_moneda, fin_documento, gen_unidadcontable
+- **dbo.fin_repodocletra** (procedure) — Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito). · Tablas: con_cuenta, fin_docletra, fin_docentidad, gen_entidad, fin_documento, fin_regdocum
+- **dbo.fin_repodocrecibido** (procedure) — Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito). · Tablas: gen_moneda, fin_docpago, fin_deposito, fin_documento, fin_docentidad, fin_docrecibido
+- **dbo.fin_repodoctransito** (procedure) — Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito). · Tablas: fin_docemitidotalon, fin_docpago, fin_documento, gen_unidadcontable, fin_docentidad, gen_entidad
+- **dbo.fin_repoestadobligentidad** (procedure) — Reporte del estado de las obligaciones (cuentas por pagar) agrupado por entidad. · Tablas: fin_documento, fin_regdocum, fin_obligacion, fin_configgeneral, fin_obligmn, con_cuenta
+- **dbo.fin_repofondocaja** (procedure) — Reporte de los fondos de caja: saldos, movimientos y arqueos. · Tablas: fin_depositocaja, fin_deposito, fin_depositofondo, gen_moneda, con_cuenta, con_cuentadescrip
+- **dbo.fin_repoliqoperant** (procedure) — Reporte de liquidaciones de operaciones anticipadas. · Tablas: fin_configgeneral, con_cuenta, fin_documento, fin_docentidad, fin_regdocum, gen_unidadcontable
+- **dbo.fin_repoobligcancelada** (procedure) — Reporte de obligaciones (cuentas por pagar): recibidas, pagadas, canceladas. · Tablas: fin_obligacion, fin_documento, fin_regdocum, fin_doccancelado, fin_obligmn, fin_obligmlc
+- **dbo.fin_repoobligpagada** (procedure) — Reporte de obligaciones (cuentas por pagar): recibidas, pagadas, canceladas. · Tablas: con_cuenta, fin_documento, fin_regdocum, fin_obligacion, fin_operacion, fin_asientodocumento
+- **dbo.fin_repoobligrecib_emit** (procedure) — Reporte de obligaciones (cuentas por pagar): recibidas, pagadas, canceladas. · Tablas: fin_configgeneral, fin_obligacion, fin_documento, fin_regdocum, fin_obligmn, fin_obligmlc
+- **dbo.fin_repopagadoedades** (procedure) — Reporte de pagos realizados agrupados por edades/antigüedad. · Tablas: fin_configgeneral, gen_moneda, tmpcursor, fin_documento, fin_regdocum, fin_docentidad
+- **dbo.fin_repopagoanticipado** (procedure) — Reporte de pagos anticipados pendientes de liquidar. · Tablas: con_cuenta, fin_dcoperant, fin_contrapartida, fin_documento, fin_docpago, fin_docrecibido
+- **dbo.fin_reposubmayorAnticipos** (procedure) — Submayor auxiliar por cuenta/análisis (anticipos, documentos en control, operaciones anticipadas). · Tablas: con_cuentanatur, fin_asiento, fin_asientoanticipo, fin_operacion, fin_operaciondoc, fin_docliquidanticipo
+- **dbo.fin_reposubmayordoccontrol** (procedure) — Submayor auxiliar por cuenta/análisis (anticipos, documentos en control, operaciones anticipadas). · Tablas: fin_doccontrolmovimientos, gen_usuario
+- **dbo.fin_reposubmayoroperant** (procedure) — Submayor auxiliar por cuenta/análisis (anticipos, documentos en control, operaciones anticipadas). · Tablas: con_cuentanatur, fin_criterio, fin_conceptocontrap, fin_tipocontrapartida, fin_dcoperant, fin_contrapartida
+- **dbo.fin_saldoctaletra** (procedure) — Devuelve el saldo de la cuenta de letras de cambio. · Tablas: fin_configcuentaletra, fin_docletra, fin_documento, fin_regdocum, fin_docentidad, fin_doctrabajador
+- **dbo.fin_saldoctaoblig** (procedure) — Devuelve el saldo de la cuenta de obligaciones (cuentas por pagar). · Tablas: fin_configoblig, fin_configobligmn, fin_configobligmlc, fin_obligmn, fin_documento, fin_regdocum
+- **dbo.fin_saldoctaoperant** (procedure) — Devuelve el saldo de la cuenta de operaciones anticipadas. · Tablas: fin_sccuenta, fin_sccontrap, fin_conceptocontrap, fin_tipocontrapartida, fin_dcoperant, fin_contrapartida
+- **dbo.fin_salvarchequecertif** (procedure) — Crea o actualiza un cheque certificado (fin_documento + fin_chequecertif). · Tablas: fin_documento, fin_docpago, fin_docemitidotalon, fin_chequecertif, fin_doctrabajador, fin_docentidad
+- **dbo.fin_salvardocanticipo** (procedure) — Crea o actualiza un documento de anticipo entregado (fin_documento + fin_docanticipo). · Tablas: fin_documento, fin_docpago, fin_docanticipo, fin_docrenovado
+- **dbo.fin_salvardoccompventmon** (procedure) — Crea o actualiza una operación de compra-venta de moneda (fin_documento + fin_doccompventmon). · Tablas: fin_documento, fin_doccompventmon, fin_doctrabajador, fin_docentidad
+- **dbo.fin_salvardocletracambio** (procedure) — Crea o actualiza una letra de cambio (fin_documento + fin_docletra: aceptación, vencimiento, talonario, tasa). · Tablas: fin_documento, fin_docletra, fin_docrecibido, fin_docemitidotalon, fin_doctrabajador, fin_docentidad
+- **dbo.fin_salvardocliquidanticipo** (procedure) — Crea o actualiza la liquidación de un anticipo (fin_documento + fin_docliquidanticipo). · Tablas: fin_dcanticipo, fin_contrapartida, fin_estado_egresocaja_documento, fin_documento, fin_docpago, fin_docliquidanticipo
+- **dbo.fin_salvardocpago** (procedure) — Crea o actualiza un documento de pago (cheque/transferencia/efectivo) en fin_documento + fin_docpago, registrando en fin_docrenovado si renueva un pago anterior. · Tablas: fin_documento, fin_docpago, fin_docrenovado
+- **dbo.fin_salvardocpagoenttrab** (procedure) — Crea o actualiza un documento de pago entregado a un trabajador (fin_docpago + fin_doctrabajador). · Tablas: fin_documento, fin_docpago, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_salvardocpagoenttrabfecharecep** (procedure) — Crea o actualiza un pago entregado a trabajador registrando la fecha de recepción del documento. · Tablas: fin_documento, fin_docpago, fin_docrecibido, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_salvardocpagoenttrabgastofin** (procedure) — Crea o actualiza un pago a trabajador contra gastos financieros (fin_docpago + fin_docpagogastofin). · Tablas: fin_documento, fin_docpago, fin_docpagogastofin, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_salvardocpagoenttrabotro** (procedure) — Crea o actualiza un pago a trabajador de concepto diverso (fin_docpago + fin_doctrabajador). · Tablas: fin_documento, fin_docpago, fin_doctrabajador, fin_docentidad, fin_docfavorotro, fin_docrenovado
+- **dbo.fin_salvardocpagoenttrabtalon** (procedure) — Crea o actualiza un pago a trabajador emitido desde talonario de cheques (fin_docpago + talón). · Tablas: fin_documento, fin_docpago, fin_docemitidotalon, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_salvardocpagootro** (procedure) — Crea o actualiza un documento de pago de otro tipo en fin_documento + detalle de pago. · Tablas: fin_docfavorotro
+- **dbo.fin_salvardocreciboingreso** (procedure) — Crea o actualiza un recibo de ingreso/cobro (fin_documento + fin_docreciboingreso). · Tablas: fin_documento, fin_docpago, fin_docemitidotalon, fin_docpagorecibidopor, fin_doctrabajador, fin_docentidad
+- **dbo.fin_salvardocumliquid** (procedure) — Crea o actualiza un documento de liquidación de operaciones anticipadas con su detalle contable (fin_documento + fin_documliquid). · Tablas: fin_documento, fin_documliquid, fin_documliquidconcepto, fin_doctrabajador, fin_docentidad, fin_docrenovado
+- **dbo.fin_salvarobligfactura** (procedure) — Crea o actualiza una obligación de pago por factura con importes en MN y MLC, cuenta contable, entidad/trabajador, fecha de vencimiento y contrato (fin_obligacion + fin_obligmn/mlc). · Tablas: fin_documento, fin_obligacion, fin_obligmn, fin_obligmlc, fin_doctrabajador, fin_docentidad
+- **dbo.fin_salvarobligpenddocum** (procedure) — Crea o actualiza una obligación pendiente de documento (factura aún no recibida) en MN/MLC (fin_obligpenddocum + fin_obligpenddocummn/mlc). · Tablas: fin_documento, fin_obligpenddocum, fin_obligpenddocummn, fin_obligpenddocummlc, fin_doctrabajador, fin_docentidad
+- **dbo.fin_salvarobligpresup** (procedure) — Crea o actualiza una obligación de pago al presupuesto del Estado (fin_obligacion + detalle presupuestario). · Tablas: fin_documento, fin_obligacion, fin_obligmn, fin_obligmlc, fin_obligacion_fecha_vencim
+- **dbo.fin_salvarobligreclamacion** (procedure) — Crea o actualiza una obligación por reclamación de terceros (fin_obligacion + detalle). · Tablas: fin_documento, fin_obligacion, fin_obligmn, fin_obligmlc, fin_doctrabajador, fin_docentidad
+- **dbo.fin_salvarobligtrab** (procedure) — Crea o actualiza una obligación de pago a un trabajador (fin_obligacion + fin_doctrabajador). · Tablas: fin_documento, fin_obligacion, fin_obligmn, fin_obligmlc, fin_doctrabajador, fin_docrecibido
+- **dbo.fin_scfinanciamiento_delete** (trigger) — Borrado en cascada: al eliminar un subconcepto de financiamiento elimina sus contrapartidas. · Tablas: fin_scfinanciamiento, fin_sccontrap
+- **dbo.fin_selctatipodoc** (procedure) — Devuelve las cuentas por tipo de documento. · Tablas: fin_configoblig, fin_configobligcuenta, fin_configobligmlc, fin_configcuentaletra, fin_conceptocontrap, fin_sccontrap
+- **dbo.fin_seldoccontroldisponibilidad** (procedure) — Devuelve los documentos de control de disponibilidad (por tipo/unidad o por id). · Tablas: fin_doccontroldisponibilidad
+- **dbo.fin_seldoccontroldisprango** (procedure) — Devuelve los rangos de documentos de control de disponibilidad. · Tablas: fin_doccontroldisprangos
+- **dbo.fin_seldoccontrolmovrango** (procedure) — Devuelve los rangos de movimientos de documentos bajo control. · Tablas: fin_doccontrolmovrangos
+- **dbo.fin_seldoctipocta** (procedure) — Devuelve los documentos por tipo de cuenta. · Tablas: fin_obligmn, fin_documento, fin_configoblig, fin_obligmlc, fin_obligpenddocummn, fin_obligpenddocummlc
+- **dbo.fin_seldoctipomon** (procedure) — Devuelve los documentos por tipo de moneda. · Tablas: fin_obligmn, fin_documento, fin_obligacion, fin_obligmlc, fin_obligpenddocummn, fin_obligpenddocum
+- **dbo.fin_selmovimientodoccontrol** (procedure) — Devuelve los movimientos de un documento bajo control. · Tablas: fin_doccontrolmovimientos
+- **dbo.fin_talonario_delete** (trigger) — Bloquea el borrado de un talonario con documentos emitidos y de más de un talonario a la vez. · Tablas: fin_talonario, fin_docemitidotalon
+- **dbo.fin_talonario_fecha** (trigger) — Valida las fechas del talonario de cheques/letras. · Tablas: fin_talonario
+- **dbo.fin_tipocontrapartida_all** (trigger) — Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_tipocontrapartida (rollback con mensaje de no modificación). · Tablas: fin_tipocontrapartida
+- **dbo.fin_tipocontrapartida_noedit** (trigger) — Bloquea la edición de tipos de contrapartida del sistema. · Tablas: fin_tipocontrapartida
+- **dbo.fin_tipocredcta_cuentas** (trigger) — Valida las cuentas asociadas al tipo de cuenta de crédito. · Tablas: fin_tipocredcta, con_aperturasubordinada, con_apertura
+- **dbo.fin_tipoperacion_all** (trigger) — Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_tipoperacion (rollback con mensaje de no modificación). · Tablas: fin_tipoperacion
+- **dbo.fin_toperacioncontrap_all** (trigger) — Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_toperacioncontrap (rollback con mensaje de no modificación). · Tablas: fin_toperacioncontrap
+- **dbo.fin_toperaciondocum_all** (trigger) — Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_toperaciondocum (rollback con mensaje de no modificación). · Tablas: fin_toperaciondocum
+- **dbo.fin_upd_cuentacontrolada** (trigger) — Valida la actualización de una cuenta controlada. · Tablas: fin_cuentacontrolada
+- **dbo.fin_valuacionCredito** (procedure) — Inscribe un crédito bancario en la operación de valuación cambiaria del día. · Tablas: fin_operacion, fin_operacionvaluacion
+- **dbo.fin_valuaciondeposito** (procedure) — Inscribe un depósito en la operación de valuación cambiaria del día. · Tablas: fin_operacion, fin_operacionvaluacion, fin_operacionvaluaciondeposito, fin_operacionvaluaciondepositofondo
+- **dbo.fin_valuaciondocumento** (procedure) — Inscribe un documento en una operación de valuación (revaluación cambiaria): crea la operación de valuación del día/tasa si no existe y vincula el documento. · Tablas: fin_operacion, fin_operacionvaluacion
+- **dbo.fin_vistafinanciamiento_insert** (trigger) — Al insertar una vista de financiamiento, genera automáticamente su configuración por concepto/unidad/columna. · Tablas: fin_vistafinanciamiento, fin_conceptofinanciamiento, fin_configvistafinanciamiento
+
+## General (112)
+
+- **dbo.gen_ActivarCnxExterna** (procedure) — Activa o desactiva una conexión externa registrada (linked server) en gen_cnxexterna · Tablas: gen_cnxexterna
+- **dbo.gen_BucarCnxExterna** (procedure) — Busca conexiones externas por campo con SQL dinámico (concatena el campo sin parametrizar) · Tablas: gen_cnxexterna
+- **dbo.gen_ListaPaquetes** (procedure) — Lista paquetes de intercambio de datos por estado (por procesar, confirmar, denegar, etc.) · Tablas: gen_PaqueteRecibido, gen_PaqueteTipo, gen_nivelacceso, gen_paquete, gen_subsistema, gen_unidadcontable
+- **dbo.gen_OprPaquete** (procedure) — Crea/actualiza/elimina un paquete de intercambio de datos entre unidades (numeración automática) · Tablas: gen_Paquete, gen_PaqueteRecibido, gen_PaqueteTipo, gen_paquete
+- **dbo.gen_OprPaqueteRecibido** (procedure) — Registra/actualiza/elimina el acuse de un paquete recibido de otra unidad · Tablas: gen_PaqueteRecibido
+- **dbo.gen_PaqueteAnterior** (procedure) — Devuelve el número del paquete anterior del mismo tipo y unidad (control de secuencia) · Tablas: gen_PaqueteTipo, gen_paquete
+- **dbo.gen_PaquetesnoConfirmados** (procedure) — Lista los paquetes pendientes de confirmación por la unidad receptora · Tablas: gen_PaqueteTipo, gen_paquete
+- **dbo.gen_SelPaquete** (procedure) — Selecciona el contenido de un paquete generado para su envío · Tablas: gen_Paquete, gen_PaqueteRecibido, gen_PaqueteTipo
+- **dbo.gen_SelPaqueteRecibido** (procedure) — Selecciona los paquetes recibidos de otras unidades pendientes de procesar · Tablas: gen_Paquete, gen_PaqueteRecibido, gen_PaqueteTipo
+- **dbo.gen_SelTipoPaquete** (procedure) — Lista los tipos de paquete de intercambio definidos · Tablas: gen_PaqueteTipo
+- **dbo.gen_SelUnidad** (procedure) — Lista las unidades destino disponibles para el envío de paquetes · Tablas: gen_PaqueteRecibido, gen_PaqueteTipo, gen_grupounidad, gen_paquete, gen_unidadcontable
+- **dbo.gen_Sel_NAE** (procedure) — Lista el nomenclador NAE (actividades económicas) abierto para la unidad · Tablas: gen_aperturanae, gen_aperturasubnae, gen_clasificadornae, gen_mascara, gen_nae, gen_unidadcontable
+- **dbo.gen_Sel_REEUP** (procedure) — Lista el registro REEUP (empresas y unidades presupuestadas) abierto · Tablas: gen_REUP, gen_aperturaREUP, gen_aperturasubREUP, gen_aperturasubreup, gen_clasificadorreup, gen_mascara
+- **dbo.gen_Sel_dpa** (procedure) — Lista la división político-administrativa (DPA) abierta · Tablas: gen_aperturadpa, gen_aperturasubdpa, gen_clasificadordpa, gen_dpa, gen_mascara, gen_unidadcontable
+- **dbo.gen_acc_system_Delete** (trigger) — Trigger que impide eliminar o modificar los accesos al sistema (gen_acceso)
+- **dbo.gen_add_tipomoneda** (trigger) — Crea un nuevo tipo de moneda
+- **dbo.gen_almacen_Direccion_idioma** (function) — Devuelve la dirección del almacén en el idioma activo · Tablas: gen_almacen, gen_almacenIdioma, gen_idioma
+- **dbo.gen_almacen_mod** (trigger) — Modifica los datos del almacén · Tablas: gen_almacen, inv_existencia, inv_existenciaalm
+- **dbo.gen_almacen_nombre_idioma** (function) — Devuelve el nombre del almacén en el idioma activo · Tablas: gen_almacen, gen_almacenIdioma, gen_idioma
+- **dbo.gen_areacambiarclave** (procedure) — Cambia la clave de un área y la propaga a sus subáreas · Tablas: gen_area
+- **dbo.gen_areacuentacentro** (view) — Vista que cruza cada área con su cuenta de gasto y centro de costo asociados · Tablas: cos_areacentro, cos_cuentaAreasasociadas, gen_area
+- **dbo.gen_asignanivelacceso** (procedure) — Asigna niveles de acceso a un usuario por unidad y subsistema · Tablas: gen_unidadcontable, gen_usuariopermiso
+- **dbo.gen_cdc_update** (procedure) — Reactiva los triggers de auditoría CDC deshabilitados y registra el evento en sysSecurity · Tablas: cur_tgr, sys.dm_exec_sessions, sys.triggers, sysSecurity
+- **dbo.gen_changecoldecimal** (procedure) — Cambia la precisión y escala de una columna numérica con ALTER TABLE dinámico · Tablas: INFORMATION_SCHEMA.COLUMNS, sysconstraints
+- **dbo.gen_chequear_nivel_acceso** (procedure) — Sincroniza gen_nivelacceso con los roles reales de la base de datos · Tablas: gen_nivelacceso
+- **dbo.gen_chequear_usuarios** (procedure) — Compara usuarios de la BD contra logins del servidor (detección de huérfanos) · Tablas: gen_usuario
+- **dbo.gen_clasificadorarea_del** (trigger) — Elimina el clasificador de áreas · Tablas: gen_formato
+- **dbo.gen_compactarindexes** (procedure) — Reorganiza o reconstruye índices con fragmentación mayor al 30% · Tablas: partitions, sys.dm_db_index_physical_stats, sys.indexes, sys.objects, sys.partitions, sys.schemas
+- **dbo.gen_compilacion** (procedure) — Devuelve el número de compilación del sistema ('251028')
+- **dbo.gen_countdecimales** (function) — Función que cuenta los decimales significativos de un número
+- **dbo.gen_custodio_mod** (trigger) — Modifica los datos del custodio · Tablas: gen_custodio, inv_existencia, inv_existenciacust
+- **dbo.gen_elim_aperturasubarea** (trigger) — Elimina la apertura de subárea · Tablas: gen_aperturaarea
+- **dbo.gen_elim_aperturasubprod** (trigger) — Elimina la apertura de subproducto · Tablas: gen_aperturaprod
+- **dbo.gen_elim_area** (trigger) — Elimina un área y su apertura · Tablas: gen_aperturasubarea, gen_area
+- **dbo.gen_elim_dpa** (trigger) — Elimina un registro DPA y su apertura · Tablas: gen_aperturadpa, gen_aperturasubdpa, gen_dpa
+- **dbo.gen_elim_mascara** (trigger) — Elimina una máscara de formato de clasificadores · Tablas: con_apertura, cos_apertura, gen_aperturaarea, gen_aperturaprod, gen_mascara
+- **dbo.gen_elim_nae** (trigger) — Elimina un registro NAE y su apertura · Tablas: gen_aperturanae, gen_aperturasubnae, gen_nae
+- **dbo.gen_elim_nivelclasprod** (trigger) — Elimina un nivel de clasificación de productos · Tablas: gen_aperturasubprod, gen_nivelclasprod
+- **dbo.gen_elim_nomtrabajador** (trigger) — Elimina un trabajador del nomenclador · Tablas: nom_trabajadores
+- **dbo.gen_elim_reeup** (trigger) — Elimina un registro REEUP y su apertura · Tablas: gen_aperturareup, gen_aperturasubreup, gen_reup
+- **dbo.gen_elim_tipomoneda** (trigger) — Elimina un tipo de moneda
+- **dbo.gen_elimalmacen** (trigger) — Elimina un almacén (y su histórico) · Tablas: con_elementoalmacen, gen_histalmacen
+- **dbo.gen_elimcustodio** (trigger) — Elimina un custodio (y su histórico) · Tablas: con_elementocustodio, gen_histcustodio
+- **dbo.gen_elimentidad** (trigger) — Elimina una entidad (y su histórico) · Tablas: con_elementoentidad, gen_histentidad
+- **dbo.gen_eliminaUsuarioUnidad** (procedure) — Quita todos los permisos de un usuario en una unidad · Tablas: gen_usuariopermiso
+- **dbo.gen_eliminaejercicio** (procedure) — Elimina un ejercicio contable y sus períodos · Tablas: gen_ejercicio, gen_periodo
+- **dbo.gen_eliminaformato** (procedure) — Elimina un formato y su máscara asociada · Tablas: gen_formato, gen_mascara
+- **dbo.gen_eliminamoneda** (procedure) — Elimina una moneda y sus tasas de cambio · Tablas: gen_moneda, gen_tasacambio
+- **dbo.gen_eliminaunidad** (procedure) — Elimina una unidad contable y sus permisos · Tablas: gen_unidadcontable, gen_usuariopermiso
+- **dbo.gen_eliminausuario** (procedure) — Elimina un usuario del sistema y sus permisos · Tablas: gen_usuario, gen_usuariopermiso
+- **dbo.gen_elimtrabajador** (trigger) — Elimina un trabajador (y su histórico) · Tablas: con_elementotrabajador, gen_histtrabajador
+- **dbo.gen_entidad_Direccion_idioma** (function) — Devuelve la dirección de la entidad en el idioma activo · Tablas: gen_entidad, gen_entidadIdioma, gen_idioma
+- **dbo.gen_entidad_nombre_idioma** (function) — Devuelve el nombre de la entidad en el idioma activo · Tablas: gen_entidad, gen_entidadIdioma, gen_idioma
+- **dbo.gen_enumroles** (procedure) — Enumera los roles de base de datos del login indicado · Tablas: dbo.sysmembers, dbo.sysusers
+- **dbo.gen_estableceridioma** (procedure) — Cambia el idioma de la sesión SQL
+- **dbo.gen_estadounificacion** (view) — Vista del estado de la unificación monetaria (día cero, período, avance) · Tablas: gen_cfgunificamoneda, gen_moneda_alternativa_antes, gen_periodo
+- **dbo.gen_formatodpa** (procedure) — Aplica la máscara de formato a un código DPA · Tablas: gen_aperturadpa, gen_clasificadordpa, gen_formato
+- **dbo.gen_formatonae** (procedure) — Aplica la máscara de formato a un código NAE · Tablas: gen_aperturanae, gen_clasificadornae, gen_formato
+- **dbo.gen_formatoreeup** (procedure) — Aplica la máscara de formato a un código REEUP · Tablas: gen_aperturareup, gen_clasificadorreup, gen_formato
+- **dbo.gen_generapsw** (procedure) — Genera una contraseña aleatoria con mayúsculas, minúsculas, números y especiales
+- **dbo.gen_indexdb** (procedure) — Reindexa todas las tablas de la base de datos (DBCC DBREINDEX) · Tablas: INFORMATION_SCHEMA.TABLES, Tablas_cursor
+- **dbo.gen_ins_aperturaarea** (trigger) — Crea un nuevo registro en el clasificador aperturaarea · Tablas: gen_clasificadorarea, gen_mascara
+- **dbo.gen_ins_aperturaprod** (trigger) — Crea un nuevo registro en el clasificador aperturaprod · Tablas: gen_clasificadorprod, gen_mascara
+- **dbo.gen_ins_aperturasubarea** (trigger) — Crea un nuevo registro en el clasificador aperturasubarea · Tablas: gen_aperturaarea, gen_area, gen_mascara
+- **dbo.gen_ins_aperturasubprod** (trigger) — Crea un nuevo registro en el clasificador aperturasubprod · Tablas: gen_aperturaprod, gen_mascara, gen_nivelclasprod
+- **dbo.gen_ins_clasificadorarea** (trigger) — Crea un nuevo registro en el clasificador clasificadorarea · Tablas: gen_aperturaarea, gen_aperturasubarea, gen_clasificadorarea, gen_formato, gen_mascara
+- **dbo.gen_ins_clasificadorprod** (trigger) — Crea un nuevo registro en el clasificador clasificadorprod · Tablas: gen_aperturaprod, gen_aperturasubprod, gen_clasificadorprod, gen_formato, gen_mascara
+- **dbo.gen_ins_empresa** (trigger) — Crea un nuevo registro en el clasificador empresa · Tablas: gen_empresa
+- **dbo.gen_ins_mascara** (trigger) — Crea un nuevo registro en el clasificador mascara · Tablas: con_apertura, cos_apertura, gen_aperturaarea, gen_aperturaprod, gen_mascara
+- **dbo.gen_insalmacen** (trigger) — Crea un nuevo registro: almacen · Tablas: con_analisis, con_elementoalmacen, con_elementoanalisis, tmp_cur
+- **dbo.gen_inscustodio** (trigger) — Crea un nuevo registro: custodio · Tablas: con_analisis, con_elementoanalisis, con_elementocustodio, tmp_cur
+- **dbo.gen_insentidad** (trigger) — Crea un nuevo registro: entidad · Tablas: con_analisis, con_elementoanalisis, con_elementoentidad, tmp_cur
+- **dbo.gen_instrabajador** (trigger) — Crea un nuevo registro: trabajador · Tablas: con_analisis, con_elementoanalisis, con_elementotrabajador, tmp_cur
+- **dbo.gen_listadoaccesos** (procedure) — Reporte de accesos/sesiones de usuarios al sistema (inicio, fin, ejecución normal o abortada) · Tablas: gen_acceso, gen_accesofallido, gen_subsistema, gen_usuario
+- **dbo.gen_listadopermisos** (procedure) — Reporte de permisos asignados a usuarios por unidad y subsistema · Tablas: gen_nivelacceso, gen_subsistema, gen_unidadcontable, gen_usuario, gen_usuariopermiso, tmpcur
+- **dbo.gen_mod_ConfCorreo** (trigger) — Actualiza la configuración del correo del sistema
+- **dbo.gen_mod_aperturaarea** (trigger) — Modifica la apertura de área
+- **dbo.gen_mod_aperturaprod** (trigger) — Modifica la apertura de producto
+- **dbo.gen_mod_aperturasubarea** (trigger) — Modifica la apertura de subárea
+- **dbo.gen_mod_aperturasubprod** (trigger) — Modifica la apertura de subproducto
+- **dbo.gen_mod_codigoproducto** (trigger) — Modifica el código de un producto · Tablas: gen_usuario
+- **dbo.gen_mod_mascara** (trigger) — Modifica una máscara de formato de clasificadores · Tablas: con_analisis, con_apertura, con_aperturaelemanalisis, con_cuenta, con_cuentanat, cos_apertura
+- **dbo.gen_mod_moneda** (trigger) — Modifica una moneda · Tablas: gen_moneda
+- **dbo.gen_mod_tipomoneda** (trigger) — Modifica un tipo de moneda
+- **dbo.gen_nivelprodcambiarclave** (procedure) — Cambia la clave de un nivel de clasificación de productos y la propaga a los productos · Tablas: gen_nivelclasprod, gen_producto, niv, prod
+- **dbo.gen_okUserOrphan** (procedure) — Repara usuarios huérfanos: recrea logins y esquemas faltantes en el servidor · Tablas: gen_usuario, sys.schemas, sys.server_principals
+- **dbo.gen_oprMasterKey** (procedure) — Opera la llave maestra de SQL Server (crear, respaldar, restaurar, cambiar, eliminar) · Tablas: FILE
+- **dbo.gen_oprdpa** (procedure) — Crea/actualiza/elimina registros DPA respetando la máscara y la jerarquía · Tablas: gen_aperturadpa, gen_aperturasubdpa, gen_clasificadordpa, gen_dpa, gen_mascara
+- **dbo.gen_oprnae** (procedure) — Crea/actualiza/elimina registros NAE respetando la máscara y la jerarquía · Tablas: gen_aperturanae, gen_aperturasubnae, gen_clasificadornae, gen_mascara, gen_nae
+- **dbo.gen_oprreeup** (procedure) — Crea/actualiza/elimina registros REEUP respetando la máscara y la jerarquía · Tablas: gen_aperturareup, gen_aperturasubreup, gen_clasificadorreup, gen_mascara, gen_reup
+- **dbo.gen_oprtraza** (procedure) — Inserta una traza de auditoría en gen_trazas · Tablas: gen_trazas
+- **dbo.gen_rebuildindex** (procedure) — Reconstruye los índices de la base de datos · Tablas: micursor
+- **dbo.gen_registrobackup** (procedure) — Consulta el historial de copias de seguridad (msdb) de la base de datos · Tablas: msdb..backupfile, msdb..backupmediafamily, msdb..backupmediaset, msdb..backupset
+- **dbo.gen_registrorestore** (procedure) — Consulta el historial de restauraciones de la base de datos · Tablas: msdb..backupfile, msdb..backupmediafamily, msdb..backupmediaset, msdb..backupset, msdb..restorehistory
+- **dbo.gen_restoreCuentaControlada** (procedure) — Restaura las cuentas controladas por subsistema (activos fijos y otros) · Tablas: con_aperturasubordinada, con_cuenta, con_subsistemacta, fin_concepto, fin_conceptocontrap, fin_configcuentaletra
+- **dbo.gen_restoretriggerrelation** (procedure) — Reactiva los triggers de comprobantes y restaura las FK de nómina faltantes · Tablas: CASCADE, NO, sysobjects
+- **dbo.gen_selCnxExterna** (procedure) — Lista las conexiones externas registradas (con contraseña descifrada para mostrar) · Tablas: gen_cnxexterna
+- **dbo.gen_selnivelformato** (procedure) — Selecciona el nivel de formato/máscara de un clasificador de productos · Tablas: gen_clasificadorprod, gen_mascara
+- **dbo.gen_selrolsubsistema** (procedure) — Selecciona los roles de un subsistema y sus usuarios · Tablas: gen_nivelacceso, gen_usuariopermiso
+- **dbo.gen_seltraza** (procedure) — Selecciona las trazas de auditoría por subsistema, unidad y fechas · Tablas: gen_subsistema, gen_trazas, gen_unidadcontable, gen_usuario
+- **dbo.gen_sp_hexadecimal** (procedure) — Convierte un valor a su representación hexadecimal como cadena
+- **dbo.gen_sp_hexadecimal_bin** (procedure) — Convierte un valor binario a su representación hexadecimal como cadena
+- **dbo.gen_tasaactual** (procedure) — Devuelve la tasa de cambio vigente de una moneda · Tablas: gen_tasacambio
+- **dbo.gen_traceSecurity** (procedure) — Consulta las trazas de seguridad del sistema (tabla temporal syssecurity) por rango de fechas · Tablas: syssecurity
+- **dbo.gen_updalmacen** (trigger) — Actualiza el registro: almacen · Tablas: con_analisis, con_apertura, con_clasificador, con_cuenta, con_cuentaanal, con_elementoalmacen
+- **dbo.gen_updcustodio** (trigger) — Actualiza el registro: custodio · Tablas: con_analisis, con_apertura, con_clasificador, con_cuenta, con_cuentaanal, con_elementocustodio
+- **dbo.gen_updejercicio** (trigger) — Actualiza el registro: ejercicio · Tablas: gen_ejercicio
+- **dbo.gen_updentidad** (trigger) — Actualiza el registro: entidad · Tablas: con_analisis, con_apertura, con_clasificador, con_cuenta, con_cuentaanal, con_elementoentidad
+- **dbo.gen_updtrabajador** (trigger) — Actualiza el registro: trabajador · Tablas: con_analisis, con_apertura, con_clasificador, con_cuenta, con_cuentaanal, con_elementotrabajador
+- **dbo.gen_variante** (procedure) — Devuelve la variante del sistema ('220815')
+- **dbo.gen_version** (procedure) — Devuelve la versión del sistema ('2.10.0.0')
+- **dbo.gen_vincularsvr** (procedure) — Registra un servidor vinculado (linked server) para conexiones externas · Tablas: cur_Usu, gen_nivelacceso, gen_usuario, gen_usuariopermiso, sys.servers
+
+## Inventarios (100)
+
+- **dbo.inv_CHK_existenciadesgaste** (trigger) — Impide registrar cantidades, importes o existencias negativas en las existencias en poder de terceros (desgaste/custodia). · Tablas: inserted
+- **dbo.inv_DestinosEjercicio** (function) — Calcula la cantidad destinada (consumida) de un producto en el ejercicio hasta un periodo, usando los destinos de producción (cos_ac). · Tablas: gen_periodo, cos_ac_configuracion, inv_movimiento, inv_documento, cos_ac_productodestinoconcepto, cos_ac_productodestino
+- **dbo.inv_DocHojaInventario** (procedure) — Genera la hoja de inventario físico de un almacén: existencias teóricas, conteos y diferencias para el conteo. · Tablas: inv_inventario, inv_inventarioconteo, inv_inventarioalm, inv_inventariocons, inv_existencia, inv_existenciaalm
+- **dbo.inv_DocHojaInventarioCust** (procedure) — Genera la hoja de inventario físico de un custodio (existencias en poder de terceros) con conteos y diferencias. · Tablas: inv_existencia, inv_existenciacust, gen_producto, gen_medida, gen_custodio, con_cuenta
+- **dbo.inv_DocumPorGrupo** (procedure) — Lista los tipos de documento (inv_regdocum) incluidos en un grupo de consecutividad. · Tablas: inv_grupo_docum, inv_regdocum
+- **dbo.inv_EliminarDocumGrupo** (procedure) — Quita un tipo de documento de un grupo de consecutividad. · Tablas: inv_grupo_docum
+- **dbo.inv_EliminarGrupoCons** (procedure) — Elimina un grupo de consecutividad y sus tipos de documento asociados. · Tablas: inv_grupo_docum
+- **dbo.inv_ExistenciaEjercicio** (function) — Devuelve la existencia (cantidad) de un producto al cierre de un periodo del ejercicio. · Tablas: gen_periodo, inv_existencia, inv_existenciaalm, gen_almacen, inv_movimiento, inv_documento
+- **dbo.inv_GenNumCtrl** (procedure) — Genera el número de control del documento según el grupo de consecutividad, almacén/custodio, tipo de operación y fecha. · Tablas: inv_grupo_docum, inv_grupoconsecutividad, gen_periodo, inv_documento, inv_documentoalm, inv_concepto
+- **dbo.inv_GruposSelProc** (procedure) — Lista los grupos de consecutividad de almacenes o de custodios. · Tablas: inv_grupoconsecutividad
+- **dbo.inv_ImporteMLCProducto** (function) — Devuelve el importe en MLC de la existencia de un producto hasta un periodo dado. · Tablas: gen_periodo, inv_existencia, inv_existenciaalm, gen_almacen, inv_movimientomlc, inv_movimiento
+- **dbo.inv_ImporteMNProducto** (function) — Devuelve el importe en MN de la existencia de un producto hasta un periodo dado. · Tablas: gen_periodo, inv_existencia, inv_existenciaalm, gen_almacen, inv_movimiento, inv_documento
+- **dbo.inv_ImporteProdTerminadaInicioEjercicio** (function) — Importe en MN de la producción terminada al inicio del ejercicio. · Tablas: inv_categoria, gen_periodo, cos_ac_producto, cos_ac_productosurtido, inv_existencia, inv_existenciaalm
+- **dbo.inv_ImporteProdTerminadaInicioEjercicioMLC** (function) — Importe en MLC de la producción terminada al inicio del ejercicio. · Tablas: inv_categoria, gen_periodo, cos_ac_producto, cos_ac_productosurtido, inv_existencia, inv_existenciaalm
+- **dbo.inv_InsertarCuentasInv** (procedure) — Amarra cuentas contables a un almacén o custodio por categoría (recibe una cadena con formato) y crea el vínculo de consignación cuando la categoría lo requiere. · Tablas: con_cuenta, gen_almacen, inv_cuentasalm, gen_entidad, inv_cuentasconsig, gen_custodio
+- **dbo.inv_InsertarDocumGrupo** (procedure) — Asigna tipos de documento a un grupo de consecutividad a partir de una lista separada por delimitador. · Tablas: inv_grupo_docum
+- **dbo.inv_InventProdTerminadaInicioEjercicio** (function) — Cantidad de producción terminada al inicio del ejercicio para un producto y unidad. · Tablas: inv_categoria, gen_periodo, cos_ac_producto, cos_ac_productosurtido, inv_existencia, inv_existenciaalm
+- **dbo.inv_LeerPeriocidad** (procedure) — Lee el indicador de periodicidad (EP) de un grupo de consecutividad. · Tablas: inv_grupoconsecutividad
+- **dbo.inv_PTEntradaPeriodo** (function) — Entradas de producción terminada de un producto en un periodo para un concepto dado. · Tablas: gen_periodo, inv_movimiento, inv_documento, inv_concepto, inv_regdocum
+- **dbo.inv_ProdTerminadaEjercicio** (function) — Suma neta de movimientos de producción terminada en el ejercicio (usa los GUID de tipos de documento de entrada/salida de producción). · Tablas: inv_categoria, cos_ac_producto, cos_ac_productosurtido, gen_periodo, inv_movimiento, inv_documento
+- **dbo.inv_ReconPasesOnOff** (procedure) — Stub sin lógica real: devuelve siempre "1" (interruptor de la reconciliación de pases).
+- **dbo.inv_RepGrupoConsecutividad** (procedure) — Reporte de los grupos de consecutividad y los tipos de documento que agrupan. · Tablas: inv_grupoconsecutividad, inv_grupo_docum, inv_regdocum
+- **dbo.inv_ServiciosInsProc** (procedure) — Inserta o actualiza los servicios asociados a un documento de inventario (inv_documentoServ). · Tablas: inv_documentoserv
+- **dbo.inv_SetearPeriocidad** (procedure) — Activa o desactiva la periodicidad (EP) de un grupo de consecutividad. · Tablas: inv_grupoconsecutividad
+- **dbo.inv_TiposDocumDisp** (procedure) — Tipos de documento disponibles (no asignados a ningún grupo de consecutividad) por almacén/custodio y entrada/salida. · Tablas: inv_regdocum, inv_grupo_docum
+- **dbo.inv_actualizartransfrec** (procedure) — Sincroniza el documento de transferencia recibido con el emitido: ajusta importes y totales cuando difieren. · Tablas: inv_documento, inv_documentotransfrec, inv_movimiento, inv_documentomlc, inv_movimientomlc, m
+- **dbo.inv_agrclave** (procedure) — Resuelve la cuenta contable de último nivel correspondiente a la clave de un almacén, para la agregación entre unidades. · Tablas: gen_almacen, con_cuenta, con_apertura, con_aperturasubordinada
+- **dbo.inv_agrcontrapartida** (procedure) — Resuelve la cuenta contrapartida de agregación de un almacén usando con_transAgr. · Tablas: gen_almacen, con_cuenta, con_transagr
+- **dbo.inv_agregacion** (procedure) — Consolida movimientos entre unidades contables: exporta entradas/salidas por tipo con GUID de agregación, o genera la carga inicial de saldos. · Tablas: gen_unidadagrupada, gen_unidadcontable, inv_documento, inv_documentoalm, inv_concepto, inv_regdocum
+- **dbo.inv_almacen_mod** (trigger) — Controla la modificación de almacenes en gen_almacen (cambios de código/unidad) y su efecto en las existencias. · Tablas: inserted, deleted, inv_existencia, inv_existenciaalm
+- **dbo.inv_balancealmacen** (procedure) — Balance de comprobación por almacén: saldos por cuenta contable en un periodo (existencias + movimientos + asientos). · Tablas: inv_asiento, inv_movimiento, inv_documento, inv_documentoalm, con_pase, con_cuenta
+- **dbo.inv_balancecustodio** (procedure) — Balance de comprobación por custodio: saldos por cuenta contable en un periodo. · Tablas: inv_asiento, inv_movimiento, inv_documento, inv_documentocust, con_pase, con_cuenta
+- **dbo.inv_calcular_sumactrldoc** (procedure) — Recalcula los totales de control del documento (cantidad e importe) sumando sus movimientos, con MERGE. · Tablas: inv_movimiento, inv_movimientomlc
+- **dbo.inv_cambiotcaalm** (procedure) — Reporte de movimientos de almacén con la tasa de cambio aplicada a cada operación. · Tablas: gen_producto, inv_documento, inv_documentoalm, inv_movimiento, inv_movimientomlc, inv_movimientocta
+- **dbo.inv_cambiotcacust** (procedure) — Reporte de movimientos de custodio con la tasa de cambio aplicada. · Tablas: inv_movimiento, inv_movimientomlc, inv_movimientocta, con_cuenta, gen_producto, gen_medida
+- **dbo.inv_cambioumalm** (procedure) — Reporte de movimientos de almacén con conversión de unidades de medida. · Tablas: inv_existenciaalm, inv_existencia, inv_cambios_um_alm, gen_almacen, gen_producto, inv_categoria
+- **dbo.inv_cambioumcust** (procedure) — Reporte de movimientos de custodio con conversión de unidades de medida. · Tablas: inv_existencia, inv_cambios_um_cust, gen_producto, gen_medida, inv_existenciacust, gen_custodio
+- **dbo.inv_compraventa** (procedure) — Listado de documentos de compra y venta con sus movimientos en un periodo. · Tablas: inv_movimiento, inv_movimientomlc, inv_documento, inv_documentoalm, inv_concepto, inv_regdocum
+- **dbo.inv_concepto_delete** (trigger) — Al eliminar un concepto de inventario borra también sus criterios contables asociados (con_grupocriterios). · Tablas: con_grupocriterios, deleted, con_criterio
+- **dbo.inv_concepto_mod** (trigger) — Bloquea cambiar la categoría o el tipo de documento de un concepto que ya tiene documentos operados. · Tablas: inv_documento, inserted, deleted
+- **dbo.inv_conciliarsaldos** (procedure) — Concilia los saldos de las cuentas de inventario contra la contabilidad: documentos confirmados, carga inicial y pases de con_comprobante. · Tablas: inv_cuentasalm, gen_almacen, inv_cuentascust, gen_custodio, inv_cuentadesgaste, inv_documento
+- **dbo.inv_configgeneral_mod** (trigger) — Impide retroceder la fecha de proceso de inventario por debajo de la fecha del documento confirmado más antiguo o del inicio del periodo contable. · Tablas: inserted, inv_documento, gen_unidadcontable, gen_periodo, con_periodo
+- **dbo.inv_consumomaterial** (procedure) — Reporte de consumo de materiales por área y centro de costo, desde los documentos de gasto (inv_documentogasto). · Tablas: gen_area, cos_centro, inv_movimiento, gen_producto, inv_movimientomlc, inv_movimientogasto
+- **dbo.inv_conteosalm** (procedure) — Consulta los conteos físicos de inventario de un producto en un almacén. · Tablas: inv_inventarioconteo, inv_inventarioalm, inv_inventario, gen_medida, inv_inventarioestado, inv_inventariocons
+- **dbo.inv_conteoscust** (procedure) — Consulta los conteos físicos de inventario de un producto en un custodio. · Tablas: inv_inventario, inv_inventarioconteo, gen_medida, inv_inventarioestado, inv_inventariocust, inv_inventariodifer
+- **dbo.inv_cuentassub** (procedure) — Determina la longitud de subcuenta del clasificador contable (para validar cuentas de último nivel). · Tablas: con_clasificador, con_apertura, gen_mascara, inv_cuentasalm, con_cuenta, inv_cuentascust
+- **dbo.inv_custodio_mod** (trigger) — Controla la modificación de custodios en gen_custodio y su efecto en las existencias. · Tablas: inserted, deleted, inv_existencia, inv_existenciacust
+- **dbo.inv_desglosesaldoalm** (procedure) — Desglosa el saldo de una cuenta contable por producto dentro de un almacén. · Tablas: inv_existencia, inv_existenciaalm, inv_existenciaconsig, gen_almacen, inv_categoria, gen_unidadcontable
+- **dbo.inv_desglosesaldocust** (procedure) — Desglosa el saldo de una cuenta contable por producto dentro de un custodio. · Tablas: inv_existencia, inv_existenciacust, gen_custodio, gen_unidadcontable, gen_producto
+- **dbo.inv_diferenciasexistencismovimientos** (procedure) — Detecta diferencias entre las existencias registradas y las calculadas desde los movimientos, por almacén. · Tablas: inv_movimiento, gen_producto, inv_documento, inv_documentoalm, inv_documentoentidad, inv_concepto
+- **dbo.inv_documento_calccolexit** (procedure) — Simula la existencia resultante de aplicar cada movimiento del documento (cálculo previo a la confirmación). · Tablas: inv_movimiento, inv_documento, inv_documentoalm, inv_concepto, inv_regdocum, inv_documentoentidad
+- **dbo.inv_documento_calccolexitcust** (procedure) — Simula la existencia resultante de aplicar cada movimiento de un documento de custodio. · Tablas: inv_movimiento, inv_documento, inv_documentocust, inv_concepto, inv_regdocum, inv_existencia
+- **dbo.inv_documentocta_insert** (trigger) — Valida que las contrapartidas contables del documento sean cuentas de último nivel y no estén controladas por subsistemas. · Tablas: inserted, inv_documento, con_aperturasubordinada, con_apertura, con_subsistemacta, inv_concepto
+- **dbo.inv_documentodesgctagasto_ins** (trigger) — Valida las cuentas de gasto de los documentos de desgaste: último nivel y no controladas por subsistemas. · Tablas: inserted, inv_documento, con_aperturasubordinada, con_apertura, con_subsistemacta, inv_concepto
+- **dbo.inv_eliminarTRD** (procedure) — Elimina un documento de transferencia recibida generado automáticamente, con todos sus movimientos y registros relacionados (cascada controlada). · Tablas: inv_documentotransfrec, inv_documento, inv_movimiento, inv_movimientotrfrmargen
+- **dbo.inv_emparejardocumalm** (procedure) — Recuadra los totales del documento (sumaimporte MN/MLC) sumando sus movimientos. · Tablas: inv_documento, inv_movimiento, inv_movimientomlc, inv_documentomlc
+- **dbo.inv_estadoproccust** (procedure) — Estado del procesamiento de documentos de custodio por concepto: con error, ok y confirmados. · Tablas: inv_documento, inv_documentocust, inv_documentomlc, gen_custodio, inv_regdocum, inv_concepto
+- **dbo.inv_existalm** (procedure) — Reporte maestro de existencias de almacén: cantidades, importes, lotes, ubicación y cuentas contables. · Tablas: gen_producto, inv_existenciaalm, inv_existencia_lote, inv_existencia, con_cuenta, inv_existenciaconsig
+- **dbo.inv_existcons** (procedure) — Reporte de existencias en consignación por almacén. · Tablas: inv_existencia, inv_existenciaalm, inv_existenciaconsig, inv_existencia_lote, gen_almacen, gen_medida
+- **dbo.inv_existcust** (procedure) — Reporte maestro de existencias en poder de custodios. · Tablas: inv_existencia, inv_existenciacust, gen_custodio, gen_medida, gen_producto, con_cuenta
+- **dbo.inv_existencias_para_agregacion** (procedure) — Existencias preparadas para agregar/consolidar entre unidades contables a una fecha de corte. · Tablas: gen_clasificadorprod, gen_unidadagrupada, gen_grupounidad, gen_unidadcontable, tabsplitstring, gen_almacen
+- **dbo.inv_existencias_producto_alm** (procedure) — Existencia de un producto en un almacén a una fecha, con opción de incluir solo documentos confirmados. · Tablas: inv_documento, inv_documentoalm, inv_existencia, inv_existenciaalm, existencia, inv_concepto
+- **dbo.inv_insertaconceptopredunidades** (procedure) — Crea el grupo y criterio contable del subsistema de inventario para la unidad (registro en con_contabilizacion). · Tablas: gen_subsistema, gen_unidadcontable, unidades, con_contabilizacion, con_grupo, con_grupocriterios
+- **dbo.inv_insertaconcptospredeterminados** (procedure) — Carga masiva de conceptos de inventario predeterminados a partir de una cadena de claves. · Tablas: gen_subsistema, inv_conceppred, con_criterio, con_tipocomppred, inv_regdocum, inv_concepto
+- **dbo.inv_insertar_Prod_almacen** (procedure) — Da de alta un producto en un almacén con su cuenta contable y unidad de medida. · Tablas: gen_medida, inv_existencia, inv_existenciaalm
+- **dbo.inv_listalmacen** (procedure) — Almacenes visibles para un usuario según sus permisos y el estado activo. · Tablas: inv_usuariosalm, gen_almacen, gen_unidadcontable, inv_documento, inv_documentoalm
+- **dbo.inv_lotefechafabricacion** (procedure) — Lotes con fecha de fabricación dentro de un rango de fechas. · Tablas: inv_configgeneral, inv_documento, inv_documentoalm, inv_concepto, inv_existencia, inv_existenciaalm
+- **dbo.inv_lotenovence** (procedure) — Lotes que no tienen fecha de vencimiento. · Tablas: inv_configgeneral, inv_documento, inv_documentoalm, inv_concepto, inv_existencia, inv_existenciaalm
+- **dbo.inv_loteproximovencer** (procedure) — Lotes próximos a vencer en un número dado de días. · Tablas: inv_configgeneral, inv_documento, inv_documentoalm, inv_concepto, inv_existencia, inv_existenciaalm
+- **dbo.inv_lotevencido** (procedure) — Lotes ya vencidos a la fecha de consulta. · Tablas: inv_configgeneral, inv_documento, inv_documentoalm, inv_concepto, inv_existencia, inv_existenciaalm
+- **dbo.inv_med_agregarproducto** (procedure) — Crea un producto con su medida, nivel jerárquico y cuenta contable dentro de un almacén. · Tablas: gen_medida, gen_almacen, con_cuenta, inv_cuentasalm, cos_subelementogasto, gen_producto
+- **dbo.inv_movimalm** (procedure) — Kardex de movimientos de almacén: filtra por producto, concepto, fechas, tipo de documento y criterios contables. · Tablas: inv_cambios_um_alm, gen_producto, inv_documentoalm, inv_documento, inv_existenciaalm, inv_movimiento
+- **dbo.inv_movimalm1** (procedure) — Variante del kardex de movimientos de almacén con criterios de selección distintos. · Tablas: inv_cambios_um_alm, inv_documentoalm, inv_documento, inv_documentocta, inv_documentomlc, inv_documentogasto
+- **dbo.inv_movimcust** (procedure) — Kardex de movimientos de custodio por producto, concepto y fechas. · Tablas: inv_movimiento, inv_movimientomlc, inv_existencia, inv_existenciacust, gen_producto, gen_medida
+- **dbo.inv_movimiento_insert** (trigger) — Impide cantidades, importes o existencias negativas en los movimientos de inventario. · Tablas: inserted
+- **dbo.inv_movimientomlc_insert** (trigger) — Impide importes negativos en los movimientos en moneda libremente convertible (MLC). · Tablas: inserted
+- **dbo.inv_movimientos_para_agregacion** (procedure) — Movimientos de un grupo de unidades listos para agregar en un periodo. · Tablas: gen_moneda, tabsplitstring, gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, inv_documento
+- **dbo.inv_obligaciones** (procedure) — Obligaciones de pago (fin_obligacion) vinculadas a documentos de inventario, para almacenes o custodios. · Tablas: fin_documento, inv_documentoalm, fin_obligacion, fin_regdocum, gen_subsistema, inv_obligacion
+- **dbo.inv_operacionesalm** (procedure) — Operaciones de entrada/salida de un producto en un almacén dentro de un periodo. · Tablas: inv_documentoalm, inv_documento, inv_movimiento, inv_movimientomlc, inv_movimientocmp, inv_movimientocmpmlc
+- **dbo.inv_operacionescust** (procedure) — Operaciones de entrada/salida de un producto en un custodio dentro de un periodo. · Tablas: inv_movimiento, inv_movimientomlc, inv_documento, inv_documentocust, inv_concepto, inv_regdocum
+- **dbo.inv_procfecha** (procedure) — Devuelve la fecha de proceso actual de la unidad en el módulo de inventarios. · Tablas: inv_configgeneral
+- **dbo.inv_reporteporelem** (procedure) — Importes de movimientos agrupados por subelemento de gasto en un periodo. · Tablas: inv_movimiento, inv_movimientogasto, inv_documento, inv_movimientomlc, inv_movimientogastomlc, cos_subelementogasto
+- **dbo.inv_resumenalm** (procedure) — Resumen de movimientos de almacén por periodo (entradas y salidas valorizadas). · Tablas: inv_movimiento, inv_movimientomlc, inv_movimientocmp, inv_movimientocmpmlc, inv_documentocomp, gen_tasacambio
+- **dbo.inv_resumencust** (procedure) — Resumen de movimientos de custodio por periodo. · Tablas: inv_movimiento, inv_movimientomlc, inv_documento, inv_documentocust, inv_concepto, inv_regdocum
+- **dbo.inv_saldocuenta** (procedure) — Saldo de una cuenta de inventario a una fecha: existencias más movimientos y asientos del periodo. · Tablas: con_cuenta, inv_existencia, inv_existenciaalm, gen_almacen, inv_asiento, inv_movimiento
+- **dbo.inv_submayores** (procedure) — Submayor de cuentas de inventario en un periodo, por lista de cuentas. · Tablas: con_cuenta, con_apertura, con_aperturasubordinada, inv_asiento, inv_movimiento, inv_documento
+- **dbo.inv_validardocumentocargaalm** (procedure) — Valida un documento de carga inicial de almacén (delega en la validación base de almacén). · Tablas: inv_movimiento, inv_documento, inv_documentoalm, inv_concepto, inv_documentoentidad, inv_existencia
+- **dbo.inv_validardocumentocargaconsig** (procedure) — Valida un documento de carga inicial de productos en consignación. · Tablas: inv_documentoalm, inv_documentoentidad, inv_movimiento, inv_documento, inv_concepto, inv_regdocum
+- **dbo.inv_validardocumentocargacust** (procedure) — Valida un documento de carga inicial de custodio. · Tablas: inv_movimiento, inv_documento, inv_documentocust, inv_existencia, inv_existenciacust, inv_movimientomlc
+- **dbo.inv_validardocumentocargacust50porc** (procedure) — Valida la carga inicial de custodio con la regla adicional del 50% sobre las cuentas de desgaste. · Tablas: inv_movimiento, inv_documento, inv_documentocust, inv_existencia, inv_existenciacust, inv_existenciadesgaste
+- **dbo.inv_validardocumentocompra** (procedure) — Valida un documento de compra: cuadre de recargos/descuentos distribuidos, bultos y obligaciones generadas en Finanzas; actualiza el estado del documento. · Tablas: inv_documento, inv_configgeneral, inv_documentocomp, inv_movimiento, inv_movimientocmp, inv_documentocompmlc
+- **dbo.inv_validardocumentotransfrec** (procedure) — Valida un documento de transferencia recibida de almacén. · Tablas: inv_documentotransfrec, inv_documento, inv_configgeneral, inv_documentomlc
+- **dbo.inv_validardocumentotransfreccust** (procedure) — Valida un documento de transferencia recibida de custodio. · Tablas: inv_documentotransfreccust, inv_documento, inv_configgeneral, inv_documentomlc
+- **dbo.inv_validardocumentoventa** (procedure) — Valida un documento de venta de almacén. · Tablas: inv_documento, inv_configgeneral, inv_obligacion, fin_documento, fin_obligacion, fin_concepto
+- **dbo.inv_validardocumentoventatrab** (procedure) — Valida un documento de venta a trabajadores. · Tablas: inv_documento, inv_configgeneral, inv_obligacion, fin_documento, fin_obligacion, fin_concepto
+- **dbo.inv_validarexistenciaalm** (procedure) — Simula el efecto del documento sobre la existencia: bloquea saldos negativos y exige que las cuentas estén declaradas como cuentas de inventario del almacén. · Tablas: inv_documento, inv_documentocta, inv_documentoalm, inv_concepto, inv_regdocum, inv_existencia
+- **dbo.inv_validarinventario** (procedure) — Valida un inventario físico: recalcula diferencias y deja el inventario en estado procesado. · Tablas: dp, inv_inventariodiferparte, inv_inventarioconteo, d, inv_inventariodifer, inv_inventarioalm
+- **dbo.inv_validarinventarioalm** (procedure) — Valida el inventario físico de un almacén comparando conteos contra existencias. · Tablas: inv_inventarioconteo, inv_inventarioalm, inv_inventario, d, inv_inventariodifer, inv_inventariocons
+- **dbo.inv_validarinventariocons** (procedure) — Valida el inventario físico de los productos en consignación. · Tablas: d, inv_inventariodifer, inv_inventarioconteo, inv_inventarioalm, inv_inventario, inv_inventariocons
+- **dbo.inv_validarinventariocust** (procedure) — Valida el inventario físico de un custodio. · Tablas: d, inv_inventariodiferparte, inv_inventarioconteo, inv_inventariodifer, inv_inventariocust, inv_inventario
+
+## Medios Básicos (activos fijos) (176)
+
+- **dbo.mb_ActDocumento** (procedure) — Actualiza la fecha y el período de un documento de medios básicos · Tablas: mb_documento
+- **dbo.mb_CCAdd_Faltan** (procedure) — Agrega los centros de costo patrimoniales faltantes a la configuración (mb_Centros_Add) · Tablas: cos_centro, mb_Centros_Add, mb_Ctas_Add, mb_activo
+- **dbo.mb_Concepto_Consecut** (view) — Vista de conceptos de movimiento con su consecutivo por grupo y tipo · Tablas: dbo.mb_GrupTM_TipM, dbo.mb_Grup_TipMov, dbo.mb_concepto, dbo.mb_tiposMov
+- **dbo.mb_ConciliarCtasCUC** (procedure) — Concilia las cuentas CUC de inventario y reposición de los grupos de activos · Tablas: con_cuenta, con_cuentadescrip, con_cuentanatur, con_saldo, mb_activo, mb_grupo
+- **dbo.mb_Confirma_Amort** (procedure) — Confirma la amortización de medios básicos · Tablas: con_cuenta, cos_centro, gen_area, mb_Concepto, mb_EstadoActivo, mb_activo
+- **dbo.mb_Conteo_areas** (procedure) — Cuenta registros de areas para validar si se puede eliminar · Tablas: Gen_area, mb_activo, mb_concepto, mb_doc_trasladoArea, mb_documento, mb_mov_entrada
+- **dbo.mb_Conteo_ccostos** (procedure) — Cuenta registros de ccostos para validar si se puede eliminar · Tablas: Cos_Centro, mb_activo, mb_concepto, mb_doc_trasladoccosto, mb_documento, mb_mov_entrada
+- **dbo.mb_Conteo_grupos** (procedure) — Cuenta registros de grupos para validar si se puede eliminar · Tablas: mb_activo, mb_concepto, mb_documento, mb_grupo, mb_mov_CambioGrupo, mb_mov_entrada
+- **dbo.mb_CreaEjercicioNuevo** (procedure) — Crea el ejercicio nuevo de medios básicos (ciclos de depreciación por unidad y centro de costo) · Tablas: gen_ejercicio, gen_periodo, mb_activo, mb_ciclos
+- **dbo.mb_Document** (procedure) — Lista los documentos de medios básicos del período · Tablas: gen_moneda, gen_periodo, gen_unidadagrupada, mb_concepto, mb_documento
+- **dbo.mb_EjerPerIgualContab** (procedure) — Verifica si el ejercicio/período de medios básicos coincide con el de contabilidad · Tablas: con_periodo
+- **dbo.mb_EliminarConcepto** (procedure) — Elimina el clasificador concepto de medios básicos · Tablas: con_criterio, con_grupocriterios, mb_concepto
+- **dbo.mb_EliminarDocAmort** (procedure) — Elimina el documentode amortización de medios básicos (cabecera y movimientos asociados) · Tablas: mb_documento, mb_mov_amortizacion, mb_periodo
+- **dbo.mb_EliminarDocCGpo** (procedure) — Elimina el documentode cambio de grupo de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_Grupo, mb_documento, mb_mov_cGrupo
+- **dbo.mb_EliminarDocCambio** (procedure) — Elimina el documentode cambio de características de medios básicos (cabecera y movimientos asociados) · Tablas: mb_documento, mb_mov_cambio
+- **dbo.mb_EliminarDocCambioGrupo** (procedure) — Elimina el documentode cambio de grupo de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_cont, mb_documento, mb_mov_cambiogrupo
+- **dbo.mb_EliminarDocCambioRepos** (procedure) — Elimina el documentode cambio por reposición de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_cont, mb_documento, mb_mov_cambiorepos
+- **dbo.mb_EliminarDocCambioValor** (procedure) — Elimina el documentode cambio de valor de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_cont, mb_documento, mb_mov_cambiovalor
+- **dbo.mb_EliminarDocCarga** (procedure) — Elimina el documentode carga inicial de medios básicos (cabecera y movimientos asociados) · Tablas: mb_documento, mb_mov_entrada
+- **dbo.mb_EliminarDocCompra** (procedure) — Elimina el documentode compra de activos de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_compra, mb_doc_cont, mb_documento, mb_mov_entrada
+- **dbo.mb_EliminarDocEntrada** (procedure) — Elimina el documentode entrada de activos de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_cont, mb_documento, mb_mov_entrada
+- **dbo.mb_EliminarDocInventario** (procedure) — Elimina el documentode inventario físico de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_SalInv, mb_documento, mb_mov_inv
+- **dbo.mb_EliminarDocReajuste** (procedure) — Elimina el documentode reajuste de medios básicos (cabecera y movimientos asociados) · Tablas: mb_detalles_reajuste, mb_documento, mb_mov_cambio
+- **dbo.mb_EliminarDocSalida** (procedure) — Elimina el documentode salida/baja de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_cont, mb_documento, mb_mov_salida
+- **dbo.mb_EliminarDocSalidaFaltante** (procedure) — Elimina el documentode salida por faltante de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_cont, mb_doc_salInv, mb_documento, mb_mov_salida
+- **dbo.mb_EliminarDocTrasladoArea** (procedure) — Elimina el documentode traslado de área de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_TrasladoArea, mb_documento, mb_mov_salida
+- **dbo.mb_EliminarDocTrasladoCCosto** (procedure) — Elimina el documentode traslado de centro de costo de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_TrasladoCCosto, mb_documento, mb_mov_salida
+- **dbo.mb_EliminarDocTrasladoCCyArea** (procedure) — Elimina el documentode traslado de centro de costo y área de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_TrasladoCCyArea, mb_documento, mb_mov_salida
+- **dbo.mb_EliminarDocVenta** (procedure) — Elimina el documentode venta de activos de medios básicos (cabecera y movimientos asociados) · Tablas: mb_doc_cont, mb_doc_venta, mb_documento, mb_mov_salida, mb_mov_venta
+- **dbo.mb_EliminarGrupo** (procedure) — Elimina el clasificador grupo de medios básicos · Tablas: mb_grupo, mb_propiedades
+- **dbo.mb_EliminarPatron** (procedure) — Elimina el clasificador patron de medios básicos · Tablas: mb_patroncont, mb_patrondetalles
+- **dbo.mb_EliminarTipoPropiedad** (procedure) — Elimina el clasificador tipopropiedad de medios básicos · Tablas: mb_propiedad_valor, mb_propiedades
+- **dbo.mb_EsPosibleCerrarPer** (procedure) — Valida si es posible cerrar el período de medios básicos · Tablas: con_criterio, con_periodo, mb_documento, mb_periodo
+- **dbo.mb_EsPosibleCerrarPeriodo** (procedure) — Valida si es posible cerrar el período de medios básicos · Tablas: con_periodo, mb_documento, mb_periodo
+- **dbo.mb_EsPosibleIniciarProc** (procedure) — Valida si es posible iniciar el proceso de medios básicos · Tablas: mb_concepto, mb_documento, mb_periodo
+- **dbo.mb_Exists_Activ** (procedure) — Verifica si ya existe un activo con ese número de inventario (evita duplicados) · Tablas: mb_activo
+- **dbo.mb_GetUnid** (procedure) — Obtiene nid asociado (selector para la UI) · Tablas: gen_unidadcontable
+- **dbo.mb_Get_Activ** (procedure) — Obtiene activ asociado (selector para la UI) · Tablas: mb_activo
+- **dbo.mb_Get_Cuenta** (procedure) — Obtiene cuenta asociado (selector para la UI) · Tablas: con_cuenta
+- **dbo.mb_Get_Ent** (procedure) — Obtiene ent asociado (selector para la UI) · Tablas: gen_entidad
+- **dbo.mb_Get_Grupo** (procedure) — Obtiene grupo asociado (selector para la UI) · Tablas: mb_grupo
+- **dbo.mb_HistAsiento** (procedure) — Histórico del asiento contable de un documento de medios básicos · Tablas: CON_CUENTA, mb_asiento
+- **dbo.mb_ImoCpmCambioGpo** (procedure) — Impacta (contabiliza) el comprobante del cambio de grupo de activos · Tablas: con_cuenta, gen_area, mb_grupo, mb_mov_cambioGrupo
+- **dbo.mb_IniciarProc** (procedure) — Inicia el proceso de medios básicos: proc · Tablas: con_cuenta, con_periodo, con_subsistemacta, gen_ejercicio, gen_periodo, gen_subsistema
+- **dbo.mb_Iniciar_PctoAmort** (procedure) — Inicia el proceso de medios básicos: _pctoamort · Tablas: gen_ejercicio, gen_periodo, mb_activo, mb_periodo
+- **dbo.mb_InsUpdHistDoc** (trigger) — Trigger que registra el historial de estados de los documentos (mb_historia)
+- **dbo.mb_InsertActiv_Entradas** (procedure) — Inserta registros de medios básicos: activ_entradas · Tablas: mb_mov_entrada
+- **dbo.mb_Insert_Amort** (procedure) — Inserta registros de medios básicos: _amort · Tablas: mb_mov_Amortizacion
+- **dbo.mb_Insert_Camb** (procedure) — Inserta registros de medios básicos: _camb · Tablas: mb_mov_cambio
+- **dbo.mb_Insert_Camb_CGrp** (procedure) — Inserta registros de medios básicos: _camb_cgrp · Tablas: Mb_Mov_CGrupo
+- **dbo.mb_Insert_Camb_Val** (procedure) — Inserta registros de medios básicos: _camb_val · Tablas: mb_mov_cambiovalor
+- **dbo.mb_Insert_Camb_repo** (procedure) — Inserta registros de medios básicos: _camb_repo · Tablas: mb_mov_cambioRepos
+- **dbo.mb_Insert_Doc_cont** (procedure) — Inserta registros de medios básicos: _doc_cont · Tablas: mb_doc_Cont
+- **dbo.mb_Insert_Vent** (procedure) — Inserta registros de medios básicos: _vent · Tablas: mb_mov_salida, mb_mov_venta
+- **dbo.mb_Insert_salidas** (procedure) — Inserta registros de medios básicos: _salidas · Tablas: mb_mov_salida
+- **dbo.mb_Inserta_DepAnual_1Activo** (procedure) — Inserta registros de medios básicos: a_depanual_1activo · Tablas: con_periodo, gen_periodo, mb_activo, mb_depreciacion_ejercicio, mb_estadoActivo, mb_grupo
+- **dbo.mb_Inserta_DepAnual_1Activo_Cambio_Val** (procedure) — Inserta registros de medios básicos: a_depanual_1activo_cambio_val · Tablas: con_periodo, gen_periodo, mb_activo, mb_depreciacion_ejercicio, mb_documento, mb_estadoActivo
+- **dbo.mb_Inserta_DepAnual_1Activo_Modulo** (procedure) — Inserta registros de medios básicos: a_depanual_1activo_modulo · Tablas: gen_periodo, mb_activo, mb_depreciacion_ejercicio, mb_documento, mb_estadoActivo, mb_grupo
+- **dbo.mb_Inserta_Submayor1Activo** (procedure) — Inserta registros de medios básicos: a_submayor1activo · Tablas: con_cuenta, cos_centro, gen_area, mb_EstadoActivo, mb_activo, mb_categoria
+- **dbo.mb_ObtEjercicioActual** (procedure) — Obtiene el ejercicioactual vigente del proceso de medios básicos · Tablas: mb_periodo
+- **dbo.mb_ObtEjercicioContab** (procedure) — Obtiene el ejerciciocontab vigente del proceso de medios básicos · Tablas: con_periodo
+- **dbo.mb_ObtPeriodoActual** (procedure) — Obtiene el periodoactual vigente del proceso de medios básicos · Tablas: mb_periodo
+- **dbo.mb_ObtPeriodoContab** (procedure) — Obtiene el periodocontab vigente del proceso de medios básicos · Tablas: con_periodo
+- **dbo.mb_PronosDepAFT** (procedure) — Pronóstico de depreciación de activos fijos por aft · Tablas: cos_centro, gen_area, gen_periodo, mb_Configuracion, mb_activo, mb_concepto
+- **dbo.mb_PronosDepArea** (procedure) — Pronóstico de depreciación de activos fijos por area · Tablas: gen_area, gen_periodo, mb_Configuracion, mb_activo, mb_concepto, mb_documento
+- **dbo.mb_PronosDepCC** (procedure) — Pronóstico de depreciación de activos fijos por cc · Tablas: cos_centro, gen_area, gen_periodo, mb_Configuracion, mb_activo, mb_concepto
+- **dbo.mb_PronosDepGpo** (procedure) — Pronóstico de depreciación de activos fijos por gpo · Tablas: MB_Grupo, gen_area, gen_periodo, mb_Configuracion, mb_activo, mb_concepto
+- **dbo.mb_PropActv** (function) — Función que concatena las propiedades y valores de un activo · Tablas: mb_propiedad_valor, mb_propiedades
+- **dbo.mb_RepClasifAreas** (procedure) — Reporte del clasificador de áreas de medios básicos con posición de máscara · Tablas: gen_mascara, mb_apertura, mb_area
+- **dbo.mb_ResumenArea** (procedure) — Reporte resumen de medios básicos por area · Tablas: Gen_area, mb_activo, mb_concepto, mb_doc_trasladoArea, mb_documento, mb_mov_Amortizacion
+- **dbo.mb_ResumenAreaGrupo** (procedure) — Reporte resumen de medios básicos por areagrupo · Tablas: Gen_area, mb_activo, mb_concepto, mb_doc_trasladoArea, mb_documento, mb_mov_Amortizacion
+- **dbo.mb_ResumenConceptos** (procedure) — Reporte resumen de medios básicos por conceptos · Tablas: mb_concepto, mb_documento, mb_mov_amortizacion, mb_mov_cambio, mb_mov_cambioGrupo, mb_mov_cambiovalor
+- **dbo.mb_ResumenGrupo** (procedure) — Reporte resumen de medios básicos por grupo · Tablas: gen_area, gen_periodo, gr, mb_activo, mb_concepto, mb_doc_trasladoarea
+- **dbo.mb_ResumenMGrupo** (procedure) — Reporte resumen de medios básicos por mgrupo · Tablas: gen_area, gen_periodo, mb_Configuracion, mb_activo, mb_concepto, mb_doc_trasladoarea
+- **dbo.mb_ResumenMov** (procedure) — Resumen de movimientos de activos fijos (general) · Tablas: gen_area, gen_periodo, mb_activo, mb_documento, mb_mov_entrada, mb_mov_salida
+- **dbo.mb_ResumenValorAreas** (procedure) — Reporte resumen de medios básicos por valorareas · Tablas: Ar, gen_area, gen_periodo, mb_concepto, mb_doc_trasladoarea, mb_documento
+- **dbo.mb_Resumengrupos** (procedure) — Reporte resumen de medios básicos por grupos · Tablas: Gen_area, gen_Area, gen_area, mb_activo, mb_concepto, mb_documento
+- **dbo.mb_RevConfirma_Amort** (procedure) — Revierte la amortización de medios básicos · Tablas: mb_activo, mb_mov_amortizacion, mb_periodo
+- **dbo.mb_Revconfirmacambios** (procedure) — Revierte los cambios de medios básicos · Tablas: mb_activo, mb_categoria, mb_cnmb, mb_estadoactivo, mb_metodoAmort, mb_mov_cambio
+- **dbo.mb_Revierte_DepAnual_1Activo_Modulo** (procedure) — Revierte los cambios de medios básicos · Tablas: mb_activo, mb_depreciacion_ejercicio, mb_periodo
+- **dbo.mb_SalvarCNMB** (procedure) — Guarda el clasificador/registro cnmb de medios básicos · Tablas: mb_cnmb
+- **dbo.mb_SalvarCiclos** (procedure) — Guarda el clasificador/registro ciclos de medios básicos · Tablas: mb_ciclos
+- **dbo.mb_SalvarDocCompra** (procedure) — Guarda el documento de compra de activos fijos · Tablas: mb_doc_compra, mb_doc_cont, mb_documento
+- **dbo.mb_SalvarDocCont** (procedure) — Guarda el documento contable de medios básicos · Tablas: mb_doc_cont, mb_documento
+- **dbo.mb_SalvarDocTrasladoArea** (procedure) — Guarda el documento de traslado de área · Tablas: mb_doc_trasladoArea, mb_doc_trasladoarea, mb_documento
+- **dbo.mb_SalvarDocTrasladoCCosto** (procedure) — Guarda el documento de traslado de centro de costo · Tablas: mb_doc_trasladoCCosto, mb_doc_trasladoccosto, mb_documento
+- **dbo.mb_SalvarDocTrasladoCCyArea** (procedure) — Guarda el documento de traslado de centro de costo y área · Tablas: mb_doc_trasladoCCyArea, mb_documento
+- **dbo.mb_SalvarDocVenta** (procedure) — Guarda el documento de venta de activos fijos · Tablas: mb_doc_cont, mb_doc_venta, mb_documento
+- **dbo.mb_SalvarDocumento** (procedure) — Guarda el documento de medios básicos (cabecera) · Tablas: mb_documento
+- **dbo.mb_SalvarPatron** (procedure) — Guarda el clasificador/registro patron de medios básicos · Tablas: mb_PatronCont, mb_patronCont
+- **dbo.mb_SalvarTipoComprobante** (procedure) — Guarda el clasificador/registro tipocomprobante de medios básicos · Tablas: mb_TipoComprobante
+- **dbo.mb_SalvarTipoProp** (procedure) — Guarda el clasificador/registro tipoprop de medios básicos · Tablas: mb_propiedades
+- **dbo.mb_SalvarValorProp** (procedure) — Guarda el clasificador/registro valorprop de medios básicos · Tablas: mb_propiedad_valor
+- **dbo.mb_Salvargrupo** (procedure) — Guarda el clasificador/registro grupo de medios básicos · Tablas: mb_grupo
+- **dbo.mb_SubElemAdd_Faltan** (procedure) — Agrega los subelementos patrimoniales faltantes a la configuración · Tablas: cos_subelementogasto, mb_Configuracion, mb_Ctas_Add, mb_SubElem_Add
+- **dbo.mb_Traslados_Act** (procedure) — Reporte de traslados de activos (origen/destino) · Tablas: con_cuenta, cos_centro, gen_area, mb_concepto, mb_doc_trasladoArea, mb_doc_trasladoCCosto
+- **dbo.mb_UnidadConEjerPerIgualContab** (procedure) — Verifica si la unidad tiene el ejercicio/período igual al de contabilidad · Tablas: con_periodo, mb_periodo
+- **dbo.mb_Upd_CtaGastoMLC** (procedure) — Actualiza la cuenta de gasto MLC de los activos que no la tienen · Tablas: mb_activo
+- **dbo.mb_ValorOblig** (procedure) — Reporte de obligaciones de pago de activos (importes en MN y MLC) · Tablas: fin_concepto, fin_documento, fin_obligacion, fin_obligmlc, fin_obligmn, fin_obligpenddocum
+- **dbo.mb_Valor_Activo_contab** (procedure) — Reporte del valor contable de los activos por grupo (MN y MLC) · Tablas: an, con_comprobante, con_comprobanteoperacion, con_cuenta, con_cuentadescrip, con_cuentanatur
+- **dbo.mb_Valor_repos_Categoria** (procedure) — Reporte de valor de reposición de activos por categoría entre fecha de puesta y de valoración · Tablas: gen_area, mb_activo, mb_categoria
+- **dbo.mb_Valor_repos_Estados** (procedure) — Reporte de valor de reposición de activos por estados entre fecha de puesta y de valoración · Tablas: gen_area, mb_EstadoActivo, mb_activo
+- **dbo.mb_Valor_repos_EstadosF** (procedure) — Reporte de valor de reposición de activos por estados (formato alternativo) entre fecha de puesta y de valoración · Tablas: gen_area, mb_EstadoActivo, mb_activo
+- **dbo.mb_Valor_repos_areas** (procedure) — Reporte de valor de reposición de activos por área entre fecha de puesta y de valoración · Tablas: Gen_area, gen_area, mb_activo, mb_concepto, mb_doc_trasladoArea, mb_documento
+- **dbo.mb_Valor_repos_areasF** (procedure) — Reporte de valor de reposición de activos por área (formato alternativo) entre fecha de puesta y de valoración · Tablas: Gen_area, gen_area, mb_activo
+- **dbo.mb_Valor_repos_ccostos** (procedure) — Reporte de valor de reposición de activos por centro de costo entre fecha de puesta y de valoración · Tablas: Cos_Centro, gen_area, mb_activo, mb_concepto, mb_doc_trasladoccosto, mb_documento
+- **dbo.mb_Valor_repos_ccostosf** (procedure) — Reporte de valor de reposición de activos por centro de costo (formato alternativo) entre fecha de puesta y de valoración · Tablas: Cos_Centro, gen_area, mb_activo
+- **dbo.mb_Valor_repos_ctainv** (procedure) — Reporte de valor de reposición de activos por cuenta de inventario entre fecha de puesta y de valoración · Tablas: Con_cuenta, con_cuenta, con_cuentadescrip, gen_area, mb_activo
+- **dbo.mb_Valor_repos_ctarep** (procedure) — Reporte de valor de reposición de activos por cuenta de reposición entre fecha de puesta y de valoración · Tablas: Con_cuenta, con_cuenta, con_cuentadescrip, gen_area, mb_activo
+- **dbo.mb_Valor_repos_ctarepF** (procedure) — Reporte de valor de reposición de activos por cuenta de reposición (formato alternativo) entre fecha de puesta y de valoración · Tablas: Con_cuenta, con_cuenta, con_cuentadescrip, gen_area, mb_activo
+- **dbo.mb_Valor_repos_grupos** (procedure) — Reporte de valor de reposición de activos por grupo entre fecha de puesta y de valoración · Tablas: gen_area, mb_activo, mb_concepto, mb_documento, mb_grupo, mb_mov_Amortizacion
+- **dbo.mb_Valor_repos_gruposF** (procedure) — Reporte de valor de reposición de activos por grupo (formato alternativo) entre fecha de puesta y de valoración · Tablas: gen_area, mb_activo, mb_grupo
+- **dbo.mb_activos_Doc** (procedure) — Listado de activos fijos: activos_doc · Tablas: Mb_Mov_CGrupo, con_cuenta, cos_centro, gen_area, gen_entidad, gen_unidadcontable
+- **dbo.mb_activos_Totalarea** (procedure) — Listado de activos fijos: activos_totalarea · Tablas: gen_area, mb_actividad, mb_activo, mb_grupo
+- **dbo.mb_activos_clavearea** (procedure) — Listado de activos fijos: activos_clavearea · Tablas: con_cuenta, cos_centro, gen_area, mb_actividad, mb_activo, mb_categoria
+- **dbo.mb_activosenproceso** (procedure) — Listado de activos fijos: activosenproceso · Tablas: Mb_Mov_CGrupo, mb_documento, mb_mov_Amortizacion, mb_mov_CambioGrupo, mb_mov_cambio, mb_mov_cambioRepos
+- **dbo.mb_activovisual** (procedure) — Ficha visual del activo (grupo, área, estado, valor, tasas de reposición/reparación) · Tablas: mb_activo
+- **dbo.mb_areacambiarclave** (procedure) — Cambia la clave de un área de medios básicos · Tablas: gen_area
+- **dbo.mb_areareport** (procedure) — Lista las áreas para reportes de medios básicos · Tablas: gen_area
+- **dbo.mb_calc_Dep_Anual_Activos_Unidad** (procedure) — Cálculo de depreciación/amortización: calc_dep_anual_activos_unidad · Tablas: mb_activo, mb_depreciacion_ejercicio, mb_estadoActivo, mb_grupo, mb_metodoAmort
+- **dbo.mb_calcula_TotDepreciado_Eje_1Act_Doc** (procedure) — Cálculo de depreciación/amortización: calcula_totdepreciado_eje_1act_doc · Tablas: gen_periodo, mb_depreciacion_ejercicio, mb_documento, mb_mov_Amortizacion, mb_periodo
+- **dbo.mb_calculo_Amort_Dec** (procedure) — Cálculo de depreciación/amortización: calculo_amort_dec · Tablas: gen_periodo, mb_Configuracion, mb_activo, mb_concepto, mb_documento, mb_estadoActivo
+- **dbo.mb_calculo_Amort_Nuevo** (procedure) — Cálculo de depreciación/amortización: calculo_amort_nuevo · Tablas: gen_periodo, mb_Configuracion, mb_activo, mb_ciclos, mb_concepto, mb_depreciacion_ejercicio
+- **dbo.mb_cambios_activo** (procedure) — Historial de cambios de propiedades de un activo (valor anterior vs actual) · Tablas: mb_concepto, mb_documento, mb_mov_cambio, mb_mov_cambiogrupo, mb_mov_cambiorepos, mb_mov_cambiovalor
+- **dbo.mb_cargainicialconfirmada** (procedure) — Obtiene la carga inicial confirmada de la unidad · Tablas: mb_concepto, mb_documento, mb_periodo
+- **dbo.mb_centroshojas** (procedure) — Lista los centros de costo hoja asociados a una subcuenta · Tablas: cos_cuentasasociadas, tmphojas
+- **dbo.mb_cerrarPeriodo** (procedure) — Cierra el período de medios básicos · Tablas: Mb_PeriodoProcesado, con_periodo, gen_periodo, mb_Periodo, mb_periodo
+- **dbo.mb_chequeo_inv** (procedure) — Chequea el inventario físico contra la ubicación real de los activos · Tablas: mb_activo, mb_mov_inv
+- **dbo.mb_confirma_doc_inv** (procedure) — Confirma los cambios de medios básicos · Tablas: mb_documento, mb_mov_inv
+- **dbo.mb_confirmacambios** (procedure) — Confirma los cambios de medios básicos · Tablas: CrEstado, Crtasa, mb_EstadoActivo, mb_activo, mb_categoria, mb_cnmb
+- **dbo.mb_confirmar_reajuste** (procedure) — Confirma los cambios de medios básicos · Tablas: mb_EstadoActivo, mb_activo, mb_detalles_Reajuste, mb_grupo, mb_mov_cambio
+- **dbo.mb_del_numero_documento** (trigger) — Trigger que renumera los documentos al eliminar uno (mantiene la secuencia) · Tablas: mb_documento
+- **dbo.mb_desgloseDepreciacion** (procedure) — Desglose de la depreciación de un documento por subelemento · Tablas: DepMC, con_cuenta, cos_centro, cos_subelementogasto, mb_Configuracion, mb_documento
+- **dbo.mb_docReadOnly** (function) — Función que indica si un documento es de solo lectura · Tablas: mb_readOnly
+- **dbo.mb_doc_Concep** (procedure) — Obtiene el concepto de un documento por su clase · Tablas: mb_concepto, mb_tiposMov
+- **dbo.mb_generar_doc_inv** (procedure) — Genera el documento de inventario físico de activos del período · Tablas: dbo.gen_periodo, dbo.mb_documento, gen_periodo, mb_actividad, mb_activo, mb_concepto
+- **dbo.mb_get_CC** (procedure) — Obtiene cc asociado (selector para la UI) · Tablas: cos_centro
+- **dbo.mb_get_area** (procedure) — Obtiene area asociado (selector para la UI) · Tablas: gen_aperturasubarea, gen_area
+- **dbo.mb_grupoUnid** (procedure) — Lista los grupos de unidades contables (gen_grupounidad) · Tablas: dbo].[gen_grupounidad
+- **dbo.mb_impcmpamort** (procedure) — Impacta (contabiliza) el comprobante de amortización de medios básicos · Tablas: Mb_grupo, con_cuenta, cos_centro, cos_subelementogasto, gen_area, mb_confcta
+- **dbo.mb_impcmpamortAdd** (procedure) — Impacta (contabiliza) el comprobante de amortización de medios básicos · Tablas: con_cuenta, cos_centro, cos_subelementogasto, gen_area, mb_Centros_Add, mb_Ctas_Add
+- **dbo.mb_ins_numero_documento** (trigger) — Trigger que asigna el número consecutivo al insertar un documento · Tablas: co, gen_periodo, mb_confcta, mb_documento, mb_periodo
+- **dbo.mb_insert_doc_add** (procedure) — Inserta registros de medios básicos: _doc_add · Tablas: mb_doc_Venta, mb_doc_grupo, mb_doc_trasladoArea, mb_doc_trasladoCCosto, mb_doc_trasladoCCyArea
+- **dbo.mb_inventarios_activo** (procedure) — Lista los documentos de inventario de activos · Tablas: con_criterio, mb_concepto, mb_documento, mb_mov_inv
+- **dbo.mb_mov_inventario** (procedure) — Movimientos/inventario de activos fijos: mov_inventario · Tablas: con_cuenta, cos_centro, gen_area, mb_Configuracion, mb_activo, mb_documento
+- **dbo.mb_movimientos_activo** (procedure) — Movimientos/inventario de activos fijos: movimientos_activo · Tablas: mb_concepto, mb_documento, mb_mov_entrada, mb_mov_salida
+- **dbo.mb_movimientos_activo1** (procedure) — Movimientos/inventario de activos fijos: movimientos_activo1 · Tablas: con_criterio, mb_concepto, mb_documento, mb_mov_entrada, mb_mov_salida
+- **dbo.mb_movimientos_activo2** (procedure) — Movimientos/inventario de activos fijos: movimientos_activo2 · Tablas: con_criterio, mb_concepto, mb_documento, mb_mov_entrada, mb_mov_salida
+- **dbo.mb_nuevo_nroDoc_Modif** (procedure) — Calcula el nuevo número de documento al modificar (consecutivo por ejercicio/período) · Tablas: dbo.gen_periodo, dbo.mb_documento, mb_confcta, mb_documento, mb_periodo
+- **dbo.mb_obtdocumento** (procedure) — Obtiene el documento vigente del proceso de medios básicos · Tablas: con_comprobanteoperacion, gen_unidadcontable, gen_usuario, mb_concepto, mb_documento
+- **dbo.mb_obtdocumentos_per** (procedure) — Obtiene el documentos_per vigente del proceso de medios básicos · Tablas: con_comprobanteoperacion, gen_unidadcontable, gen_usuario, mb_concepto, mb_docpendiente, mb_documento
+- **dbo.mb_procfecha** (procedure) — Devuelve la fecha del proceso de medios básicos de la unidad · Tablas: mb_periodo
+- **dbo.mb_registrodepre** (procedure) — Registro detallado de depreciación de un documento · Tablas: Activos, DepMes, bajas, con_cuenta, cos_centro, mb_activo
+- **dbo.mb_registrodepresum** (procedure) — Registro resumido de depreciación de un documento · Tablas: Activos, DepMes, bajas, con_cuenta, cos_centro, mb_activo
+- **dbo.mb_resumenMovAFT** (procedure) — Resumen de movimientos de activos fijos (aft) · Tablas: Mb_Mov_CGrupo, cos_centro, gen_area, mb_activo, mb_concepto, mb_documento
+- **dbo.mb_resumenMovCta** (procedure) — Resumen de movimientos de activos fijos (cta) · Tablas: con_cuenta, con_cuentanat, gen_Area, gen_area, mb_concepto, mb_doc_trasladoArea
+- **dbo.mb_resumenMovDoc** (procedure) — Resumen de movimientos de activos fijos (doc) · Tablas: Mb_Mov_CGrupo, gen_area, mb_activo, mb_concepto, mb_documento, mb_mov_Amortizacion
+- **dbo.mb_resumen_docs** (procedure) — Reporte resumen de medios básicos por _docs · Tablas: con_criterio, mb_activo, mb_concepto, mb_documento, mb_mov_entrada, mb_mov_salida
+- **dbo.mb_salvarActivo** (procedure) — Guarda el clasificador/registro activo de medios básicos · Tablas: mb_activo
+- **dbo.mb_salvarDetalleReajuste** (procedure) — Guarda el clasificador/registro detallereajuste de medios básicos · Tablas: mb_Detalles_Reajuste
+- **dbo.mb_salvarDocCambioGrupo** (procedure) — Guarda el documento de medios básicos: CambioGrupo · Tablas: mb_doc_cont, mb_documento, mb_mov_cambiogrupo
+- **dbo.mb_salvarMovCambio** (procedure) — Guarda el movimiento de cambio de un activo fijo · Tablas: mb_mov_cambio
+- **dbo.mb_salvarMovCambioProp** (procedure) — Guarda el movimiento de cambio de propiedades de un activo fijo · Tablas: mb_movcambioProp
+- **dbo.mb_salvarMovCambioRepos** (procedure) — Guarda el movimiento de cambio por reposición de un activo fijo · Tablas: mb_mov_cambiorepos
+- **dbo.mb_salvarMovCambioValor** (procedure) — Guarda el movimiento de cambio de valor de un activo fijo · Tablas: mb_mov_cambiovalor
+- **dbo.mb_salvarMovEntrada** (procedure) — Guarda el movimiento de entrada de un activo fijo · Tablas: mb_mov_entrada
+- **dbo.mb_salvarMovSalida** (procedure) — Guarda el movimiento de salida/baja de un activo fijo · Tablas: mb_mov_salida
+- **dbo.mb_salvarMovVenta** (procedure) — Guarda el movimiento de venta de un activo fijo · Tablas: mb_mov_salida, mb_mov_venta
+- **dbo.mb_salvarapertura** (procedure) — Guarda el clasificador/registro apertura de medios básicos · Tablas: mb_apertura, mb_aperturasub
+- **dbo.mb_salvarclasificador** (procedure) — Guarda el clasificador/registro clasificador de medios básicos · Tablas: mb_clasificador
+- **dbo.mb_salvardetallePatron** (procedure) — Guarda el clasificador/registro detallepatron de medios básicos · Tablas: mb_PatronDetalles
+- **dbo.mb_submayor_activo** (procedure) — Submayor de activos fijos (submayor_activo) · Tablas: mb_Concepto, mb_Configuracion, mb_activo, mb_concepto, mb_documento, mb_mov_amortizacion
+- **dbo.mb_submayor_completo** (procedure) — Submayor de activos fijos (submayor_completo) · Tablas: activos, con_cuenta, cos_centro, gen_area, mb_Concepto, mb_Configuracion
+- **dbo.mb_todaslashojas** (procedure) — Expande recursivamente los centros de costo hoja bajo un centro padre · Tablas: cos_aperturasub, cos_centro, tmpcentro
+- **dbo.mb_todosCentrosHojas** (procedure) — Lista todos los centros de costo hoja de la unidad · Tablas: cos_apertura, cos_aperturasub, cos_centro
+- **dbo.mb_usuarioSimplificado** (procedure) — Lista los usuarios del rol 'mb_simplificado' (acceso simplificado a medios básicos) · Tablas: gen_nivelacceso, gen_subsistema, gen_usuario, gen_usuariopermiso
+
+## Nómina (386)
+
+- **dbo.nom_Colab_FechaAltOK** (function) — Indica si la fecha de un movimiento de colaborador cae dentro del mismo período de pago que la fecha de alta. · Tablas: gen_periodo
+- **dbo.nom_Colab_NroEnvio** (function) — Calcula el próximo número de envío disponible para las acciones de colaboradores (máximo entre pendientes e histórico + 1). · Tablas: nom_Trab_acciones, nom_trab_acciones_historico
+- **dbo.nom_Concepto_ImpEmpresariales** (view) — Muestra, por línea de pago, el devengado y el importe de cada impuesto empresarial aplicable según su destino y cuentas configuradas. · Tablas: nom_documento_detalle_pago, nom_conceptos_pago, nom_concepto_impemp, nom_destinoimpuesto, nom_impuestos_empresariales, nom_impuestos_empresariales_unidad
+- **dbo.nom_ExistTrabInfo** (procedure) — Valida que el trabajador exista en la ficha de nómina; lanza error si no existe. · Tablas: nom_trabajadores
+- **dbo.nom_FichImport_Fecha** (procedure) — Lista los ficheros de importación de colaboradores cuyo nombre codifica una fecha dentro del rango dado. · Tablas: nom_Fich_Importados
+- **dbo.nom_GetAjustRecpDocsCode** (procedure) — Propone el próximo código numérico y su longitud para un documento de ajuste de recepción (tipos 10, 11, 13). · Tablas: nom_configuracion_unidad, nom_documento
+- **dbo.nom_Ins_Trab_accionesAF** (trigger) — Impide registrar una acción de colaborador de 'Ayuda Familiar' si no es el movimiento de apertura (borra la fila insertada). · Tablas: nom_trabajadores, gen_area, nom_tipo_actividad, nom_Trab_acciones
+- **dbo.nom_Listado_ministro** (procedure) — Genera el listado de colaboradores por actividad para el banco/ministro: consecutivo por banco y unidad, con CI y datos bancarios. · Tablas: nom_tipo_actividad, gen_trabajador, nom_trabajadores, gen_area, gen_unidadcontable, nom_configuracion_unidad
+- **dbo.nom_Listado_ministroAF** (procedure) — Variante del listado de colaboradores que incluye los datos de hasta dos suplementarios (familiares) por trabajador. · Tablas: nom_tipo_actividad, gen_trabajador, nom_trabajadores, gen_area, gen_unidadcontable, nom_configuracion_unidad
+- **dbo.nom_Suplement_X_Trab** (procedure) — Devuelve los suplementarios (familiares) registrados de un trabajador con su municipio. · Tablas: nom_suplementarios, gen_area
+- **dbo.nom_act_periodospago** (procedure) — Avanza el período de pago activo de la unidad al siguiente, bloqueando si hay documentos sin confirmar o no existe período posterior. · Tablas: nom_configuracion_unidad, nom_documento, nom_periodopago
+- **dbo.nom_actualizar_salarios** (procedure) — Recalcula el salario de todos los puestos desde la escala de categorías OCP y deriva la tarifa salarial (salario / fondo de tiempo). · Tablas: nom_puestos_trb, nom_categoria_ocp
+- **dbo.nom_add_AdjustVac** (procedure) — Registra un ajuste manual de acumulación de vacaciones (tiempo e importe) para un trabajador en la fecha de procesamiento. · Tablas: nom_configuracion_unidad, nom_documento_detalle_subvacaciones
+- **dbo.nom_add_BonificacionTrab** (procedure) — Reemplaza en bloque las bonificaciones asignadas a un trabajador (recibe listas separadas por ';'). · Tablas: nom_trabajador_bonificacion
+- **dbo.nom_add_CtasTrab** (procedure) — Reemplaza en bloque las cuentas bancarias (tarjetas) por moneda de un trabajador. · Tablas: nom_trabajador_tarjeta
+- **dbo.nom_add_DescuentosTrab** (procedure) — Reemplaza en bloque los descuentos asignados a un trabajador. · Tablas: nom_trabajador_descuentos
+- **dbo.nom_add_ImpSalTrab** (procedure) — Reemplaza en bloque los impuestos salariales asignados a un trabajador. · Tablas: nom_trabajador_impsalarial
+- **dbo.nom_add_PenalizacionTrab** (procedure) — Reemplaza en bloque las penalizaciones asignadas a un trabajador. · Tablas: nom_trabajador_penalizacion
+- **dbo.nom_add_PrgRetenciones** (procedure) — Crea un programa de retenciones (cronograma de descuentos) para la unidad. · Tablas: nom_prgretenciones
+- **dbo.nom_add_RetencionTrab** (procedure) — Reemplaza en bloque las retenciones asignadas a un trabajador, conservando las que ya están en la lista. · Tablas: nom_retenciones, nom_trabajador_retencion, nom_trabajadorretencion_imp
+- **dbo.nom_add_bonificacion** (procedure) — Da de alta una bonificación en el catálogo (valor, base de cálculo, aplicación y subelemento de gasto). · Tablas: nom_bonificaciones
+- **dbo.nom_add_canormal** (procedure) — Da de alta una condición anormal en el catálogo. · Tablas: nom_canormales
+- **dbo.nom_add_canormalpttrab** (procedure) — Reemplaza en bloque las condiciones anormales (tarifas) asociadas a un puesto de trabajo. · Tablas: nom_puestostrb_canormales
+- **dbo.nom_add_categoriaocp** (procedure) — Da de alta una categoría ocupacional (OCP) para la unidad. · Tablas: nom_categoria_ocp
+- **dbo.nom_add_conceptoajuste** (procedure) — Crea un concepto de ajuste de vacaciones y su criterio de contabilización en Contabilidad. · Tablas: gen_subsistema, nom_tipo_documento, con_criterio, nom_concepto_ajustevacaciones
+- **dbo.nom_add_conceptospago** (procedure) — Crea un concepto de pago con su configuración completa: débito, vacaciones, impuestos, obligaciones y criterios contables por tipo de documento. · Tablas: nom_tipo_documento, nom_conceptos_pago, nom_concepto_eledebito, nom_concepto_otracuentadeb, nom_concepto_vacaciones, nom_concepto_oblignom
+- **dbo.nom_add_descargadoc** (procedure) — Crea la cabecera de un documento de descarga de retenciones con fecha de procesamiento y tasa de cambio vigente. · Tablas: nom_configuracion_unidad, gen_tasacambio, nom_documento
+- **dbo.nom_add_descuentos** (procedure) — Da de alta un descuento en el catálogo (porciento). · Tablas: nom_descuentos
+- **dbo.nom_add_detail_vacaciones** (procedure) — Inserta una entrada de acumulación de vacaciones (tiempo/importe) en el submayor de vacaciones del trabajador. · Tablas: nom_documento_detalle_subvacaciones
+- **dbo.nom_add_docajuste** (procedure) — Crea la cabecera de un documento de ajuste del tipo indicado. · Tablas: nom_configuracion_unidad, gen_tasacambio, nom_documento
+- **dbo.nom_add_impempresarial** (procedure) — Da de alta un impuesto empresarial en el catálogo (porciento). · Tablas: nom_impuestos_empresariales
+- **dbo.nom_add_impempresarialunidad** (procedure) — Da de alta un impuesto empresarial y su parametrización contable (cuentas, subelemento, contrapartida, transitoria) para la unidad. · Tablas: nom_impuestos_empresariales_unidad
+- **dbo.nom_add_impsalarial** (procedure) — Da de alta un impuesto salarial con su cuenta de crédito, contrapartida, transitoria, base imponible y tipo de cálculo. · Tablas: nom_impuestos_salariales
+- **dbo.nom_add_nominadoc** (procedure) — Crea la cabecera de un documento de nómina (tipo 1) con fecha de procesamiento y tasa de cambio vigente. · Tablas: nom_configuracion_unidad, gen_tasacambio, nom_documento
+- **dbo.nom_add_ocup_simplificado** (procedure) — Da de alta un puesto de trabajo en modo simplificado, resolviendo jornada, fondo de tiempo, tarifa y concepto de pago por actividad. · Tablas: nom_configuracion_unidad, nom_conceptos_pago, nom_config_actividad_conceptopago, nom_operaciones, nom_puestos_trb
+- **dbo.nom_add_pagoindebido** (procedure) — Genera el reintegro de un pago indebido: duplica la línea de pago con todos los importes en negativo y criterio de ajuste. · Tablas: nom_documento, nom_documento_detalle_pago, nom_concepto_criteriocontabilizacion, nom_documento_detalle_bonificacion, nom_documento_detalle_canormales, nom_documento_detalle_penalizacion
+- **dbo.nom_add_penalizaciones** (procedure) — Da de alta una penalización en el catálogo. · Tablas: nom_penalizaciones
+- **dbo.nom_add_periodospago** (procedure) — Crea un período de pago (año, identificador, fechas, programa de retenciones, coeficiente salarial, horas laborables). · Tablas: nom_periodopago
+- **dbo.nom_add_prenominadoc** (procedure) — Crea la cabecera de un documento de pre-nómina (tipo 4). · Tablas: nom_configuracion_unidad, gen_tasacambio, nom_documento
+- **dbo.nom_add_puestostrab** (procedure) — Da de alta un puesto de trabajo con salario, jornada, fondo de tiempo, tarifa y concepto de pago. · Tablas: nom_puestos_trb
+- **dbo.nom_add_retencion** (procedure) — Da de alta una retención en el catálogo. · Tablas: nom_retenciones
+- **dbo.nom_add_retencionunidad** (procedure) — Da de alta una retención y su configuración por unidad (cuenta, tipo); si es tipo 2 crea los criterios contables de los documentos 5 y 6. · Tablas: nom_retenciones_unidad, nom_tipo_documento, gen_subsistema, tipodocumento_cursor, con_criterio, nom_retencion_criteriocontabilizacion
+- **dbo.nom_add_tipoactividad** (procedure) — Da de alta un tipo de actividad (con moneda y código) para la unidad. · Tablas: nom_tipo_actividad
+- **dbo.nom_add_trabajador** (procedure) — Da de alta un trabajador: crea la ficha general (gen_trabajador) y la ficha de nómina (puesto, contrato, actividad, cuentas) en una transacción. · Tablas: gen_trabajador, nom_trabajadores
+- **dbo.nom_ajuste_jornalero** (procedure) — Recalcula una línea de pago de un jornalero dentro de un documento de ajuste, aplicando bonificaciones, penalizaciones, retenciones e impuestos. · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_documento_detalle_pago, nom_documento_detalle_bonificacion, nom_trabajador_bonificacion, nom_bonificaciones
+- **dbo.nom_ajuste_pago_libre** (procedure) — Recalcula una línea de pago libre dentro de un documento de ajuste con la misma lógica que el ajuste de jornalero. · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_documento_detalle_pago, nom_documento_detalle_bonificacion, nom_trabajador_bonificacion, nom_bonificaciones
+- **dbo.nom_ajuste_retencion** (procedure) — Registra un ajuste manual a una retención de un trabajador en un documento, con su criterio contable y conversión a moneda contable. · Tablas: nom_documento, gen_tasacambio, nom_retencion_criteriocontabilizacion, nom_retenciones_unidad, nom_documento_ajuste_retenciones, nom_documento_detalle_retencion
+- **dbo.nom_ajuste_sueldista** (procedure) — Recalcula una línea de pago de un sueldista dentro de un documento de ajuste (bonificaciones, penalizaciones, retenciones, impuestos empresariales y vacaciones). · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_documento_detalle_pago, nom_documento_detalle_bonificacion, nom_trabajador_bonificacion, nom_bonificaciones
+- **dbo.nom_applyprogram** (procedure) — Aplica a una línea de pago las retenciones programadas del trabajador (modo interactivo): inserta o acumula el importe propuesto por programa. · Tablas: nom_configuracion_unidad, nom_documento_detalle_pago, nom_documento, gen_tasacambio, crs_trabret_prg, nom_documento_detalle_retencion
+- **dbo.nom_batchBonAdd** (procedure) — Asigna en masa una bonificación a los trabajadores que cumplan el filtro WHERE dado (sentencia dinámica). · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_batchBonDel** (procedure) — Elimina en masa una bonificación de los trabajadores que cumplan el filtro dado. · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_batchBonUpd** (procedure) — Actualiza en masa una bonificación de los trabajadores que cumplan el filtro dado (SET dinámico). · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_batchCAnormalAdd** (procedure) — Asigna en masa una condición anormal a los puestos que cumplan el filtro dado. · Tablas: nom_puestos_trb, nom_categoria_ocp, nom_base_tiempo, nom_conceptos_pago, nom_puestostrb_canormales
+- **dbo.nom_batchCAnormalDel** (procedure) — Elimina en masa una condición anormal de los puestos que cumplan el filtro dado. · Tablas: nom_puestos_trb, nom_categoria_ocp, nom_base_tiempo, nom_conceptos_pago, nom_puestostrb_canormales
+- **dbo.nom_batchCAnormalUpd** (procedure) — Actualiza en masa una condición anormal de los puestos que cumplan el filtro dado. · Tablas: nom_puestos_trb, nom_categoria_ocp, nom_base_tiempo, nom_conceptos_pago, nom_puestostrb_canormales
+- **dbo.nom_batchImpSalAdd** (procedure) — Asigna en masa un impuesto salarial a los trabajadores que cumplan el filtro dado. · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_batchImpSalDel** (procedure) — Elimina en masa un impuesto salarial de los trabajadores que cumplan el filtro dado. · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_batchImpSalUpd** (procedure) — Actualiza en masa un impuesto salarial de los trabajadores que cumplan el filtro dado. · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_batchRetencionChange** (procedure) — Sustituye en masa una retención por otra en los trabajadores que cumplan el filtro dado. · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_batchRetencionUpd** (procedure) — Actualiza en masa retenciones (activación y valores por programa) de los trabajadores que cumplan el filtro dado. · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_batchparamptup** (procedure) — Actualiza en masa parámetros de puestos de trabajo (SET dinámico) y puede activar/desactivar puestos sin trabajadores. · Tablas: nom_puestos_trb, nom_categoria_ocp, nom_base_tiempo, nom_trabajadores, nom_conceptos_pago
+- **dbo.nom_batchparamtrabup** (procedure) — Actualiza en masa parámetros de trabajadores (puesto, contrato, actividad, cuentas, área) según el filtro dado. · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_build_asientos_structure** (procedure) — Consolida los asientos temporales en nom_asiento: agrupa debe/haber por cuenta y criterio, y genera los pases de gasto por centro de costo. · Tablas: nom_asiento, nom_documento, con_configcuentasRedondeo, nom_asientostmp, nom_asiento_gasto, nom_config_cuentasFluctuacion
+- **dbo.nom_build_asientos_structure_mx** (procedure) — Variante de consolidación de asientos para documentos en moneda extranjera (conserva tasa anexa e importe en CUC). · Tablas: nom_asiento, nom_documento, nom_config_cuentasFluctuacion, nom_asientostmp, nom_asiento_gasto
+- **dbo.nom_build_asientos_structure_uf** (procedure) — Variante de consolidación de asientos para la unificación monetaria (usa la cuenta de nóminas de gen_cfgunificamoneda). · Tablas: nom_asiento, nom_documento, gen_cfgunificamoneda, nom_asientostmp, nom_asiento_gasto
+- **dbo.nom_calculo_vacaciones** (procedure) — Aplica la fórmula de vacaciones: calcula tiempo, importe a acumular y a liquidar según el modo (no acumula / acumula / acumula y liquida) y los topes.
+- **dbo.nom_candeactivate_ptrab** (procedure) — Verifica si un puesto de trabajo puede desactivarse; falla si tiene trabajadores activos asignados. · Tablas: nom_trabajadores, gen_trabajador
+- **dbo.nom_cerrar_periodo** (procedure) — Marca el subsistema Nómina como procesado en Contabilidad (cierre del período contable para nómina). · Tablas: gen_subsistema, con_subsistema
+- **dbo.nom_cfg_mision** (procedure) — Configura por unidad la moneda, tasa y concepto de pago para la recepción de operaciones entre dependencias (misiones). · Tablas: crs_mision, nom_config_recepcion
+- **dbo.nom_change_nromov** (procedure) — Renumeral un movimiento de personal si el número no existe ya en ese año. · Tablas: nom_movimientos
+- **dbo.nom_change_retstate** (procedure) — Activa o desactiva una retención para una unidad. · Tablas: nom_retenciones_unidad
+- **dbo.nom_check_bank_retencion** (procedure) — Verifica que una retención no tenga movimientos en documentos de la unidad (bloquea cambios si ya se usó). · Tablas: nom_documento_detalle_pago, nom_documento, nom_documento_detalle_retencion
+- **dbo.nom_check_cta_controlada** (procedure) — Verifica que una cuenta no esté controlada por otro subsistema distinto de Nómina. · Tablas: gen_subsistema, con_subsistemacta
+- **dbo.nom_check_cta_terminal** (procedure) — Verifica que la cuenta seleccionada sea terminal (sin apertura subordinada) en la unidad. · Tablas: con_apertura, con_aperturasubordinada
+- **dbo.nom_check_cuentascontroladas** (procedure) — Registra como cuentas controladas de Nómina las cuentas de vacaciones configuradas en los conceptos de pago. · Tablas: gen_subsistema, nom_configuracion_unidad, nom_concepto_vacaciones, nom_conceptos_pago, CuentasControladas, con_subsistemacta
+- **dbo.nom_check_ejec_gastos** (procedure) — Simula la contabilización del documento y detecta combinaciones cuenta-centro-subelemento que excederían el presupuesto planificado. · Tablas: nom_AsientosTmp, con_periodo, nom_documento, nom_configuracion_unidad, nom_conceptos_pago, nom_operaciones
+- **dbo.nom_check_fg_mx** (procedure) — Indica si una retención ya fue liquidada vía finanzas (obligación de aporte) para un trabajador y moneda. · Tablas: nom_documento_fin_documentos, nom_documento, nom_documento_detalle_pago, nom_documento_detalle_retencion, nom_trabajadores, gen_trabajador
+- **dbo.nom_check_personalizacion** (procedure) — Crea automáticamente las tarjetas bancarias faltantes por moneda para trabajadores con pagos en documentos confirmados. · Tablas: nom_configuracion_unidad, nom_documento_detalle_pago, nom_documento, gen_trabajador, nom_trabajador_tarjeta
+- **dbo.nom_check_trab_repetidos** (procedure) — Detecta trabajadores duplicados (mismo trabajador, concepto, centro y puesto) dentro del período de pago activo. · Tablas: nom_documento, nom_configuracion_unidad, nom_documento_detalle_pago
+- **dbo.nom_checkcodes** (procedure) — Valida la consecutividad del código del documento respecto al anterior del mismo tipo en el año (tipos 1, 2, 3, 5, 6). · Tablas: nom_documento, nom_configuracion_unidad
+- **dbo.nom_checkcodesadjust** (procedure) — Valida la consecutividad del código para documentos de ajuste de recepción (tipos 10, 11, 13). · Tablas: nom_documento, nom_configuracion_unidad
+- **dbo.nom_checksobrejecucion** (procedure) — Bloquea la confirmación del documento si la simulación de gastos detecta sobre-ejecución presupuestaria.
+- **dbo.nom_checkunterminatedoperations** (procedure) — Valida la integridad del documento: los totales de la línea deben coincidir con el resumen de bonificaciones, CA, vacaciones e impuestos. · Tablas: nom_documento, nom_documento_detalle_pago, nom_resume_bonificaciones, gen_trabajador, nom_resume_canormales, nom_resume_vacaciones
+- **dbo.nom_cnv_Import_trabajadores** (procedure) — Importa trabajadores desde las tablas del conversor (sistema anterior) con sus retenciones programadas y tarjetas. · Tablas: nom_cnv_cod_tra, nom_cnv_progretencion, nom_configuracion_unidad, SinwTrab_cursor, gen_trabajador, nom_trabajadores
+- **dbo.nom_cnv_del_Importtrab** (procedure) — Elimina de la unidad los datos importados por el conversor (retenciones, vacaciones y fichas de nómina de trabajadores). · Tablas: nom_trabajador_retencion, nom_trabajadores, gen_area, nom_documento_detalle_subvacaciones
+- **dbo.nom_cnv_getctacentro** (procedure) — Resuelve los ids de cuenta y centro de costo de Versat a partir de sus claves. · Tablas: con_cuenta, cos_centro
+- **dbo.nom_cnv_proponerareas** (procedure) — Propone el área de Versat correspondiente a cada código de área del sistema anterior. · Tablas: nom_cnv_cod_area, GETAREASINW_CURSOR, gen_area
+- **dbo.nom_cnv_proponerctas** (procedure) — Propone la cuenta y centro de costo de Versat para cada cuenta del sistema anterior (separa clave de cuenta y de centro). · Tablas: con_clasificador, gen_mascara, nom_cnv_ctagasto, GETCTASINW_CURSOR
+- **dbo.nom_cnv_trabret** (view) — Cruza las retenciones del conversor con las de Versat para la migración de datos. · Tablas: nom_cnv_mae_ret, nom_cnv_cod_ret, nom_retenciones, nom_retenciones_unidad
+- **dbo.nom_colab_A_activar30p** (procedure) — Lista los colaboradores pendientes de activar (movimiento tipo 4) para el envío al banco, excluyendo los ya activados. · Tablas: nom_Trab_acciones, gen_trabajador, nom_trabajadores, gen_area, nom_tipo_actividad, nom_trabajador_tarjeta
+- **dbo.nom_colab_A_aperturar** (procedure) — Lista los colaboradores pendientes de apertura de cuenta (movimiento tipo 1) con datos del trabajador y suplementarios. · Tablas: nom_colab_suplementarios, nom_Trab_acciones, gen_trabajador, nom_trabajadores, gen_area, nom_tipo_actividad
+- **dbo.nom_colab_A_cancelar30p** (procedure) — Detecta colaboradores con baja por indisciplina de más de 120 días para cancelarles la activación bancaria. · Tablas: nom_motivosmov, nom_trabajadores, nom_trab_baja, gen_trabajador, nom_tipo_actividad, gen_area
+- **dbo.nom_colab_A_modificar** (procedure) — Lista los colaboradores con modificaciones pendientes (movimiento tipo 2) para el envío al banco, con datos de suplementarios. · Tablas: nom_colab_suplementarios, nom_Trab_acciones, gen_trabajador, nom_trabajadores, gen_area, nom_tipo_actividad
+- **dbo.nom_colab_Bajas** (procedure) — Reporta las bajas de colaboradores en un rango de fechas con motivo y actividad. · Tablas: nom_trabajadores, nom_trab_baja, gen_trabajador, nom_motivosmov, nom_tipo_actividad
+- **dbo.nom_colab_DesertoresNoAjust** (procedure) — Detecta desertores (baja por motivos 7/8) con pagos a cobrar en cero no ajustados en documentos de misión. · Tablas: nom_trab_baja, nom_documento_detalle_pago, gen_trabajador, nom_trabajadores, nom_tipo_actividad, gen_area
+- **dbo.nom_colab_apertura_rechazada** (procedure) — Lista las aperturas de cuenta rechazadas por el banco (acción 4 del movimiento tipo 1). · Tablas: nom_colab_suplementarios, nom_Trab_acciones, gen_trabajador, nom_trabajadores, gen_area, nom_tipo_actividad
+- **dbo.nom_colab_historia** (procedure) — Muestra el historial de movimientos enviados al banco de un colaborador, ordenado por número de envío. · Tablas: nom_tipo_movimiento, gen_trabajador, nom_trab_acciones_historico
+- **dbo.nom_colab_indisciplinas_Pendientes** (procedure) — Lista indisciplinas (tipo 8) con más de 120 días pendientes de procesar. · Tablas: nom_trabajadores, nom_trab_baja, gen_trabajador, nom_motivosmov, nom_tipo_actividad
+- **dbo.nom_colab_pendienteRespuest_cancelar30p** (procedure) — Genera el fichero de cancelaciones pendientes de respuesta del banco con códigos de cancelación por tipo de movimiento. · Tablas: nom_Trab_acciones, gen_trabajador, nom_trabajadores, gen_area, nom_tipo_actividad, nom_tipo_movimiento
+- **dbo.nom_colab_pendiente_Respuesta_activ** (procedure) — Lista las activaciones pendientes de respuesta del banco (movimiento tipo 4, acción 2). · Tablas: nom_Trab_acciones, gen_trabajador, nom_trabajadores, gen_area, nom_tipo_actividad, nom_trabajador_tarjeta
+- **dbo.nom_colab_pendiente_Respuesta_apertura** (procedure) — Lista las aperturas pendientes de respuesta del banco (movimiento tipo 1, acción 2). · Tablas: nom_colab_suplementarios, nom_Trab_acciones, gen_trabajador, nom_trabajadores, gen_area, nom_tipo_actividad
+- **dbo.nom_colab_pendiente_Respuesta_modif** (procedure) — Lista las modificaciones pendientes de respuesta del banco (movimiento tipo 2, acción 2). · Tablas: nom_colab_suplementarios, nom_Trab_acciones, gen_trabajador, nom_trabajadores, gen_area, nom_tipo_actividad
+- **dbo.nom_contabilizar_imp_emp** (procedure) — Genera los asientos primarios de los impuestos empresariales (aportes) de un documento en un rango de fechas. · Tablas: nom_AsientosTmp, nom_documento, nom_configuracion_unidad, nom_conceptos_pago, nom_operaciones, nom_valor_acumulado
+- **dbo.nom_cta_anal_unidad** (procedure) — Resuelve la cuenta analizada por unidad/misión para contabilizar operaciones entre dependencias. · Tablas: nom_documento, nom_documento_anexo, con_apertura, con_aperturasubordinada, gen_unidadcontable, con_cuenta
+- **dbo.nom_cta_analtrab** (procedure) — Resuelve la cuenta analizada por trabajador para el crédito de una retención; la crea si no existe. · Tablas: con_apertura, con_aperturasubordinada, con_cuenta, con_cuentaanal, con_elementotrabajador
+- **dbo.nom_cta_insertanaltrab** (procedure) — Crea la cuenta analizada por trabajador (clave + código del trabajador) y su vínculo en con_cuentaanal. · Tablas: con_cuenta, gen_trabajador, con_cuentaanal, con_elementotrabajador, con_apertura, gen_mascara
+- **dbo.nom_deactivate_trabajador** (procedure) — Desactiva un trabajador (activo=0) y limpia su número de orden de impresión. · Tablas: gen_trabajador, nom_trabajadores
+- **dbo.nom_del_AdjustDetail** (procedure) — Elimina las líneas de ajuste de pago vinculadas a una línea ajustada en un documento. · Tablas: nom_documento_detalle_pago
+- **dbo.nom_del_AdjustRetDetail** (procedure) — Elimina un ajuste de retención por su línea de ajuste/descarga. · Tablas: nom_documento_ajuste_retenciones
+- **dbo.nom_del_AdjustVacDetail** (procedure) — Elimina un ajuste de vacaciones de un trabajador en un documento. · Tablas: nom_documento_ajustevacaciones
+- **dbo.nom_del_PrgRetenciones** (procedure) — Elimina un programa de retenciones. · Tablas: nom_prgretenciones
+- **dbo.nom_del_Trab_acciones** (trigger) — Registra en el histórico o en borradas las acciones de colaboradores eliminadas, con usuario y equipo. · Tablas: nom_trab_acciones_historico, nom_trabajadores, gen_area, nom_configuracion_unidad, nom_trab_acciones_borradas, nom_Trab_acciones
+- **dbo.nom_del_bonificacion** (procedure) — Elimina una bonificación del catálogo. · Tablas: nom_bonificaciones
+- **dbo.nom_del_canormal** (procedure) — Elimina una condición anormal del catálogo. · Tablas: nom_canormales
+- **dbo.nom_del_categoriaocp** (procedure) — Elimina una categoría ocupacional (OCP). · Tablas: nom_categoria_ocp
+- **dbo.nom_del_conceptoajuste** (procedure) — Elimina un concepto de ajuste de vacaciones. · Tablas: nom_concepto_ajustevacaciones
+- **dbo.nom_del_conceptospago** (procedure) — Elimina un concepto de pago y refresca las cuentas controladas de la unidad. · Tablas: nom_conceptos_pago
+- **dbo.nom_del_descargadetail** (procedure) — Elimina una línea de descarga de retenciones. · Tablas: nom_documento_descarga_retenciones
+- **dbo.nom_del_descargadoc** (procedure) — Elimina un documento de descarga si no está confirmado. · Tablas: nom_documento
+- **dbo.nom_del_descuentos** (procedure) — Elimina un descuento del catálogo. · Tablas: nom_descuentos
+- **dbo.nom_del_docajuste** (procedure) — Elimina un documento de ajuste si no está confirmado. · Tablas: nom_documento
+- **dbo.nom_del_impempresarial** (procedure) — Elimina un impuesto empresarial del catálogo. · Tablas: nom_impuestos_empresariales
+- **dbo.nom_del_impsalarial** (procedure) — Elimina un impuesto salarial del catálogo. · Tablas: nom_impuestos_salariales
+- **dbo.nom_del_lineaprenominadetail** (procedure) — Elimina una línea del detalle de pago de una pre-nómina. · Tablas: nom_documento_detalle_pago
+- **dbo.nom_del_nominadoc** (procedure) — Elimina un documento de nómina en edición, bloqueando si sus líneas alimentan vacaciones posteriores o base imponible de impuestos. · Tablas: nom_documento, nom_documento_detalle_pago, nom_conceptos_pago, nom_documento_subdetalle_impsalarial
+- **dbo.nom_del_pagodetail** (procedure) — Elimina una línea de pago si no alimenta vacaciones posteriores ni base imponible de impuestos. · Tablas: nom_documento_detalle_pago, nom_documento, nom_conceptos_pago, nom_documento_subdetalle_impsalarial
+- **dbo.nom_del_penalizaciones** (procedure) — Elimina una penalización del catálogo. · Tablas: nom_penalizaciones
+- **dbo.nom_del_periodospago** (procedure) — Elimina un período de pago. · Tablas: nom_periodopago
+- **dbo.nom_del_prenominadoc** (procedure) — Elimina un documento de pre-nómina. · Tablas: nom_documento
+- **dbo.nom_del_puestostrab** (procedure) — Elimina un puesto de trabajo. · Tablas: nom_puestos_trb
+- **dbo.nom_del_retencion** (procedure) — Elimina una retención del catálogo y refresca las cuentas controladas. · Tablas: nom_retenciones_unidad, nom_retenciones
+- **dbo.nom_del_tipoactividad** (procedure) — Elimina un tipo de actividad. · Tablas: nom_tipo_actividad
+- **dbo.nom_deleteHistoriaDoc** (trigger) — Al borrar líneas de pago ajustadas, limpia su historia y devuelve a edición el documento ajustado si ya no tiene ajustes. · Tablas: nom_historia, nom_documento_detalle_pago, crdocs_ajustados, nom_documento
+- **dbo.nom_delete_mov** (procedure) — Elimina un movimiento de personal; si era un alta, elimina también la ficha general del trabajador. · Tablas: nom_movimientos
+- **dbo.nom_deleteimpsalfromdoc** (procedure) — Elimina los impuestos salariales de una línea de pago y recalcula su total de impuestos. · Tablas: nom_documento_detalle_impsalarial, nom_documento_subdetalle_impsalarial, nom_documento_ImpSalariales, nom_documento_detalle_pago
+- **dbo.nom_deleteretencionesfromdoc** (procedure) — Elimina todas las retenciones de un documento y pone en cero sus totales por línea. · Tablas: nom_documento_detalle_retencion, nom_documento_detalle_pago
+- **dbo.nom_doc_detallepago_vw** (view) — Vista central del detalle de pago: calcula horas, devengado y pagado por línea y enriquece con trabajador, puesto, cuentas y concepto. · Tablas: nom_documento, nom_documento_detalle_pago, nom_trabajadores, nom_conceptos_pago, con_cuenta, nom_base_tiempo
+- **dbo.nom_doc_typescounter** (procedure) — Cuenta documentos por tipo y estado (edición/confirmado) en un rango de fechas. · Tablas: nom_documento, nom_tipo_documento
+- **dbo.nom_docs_ajuste_ret** (view) — Lista los documentos que tienen ajustes de retenciones. · Tablas: nom_documento, nom_documento_ajuste_retenciones
+- **dbo.nom_docs_descarga_ret** (view) — Lista los documentos que tienen descargas de retenciones. · Tablas: nom_documento, nom_documento_descarga_retenciones
+- **dbo.nom_documento_Bonificaciones** (view) — Calcula el importe de cada bonificación aplicada según su base de valor (importe, porciento, proporcional o con tope). · Tablas: nom_documento_detalle_bonificacion, nom_bonificaciones, nom_base_valor, nom_documento_detalle_pago, nom_trabajadores, nom_documento
+- **dbo.nom_documento_CAnormales** (view) — Calcula el importe de cada condición anormal (cantidad × tarifa) por línea de pago. · Tablas: nom_documento_detalle_canormales, nom_canormales, nom_documento_detalle_pago, nom_trabajadores, nom_documento
+- **dbo.nom_documento_ImpEmpresariales** (view) — Calcula el importe de cada impuesto empresarial por línea según su destino (devengado, acumulado o combinación). · Tablas: nom_documento_detalle_impempresarial, nom_documento_detalle_pago, nom_destinoimpuesto, nom_impuestos_empresariales, nom_impuestos_empresariales_unidad, nom_conceptos_pago
+- **dbo.nom_documento_ImpSalariales** (view) — Calcula por línea la base imponible y el impuesto salarial a descontar según el tipo de base (1 o 2) y tipo de cálculo. · Tablas: nom_documento_detalle_impsalarial, nom_documento_subdetalle_impsalarial, nom_documento_detalle_pago, nom_impuestos_salariales, nom_documento, con_cuenta
+- **dbo.nom_documento_Retenciones** (view) — Muestra las retenciones aplicadas por línea de pago con cuenta, descripción e importes en moneda original y contable. · Tablas: nom_documento_detalle_retencion, nom_retenciones, con_cuenta, nom_documento_detalle_pago, nom_documento
+- **dbo.nom_documento_descuentos** (view) — Calcula el importe de cada descuento aplicado (cantidad × tarifa × porciento / 100). · Tablas: nom_documento_detalle_descuentos, nom_documento_detalle_pago, nom_documento, nom_descuentos
+- **dbo.nom_documento_detalle_rango_ImpSalariales** (view) — Suma por línea e impuesto los importes del cálculo por rangos de impuestos salariales. · Tablas: nom_documento_subdetalle_rangos_impsalarial
+- **dbo.nom_documento_penalizacion** (view) — Calcula el importe de cada penalización aplicada (valor × valor aplicado / 100). · Tablas: nom_penalizaciones, nom_documento_detalle_penalizacion, nom_base_valor, nom_documento_detalle_pago, nom_documento, nom_aplicapen
+- **dbo.nom_dup_nominadoc** (procedure) — Duplica un documento de nómina completo (cabecera, líneas y todos sus detalles) en un documento nuevo. · Tablas: nom_documento_detalle_pago, nom_configuracion_unidad, nom_documento, detalleidlineadocumento_cursor, nom_documento_detalle_bonificacion, nom_documento_detalle_canormales
+- **dbo.nom_eliminar_asientos_aporte** (procedure) — Al contabilizar un ajuste (tipo 2), elimina los asientos de aporte generados previamente e indica si había aportes salariales/empresariales. · Tablas: nom_config_actividad_especial, nom_documento, gen_moneda, nom_documento_detalle_pago, nom_documento_fin_documentos, fin_documento
+- **dbo.nom_estadooperaciones** (procedure) — Concilia saldos por cuenta entre Nómina y Contabilidad para detectar diferencias. · Tablas: nom_documento_detalle_subvacaciones, nom_documento_detalle_retencion, crs_saldos, gen_area, nom_trabajadores, nom_documento
+- **dbo.nom_exp_nominas_resumen** (procedure) — Exporta el resumen de nóminas de la unidad a una fecha, con impuestos especiales y conversión de moneda. · Tablas: nom_config_actividad_especial, nom_documento, nom_documento_detalle_pago, nom_conceptos_pago, gen_trabajador, nom_puestos_trb
+- **dbo.nom_filter_docs** (procedure) — Lista documentos de nómina con filtro y orden dinámicos (código tratado como texto o número). · Tablas: nom_documento, nom_periodopago, nom_estados, nom_tipo_actividad, gen_moneda, gen_tasacambio
+- **dbo.nom_fix_cmpstate** (procedure) — Marca como contabilizados (estado 3) los comprobantes de Contabilidad generados desde un documento de nómina. · Tablas: nom_asiento, nom_documento, con_pase, con_comprobante, con_comprobanteoperacion
+- **dbo.nom_fixcontab** (procedure) — Fija en 31 la cantidad de comprobantes de contabilización del subsistema Nómina en la unidad (utilidad de reparación). · Tablas: gen_subsistema, con_contabilizacion
+- **dbo.nom_generar_asientos** (procedure) — Genera la contabilización de un documento de nómina: arma los asientos primarios (débitos por concepto, créditos de pago/vacaciones/retenciones/impuestos) y los consolida en nom_asiento. · Tablas: nom_AsientosTmp, nom_documento, nom_configuracion_unidad, nom_conceptos_pago, nom_operaciones, nom_valor_acumulado
+- **dbo.nom_generar_asientos_descargas** (procedure) — Genera los asientos contables de un documento de descarga de retenciones. · Tablas: nom_documento, nom_AsientosTmp, nom_configuracion_unidad, nom_documento_descarga_retenciones, nom_documento_detalle_retencion
+- **dbo.nom_generar_asientos_doc_ret** (procedure) — Genera los asientos contables de un documento de retenciones. · Tablas: nom_AsientosTmp, nom_documento_ajuste_retenciones, nom_documento_detalle_retencion, nom_documento, AjustesRet
+- **dbo.nom_generar_asientos_doc_vac** (procedure) — Genera los asientos contables de un documento de vacaciones. · Tablas: nom_AsientosTmp, nom_documento_ajustevacaciones, nom_concepto_ajustevacaciones, AjustesVac
+- **dbo.nom_generar_asientos_mx** (procedure) — Variante de contabilización para documentos en moneda extranjera (maneja tasa anexa e importes en CUC). · Tablas: nom_AsientosTmp, nom_documento, nom_config_actividad_especial, nom_conceptos_pago, nom_operaciones, nom_valor_acumulado
+- **dbo.nom_generar_asientos_uf** (procedure) — Variante de contabilización para la unificación monetaria (usa la cuenta de nóminas configurada). · Tablas: nom_AsientosTmp, nom_documento, nom_conceptos_pago, nom_operaciones, nom_valor_acumulado, nom_base_tiempo
+- **dbo.nom_generar_newnominadoc** (procedure) — Crea una nómina nueva copiando las líneas de otro documento (excluye pagos de vacaciones, operación 2). · Tablas: nom_doc_detallepago_vw, nom_configuracion_unidad, gen_tasacambio, nom_documento, detalleidlineadocumento_cursor, nom_documento_detalle_pago
+- **dbo.nom_generar_nominadoc** (procedure) — Convierte una pre-nómina en nómina definitiva copiando todas sus líneas y detalles al documento destino. · Tablas: nom_documento_detalle_pago, nom_documento, nom_configuracion_unidad, detalleidlineadocumento_cursor, nom_documento_detalle_bonificacion, nom_documento_detalle_canormales
+- **dbo.nom_generar_prenominadoc** (procedure) — Genera una pre-nómina (tipo 4) copiando las líneas de un documento origen (excluye pagos de vacaciones). · Tablas: nom_doc_detallepago_vw, nom_documento, nom_configuracion_unidad, gen_tasacambio, detalleidlineadocumento_cursor, nom_documento_detalle_pago
+- **dbo.nom_getRetencionesxDesc** (procedure) — Calcula por retención lo ya descontado y lo pendiente de descontar en un período para los trabajadores del filtro. · Tablas: nom_documento, nom_documento_detalle_pago, nom_documento_detalle_retencion, nom_trabajadores, gen_trabajador, gen_area
+- **dbo.nom_getSubMListRet** (procedure) — Lista las retenciones asignadas a un trabajador. · Tablas: nom_retenciones, nom_trabajador_retencion
+- **dbo.nom_get_AdjustDetail** (procedure) — Lista las líneas de pago ajustadas (origen de ajustes) con filtro dinámico. · Tablas: con_cuentanat, con_cuenta, nom_tipo_actividad, nom_documento_detalle_pago, nom_trabajadores, nom_conceptos_pago
+- **dbo.nom_get_AdjustDetailLines** (procedure) — Muestra el detalle calculado (horas, devengado, pagado) de las líneas de un ajuste de pago. · Tablas: nom_base_tiempo, nom_operaciones, nom_documento_detalle_pago, nom_trabajadores, nom_conceptos_pago, con_cuenta
+- **dbo.nom_get_AdjustDetailLines_mx** (procedure) — Variante en moneda extranjera del detalle de líneas de ajuste de pago. · Tablas: cos_centro, nom_tipo_actividad, nom_documento_detalle_pago, nom_trabajadores, nom_conceptos_pago, nom_base_tiempo
+- **dbo.nom_get_AdjustRetDetail** (procedure) — Lista los ajustes de retenciones con filtro dinámico. · Tablas: nom_documento_detalle_retencion, gen_trabajador, nom_retenciones, nom_documento_ajuste_retenciones
+- **dbo.nom_get_AdjustRetDetailLines** (procedure) — Muestra el detalle de las líneas de un ajuste de retención con cuentas y contrapartidas. · Tablas: con_cuentanat, nom_documento, nom_documento_ajuste_retenciones, nom_documento_detalle_retencion, nom_retenciones, con_cuenta
+- **dbo.nom_get_AdjustVacDetail** (procedure) — Lista los ajustes de vacaciones con filtro dinámico. · Tablas: nom_documento_ajustevacaciones, gen_trabajador, nom_concepto_ajustevacaciones
+- **dbo.nom_get_AdjustVacDetailLines** (procedure) — Muestra el detalle de las líneas de un ajuste de vacaciones con cuentas y centros. · Tablas: nom_documento_ajustevacaciones, gen_trabajador, nom_concepto_ajustevacaciones, nom_documento, con_cuentanat, con_cuenta
+- **dbo.nom_get_DocsAjustes** (procedure) — Lista los documentos de ajuste de nómina (tipo 2) de la unidad y período. · Tablas: nom_documento, nom_periodopago
+- **dbo.nom_get_FechaprocIsSync** (procedure) — Valida que la fecha de procesamiento sea posterior al inicio del período de pago activo. · Tablas: nom_configuracion_unidad, nom_periodopago
+- **dbo.nom_get_Oblig_adeudos** (procedure) — Determina las obligaciones de adeudo a generar en Finanzas desde un documento (tres fuentes posibles). · Tablas: nom_documento, nom_doc_detallepago_vw, nom_documento_ImpEmpresariales
+- **dbo.nom_get_PagoDistrib** (procedure) — Distribuye el importe pagado por área y trabajador de un documento (para el pago en efectivo/cajero). · Tablas: nom_documento_detalle_pago, gen_area, gen_trabajador
+- **dbo.nom_get_PreChequeDetail** (procedure) — Detalle de pre-cheque: líneas pendientes de pago por documento de carga con importes y pendientes. · Tablas: nom_documento_detalle_carga, gen_unidadcontable, nom_trabajadores, gen_trabajador, nom_cod_tipid, nom_documento
+- **dbo.nom_get_PreChequeDetail_Ucm** (procedure) — Variante UCM del detalle de pre-cheque por documento de carga. · Tablas: nom_documento_detalle_carga, nom_trabajadores, gen_trabajador, nom_cod_tipid, nom_documento
+- **dbo.nom_get_PrgRetenciones** (procedure) — Lista los programas de retenciones con filtro dinámico. · Tablas: nom_prgretenciones
+- **dbo.nom_get_RepBon** (procedure) — Reporte de bonificaciones aplicadas (detallado o agrupado según tipo). · Tablas: nom_documento, nom_documento_detalle_pago, nom_documento_detalle_bonificacion, gen_trabajador, gen_area, nom_bonificaciones
+- **dbo.nom_get_RepCAnorm** (procedure) — Reporte de condiciones anormales aplicadas. · Tablas: nom_documento, nom_documento_detalle_pago, nom_documento_detalle_canormales, gen_area, gen_trabajador, nom_canormales
+- **dbo.nom_get_RepCategoria** (procedure) — Reporte de importes y cantidad de trabajadores por categoría ocupacional. · Tablas: nom_documento_detalle_pago, nom_puestos_trb, nom_documento, nom_tipo_actividad
+- **dbo.nom_get_RepConcepto** (procedure) — Reporte de pagos por concepto de pago y trabajador. · Tablas: nom_documento, nom_documento_detalle_pago, nom_conceptos_pago, gen_trabajador, gen_area
+- **dbo.nom_get_RepImpEmp** (procedure) — Reporte de impuestos empresariales aplicados. · Tablas: nom_documento, nom_documento_detalle_pago, nom_documento_detalle_impempresarial, gen_area, gen_trabajador, nom_impuestos_empresariales
+- **dbo.nom_get_RepImpSal** (procedure) — Reporte de impuestos salariales calculados y descontados por trabajador. · Tablas: nom_documento_detalle_impsalarial, nom_impuestos_salariales, con_cuenta, nom_documento_detalle_pago, nom_documento, gen_area
+- **dbo.nom_get_RepImpSalNTipo** (procedure) — Reporte de impuestos salariales con desglose por tipo de cálculo. · Tablas: nom_documento_subdetalle_rangos_impsalarial, nom_documento_detalle_impsalarial, nom_documento_detalle_pago, nom_documento, gen_trabajador, gen_area
+- **dbo.nom_get_RepNominas** (procedure) — Reporte resumen de nóminas por documento y concepto. · Tablas: nom_doc_detallepago_vw, nom_documento, nom_conceptos_pago
+- **dbo.nom_get_RepParcialImpSal** (procedure) — Reporte parcial de impuestos salariales en un rango de fechas por área y trabajador. · Tablas: nom_documento_detalle_impsalarial, nom_documento_subdetalle_impsalarial, nom_documento_detalle_pago, nom_documento, gen_trabajador, nom_impuestos_salariales
+- **dbo.nom_get_RepPendignImpSal** (procedure) — Reporte de impuestos salariales pendientes de descontar (mínimo configurable por rango). · Tablas: nom_configuracion_unidad, nom_config_rango_impuestos, nom_impuestos_salariales, nom_config_conceptos_impuestos, nom_documento, nom_documento_detalle_pago
+- **dbo.nom_get_RepRetDesc** (procedure) — Reporte de retenciones descontadas por trabajador. · Tablas: nom_documento, nom_documento_detalle_pago, nom_documento_detalle_retencion, gen_area, gen_trabajador, nom_retenciones
+- **dbo.nom_get_RepSubMVac** (procedure) — Reporte del submayor de vacaciones (tiempo e importe acumulados por trabajador). · Tablas: nom_documento, nom_documento_detalle_pago, nom_trabajadores, gen_trabajador, nom_documento_detalle_subvacaciones, gen_area
+- **dbo.nom_get_RepTiempoTrabajado** (procedure) — Reporte de días trabajados por trabajador en el período activo. · Tablas: nom_configuracion_unidad, nom_documento_detalle_pago, nom_trabajadores, gen_area, gen_trabajador, nom_documento
+- **dbo.nom_get_RepTrabxConcepto** (procedure) — Reporte de trabajadores por concepto con días, horas y categoría ocupacional. · Tablas: nom_documento, nom_periodopago, nom_documento_detalle_pago, nom_conceptos_pago, gen_trabajador, gen_area
+- **dbo.nom_get_SubMRetConSaldoInicial** (procedure) — Submayor de retenciones de un trabajador con saldo inicial y movimientos en el rango. · Tablas: nom_documento, nom_documento_detalle_pago, nom_periodopago, nom_conceptos_pago, nom_documento_detalle_retencion, nom_tipo_entrada
+- **dbo.nom_get_SubMRetSinSaldoInicial** (procedure) — Submayor de retenciones de un trabajador sin saldo inicial (solo movimientos y total descontado). · Tablas: nom_documento_detalle_retencion, nom_documento, nom_documento_detalle_pago, nom_periodopago, nom_conceptos_pago, nom_tipo_entrada
+- **dbo.nom_get_SubMVac** (procedure) — Submayor de vacaciones de un trabajador con acumulados de tiempo e importe en el rango. · Tablas: nom_documento, nom_documento_detalle_pago, nom_documento_detalle_subvacaciones, nom_tipo_entrada, con_cuenta, nom_documento_ajustevacaciones
+- **dbo.nom_get_SubMVac_CargaInicial** (procedure) — Lista las cargas iniciales de vacaciones por trabajador con filtro dinámico. · Tablas: nom_documento_detalle_subvacaciones, con_cuenta, con_cuentanat, cos_centro, nom_trabajadores, gen_area
+- **dbo.nom_get_TrabajadorDescuentos** (procedure) — Lista los descuentos asignados a trabajadores con tarifa parametrizable. · Tablas: nom_descuentos, nom_trabajador_descuentos
+- **dbo.nom_get_TrabajadorImpSalarial** (procedure) — Lista los impuestos salariales asignados a trabajadores. · Tablas: nom_trabajador_impsalarial, nom_impuestos_salariales, con_cuenta, con_cuentadescrip
+- **dbo.nom_get_acred_colaborador** (procedure) — Muestra las operaciones de acreditación bancaria de un colaborador por moneda. · Tablas: nom_documento, nom_documento_detalle_carga, nom_trabajadores, gen_area, gen_trabajador, nom_dt_carga
+- **dbo.nom_get_acred_pendientes** (procedure) — Lista las acreditaciones pendientes de pago por moneda y unidad. · Tablas: nom_puestos_trb, nom_documento_detalle_pago, nom_documento, gen_trabajador, nom_trabajadores, gen_area
+- **dbo.nom_get_attach_state** (procedure) — Indica qué componentes (bonificación, CA, penalización, descuento, impuesto, retención) tiene asociados una línea de pago. · Tablas: nom_documento_detalle_bonificacion, nom_documento_detalle_canormales, nom_documento_detalle_penalizacion, nom_documento_detalle_descuentos, nom_documento_detalle_impsalarial, nom_documento_detalle_retencion
+- **dbo.nom_get_bonificacion** (procedure) — Lista el catálogo de bonificaciones con subelemento de gasto, base y aplicación. · Tablas: nom_bonificaciones, cos_subelementogasto, cos_elementogasto, nom_base_valor, nom_aplicabon
+- **dbo.nom_get_canormal** (procedure) — Lista el catálogo de condiciones anormales con subelemento de gasto. · Tablas: nom_canormales, cos_subelementogasto, cos_elementogasto
+- **dbo.nom_get_cargo_info** (procedure) — Devuelve los datos salariales y de concepto de un puesto de trabajo. · Tablas: nom_puestos_trb, nom_conceptos_pago
+- **dbo.nom_get_categoriaocp** (procedure) — Lista las categorías ocupacionales (OCP) con filtro dinámico. · Tablas: nom_categoria_ocp
+- **dbo.nom_get_conceptocontrapartida** (view) — Vista de contrapartidas de Finanzas disponibles para los conceptos de nómina. · Tablas: fin_conceptocontrap, fin_concepto, fin_tipocontrapartida
+- **dbo.nom_get_conceptodocumento** (view) — Vista de conceptos de documentos de Finanzas para vincular con nómina. · Tablas: fin_regdocum, fin_conceptodocum, fin_concepto
+- **dbo.nom_get_conceptoimpemp** (view) — Lista los impuestos empresariales vinculados a cada concepto de pago. · Tablas: nom_impuestos_empresariales, nom_concepto_impemp
+- **dbo.nom_get_conceptospago** (procedure) — Lista los conceptos de pago con su configuración de débito, vacaciones, obligaciones e impuestos. · Tablas: nom_conceptos_pago, nom_operaciones, nom_valor_acumulado, nom_base_tiempo, nom_concepto_vacaciones, nom_concepto_eledebito
+- **dbo.nom_get_config_bon** (procedure) — Devuelve las bonificaciones configuradas para la actividad del trabajador (propuesta de cálculo). · Tablas: nom_config_actividad_bonificacion, nom_bonificaciones, nom_trabajador_bonificacion
+- **dbo.nom_get_config_imp** (procedure) — Devuelve los impuestos salariales configurados para la actividad del trabajador. · Tablas: nom_config_actividad_imp_salarial, nom_impuestos_salariales, nom_config_actividad_especial, nom_trabajador_impsalarial
+- **dbo.nom_get_config_imp_emp** (procedure) — Devuelve los impuestos empresariales configurados para la actividad del trabajador. · Tablas: nom_config_actividad_imp_empresarial, nom_impuestos_empresariales, nom_trabajador_impempresarial
+- **dbo.nom_get_config_ret** (procedure) — Devuelve las retenciones configuradas para la actividad del trabajador. · Tablas: nom_retenciones, nom_config_actividad_retencion, nom_trabajador_retencion, nom_trabajadorretencion_imp
+- **dbo.nom_get_conimpemp** (procedure) — Lista impuestos empresariales por concepto con destino y coeficientes de cálculo. · Tablas: nom_concepto_impemp, nom_destinoimpuesto, nom_impuestos_empresariales
+- **dbo.nom_get_descarga_detail** (procedure) — Lista el detalle de líneas de descarga de retenciones con filtro dinámico. · Tablas: nom_documento, nom_documento_descarga_retenciones, nom_documento_detalle_retencion, nom_trabajadores, gen_trabajador, gen_area
+- **dbo.nom_get_descarga_detail_rep** (procedure) — Detalle de descarga de retenciones de un documento para reporte. · Tablas: nom_documento, nom_documento_descarga_retenciones, nom_documento_detalle_retencion, nom_trabajadores, gen_trabajador, gen_area
+- **dbo.nom_get_descarga_doc_simplif** (procedure) — Lista documentos de descarga/retenciones en vista simplificada. · Tablas: nom_documento, nom_periodopago, nom_estados, gen_moneda, nom_tipo_actividad, FGDocCursor
+- **dbo.nom_get_descarga_recep** (procedure) — Lista documentos de recepción/descarga con filtro dinámico. · Tablas: nom_documento, nom_periodopago, nom_estados, gen_moneda
+- **dbo.nom_get_descarga_ret_doc** (procedure) — Lista documentos de descarga de retenciones con tipo de documento. · Tablas: nom_documento, nom_periodopago, nom_estados, gen_moneda
+- **dbo.nom_get_descuentos** (procedure) — Lista el catálogo de descuentos con filtro dinámico. · Tablas: nom_descuentos
+- **dbo.nom_get_detalladofg_mx** (procedure) — Detalle por trabajador de retenciones liquidadas vía finanzas en moneda extranjera. · Tablas: nom_documento_fin_documentos, nom_documento, nom_documento_detalle_pago, nom_documento_detalle_retencion, nom_trabajadores, gen_trabajador
+- **dbo.nom_get_detalle_acreditacion** (procedure) — Detalle de acreditación bancaria por documento de carga (cobrado, liquidado, pendiente). · Tablas: nom_documento, nom_doc_detallepago_vw, nom_dt_carga, detailcursor
+- **dbo.nom_get_detalle_historico** (procedure) — Detalle histórico de pagos de un trabajador en los últimos 12 meses (para incrementos salariales). · Tablas: nom_config_recepcion, nom_doc_detallepago_vw, nom_conceptos_pago, nom_documento_detalle_pago, nom_documento, nom_tipo_documento
+- **dbo.nom_get_detalle_impuesto** (procedure) — Muestra la base imponible y el cálculo de un impuesto salarial en una línea de pago. · Tablas: nom_documento_detalle_impsalarial, nom_documento_subdetalle_impsalarial, nom_documento_detalle_pago, nom_documento, nom_conceptos_pago, nom_tipo_documento
+- **dbo.nom_get_detalle_precheque** (procedure) — Detalle de pre-cheque por documento de carga (neto, liquidado, pendiente). · Tablas: nom_vw_precheque, nom_dt_carga
+- **dbo.nom_get_detalle_rangos_impuesto** (procedure) — Muestra el desglose por rangos del cálculo de un impuesto salarial en una línea. · Tablas: nom_documento_subdetalle_rangos_impsalarial
+- **dbo.nom_get_docajustes** (procedure) — Lista documentos de ajuste con filtro dinámico. · Tablas: nom_documento, nom_periodopago, nom_estados, nom_tipo_actividad, gen_moneda
+- **dbo.nom_get_docajustes_simplif** (procedure) — Lista documentos de ajuste en vista simplificada (código numérico). · Tablas: nom_documento, nom_periodopago, nom_estados, nom_tipo_actividad, gen_moneda
+- **dbo.nom_get_doccarga** (procedure) — Lista documentos de carga (tipo 8) con filtro dinámico. · Tablas: nom_documento, nom_periodopago, nom_estados, nom_tipo_actividad, gen_moneda
+- **dbo.nom_get_doccarga_Ucm** (procedure) — Variante UCM del listado de documentos de carga. · Tablas: nom_documento, nom_periodopago, nom_estados, nom_tipo_actividad, gen_moneda
+- **dbo.nom_get_docnominaUcm** (procedure) — Lista documentos de nómina para el esquema UCM (misiones). · Tablas: nom_documento, nom_periodopago, nom_estados, nom_tipo_actividad, gen_moneda
+- **dbo.nom_get_docnominaauto** (procedure) — Lista documentos de nómina con la misión/unidad de origen (generación automática). · Tablas: nom_documento, nom_periodopago, nom_estados, nom_documento_anexo, gen_unidadcontable, gen_moneda
+- **dbo.nom_get_docs** (procedure) — Listado genérico de documentos de nómina con filtro dinámico. · Tablas: nom_documento, nom_periodopago, nom_estados, nom_tipo_documento
+- **dbo.nom_get_fulltrabInfo** (procedure) — Ficha completa del trabajador: datos generales, puesto, salario, cuentas y componentes asignados. · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_get_historico_nomina** (procedure) — Histórico de pagos de nómina de un trabajador agrupado por documento o período. · Tablas: nom_categoria_ocp, nom_puestos_trb, nom_tipo_actividad, nom_documento_detalle_pago, nom_trabajadores, nom_conceptos_pago
+- **dbo.nom_get_historico_nomina_mx** (procedure) — Variante en moneda extranjera del histórico de pagos del trabajador. · Tablas: nom_categoria_ocp, nom_puestos_trb, nom_tipo_actividad, nom_documento_detalle_pago, nom_trabajadores, nom_conceptos_pago
+- **dbo.nom_get_impempresarial** (procedure) — Lista los impuestos empresariales configurados para la unidad con sus cuentas. · Tablas: nom_impuestos_empresariales, nom_impuestos_empresariales_unidad, con_cuenta, con_cuentadescrip, cos_subelementogasto
+- **dbo.nom_get_impsalarial** (procedure) — Lista el catálogo de impuestos salariales con cuenta y descripción. · Tablas: con_cuenta, nom_impuestos_salariales, con_cuentadescrip
+- **dbo.nom_get_intervalofecha** (procedure) — Calcula el primer y último día del mes de una fecha dada.
+- **dbo.nom_get_listado_fin_mision** (procedure) — Lista trabajadores con baja para fin de misión en un rango de fechas. · Tablas: nom_trabajadores, gen_trabajador, gen_area, nom_trab_baja, nom_motivosmov, nom_tipo_actividad
+- **dbo.nom_get_listado_unificacion** (procedure) — Lista trabajadores con pagos pendientes de unificar monetariamente por actividad y moneda. · Tablas: nom_vw_acreditacion, nom_trabajador_tarjeta
+- **dbo.nom_get_monedas_state** (procedure) — Lista las denominaciones de billetes/monedas activas para el desglose de efectivo. · Tablas: gen_monedas, nom_monedas_activa_unidad
+- **dbo.nom_get_nomConcepto** (procedure) — Lista los conceptos de pago usados en documentos de un período (opcionalmente solo confirmados). · Tablas: nom_documento, nom_documento_detalle_pago, nom_conceptos_pago
+- **dbo.nom_get_nomina_simplificada** (procedure) — Lista documentos de nómina en vista simplificada. · Tablas: nom_documento, nom_periodopago, nom_estados, gen_moneda, nom_tipo_actividad, nom_config_actividad_conceptopago
+- **dbo.nom_get_nominadetail** (procedure) — Detalle calculado de líneas de nómina (horas, devengado, pagado) con filtro dinámico. · Tablas: nom_categoria_ocp, nom_puestos_trb, nom_tipo_actividad, nom_documento_detalle_pago, nom_trabajadores, nom_conceptos_pago
+- **dbo.nom_get_nominadetail_forprint** (procedure) — Detalle de nómina formateado para impresión (nominilla). · Tablas: nom_categoria_ocp, nom_puestos_trb, nom_tipo_actividad, nom_documento_detalle_pago, nom_trabajadores, nom_conceptos_pago
+- **dbo.nom_get_nominadetail_mx** (procedure) — Detalle de nómina en moneda extranjera para un documento. · Tablas: nom_categoria_ocp, nom_puestos_trb, nom_tipo_actividad, nom_documento_detalle_pago, nom_trabajadores, nom_conceptos_pago
+- **dbo.nom_get_nominadetail_simplificado** (procedure) — Detalle de nómina en vista simplificada para un documento. · Tablas: cos_centro, nom_tipo_actividad, nom_documento_detalle_pago, nom_trabajadores, nom_conceptos_pago, nom_base_tiempo
+- **dbo.nom_get_nominadoc** (procedure) — Lista documentos de nómina (tipo 1) con filtro dinámico. · Tablas: nom_documento, nom_periodopago, nom_estados, nom_tipo_actividad, gen_moneda, gen_tasacambio
+- **dbo.nom_get_ocup_simplificado** (procedure) — Lista puestos de trabajo en vista simplificada. · Tablas: nom_puestos_trb, nom_categoria_ocp, nom_base_tiempo, nom_conceptos_pago
+- **dbo.nom_get_pagos_colaborador** (procedure) — Lista los pagos de un colaborador por moneda. · Tablas: nom_documento, nom_documento_detalle_carga, nom_dt_carga, nom_trabajadores, gen_trabajador, nom_documento_detalle_pago
+- **dbo.nom_get_penalizaciones** (procedure) — Lista el catálogo de penalizaciones con filtro dinámico. · Tablas: nom_penalizaciones
+- **dbo.nom_get_periodospago** (procedure) — Lista los períodos de pago con su programa de retenciones y marca el período activo. · Tablas: nom_periodopago, nom_prgretenciones, nom_configuracion_unidad
+- **dbo.nom_get_personalizacion** (procedure) — Lista trabajadores con pagos confirmados para personalizar (asignar) sus tarjetas bancarias. · Tablas: nom_configuracion_unidad, nom_documento_detalle_pago, nom_documento, gen_trabajador, nom_trabajador_tarjeta, nom_trabajadores
+- **dbo.nom_get_porciento_en_cuba** (procedure) — Calcula el porciento del impuesto especial aplicable en Cuba por trabajador y documento. · Tablas: nom_config_actividad_especial, nom_documento_detalle_impsalarial, nom_impuestos_salariales, con_cuenta, nom_documento_detalle_pago, nom_documento
+- **dbo.nom_get_porcientoxdocs** (procedure) — Detalla por documento el impuesto calculado en moneda original para un trabajador. · Tablas: nom_config_actividad_especial, nom_documento_detalle_impsalarial, nom_impuestos_salariales, con_cuenta, nom_documento_detalle_pago, nom_documento
+- **dbo.nom_get_prenominadoc** (procedure) — Lista documentos de pre-nómina (tipo 4) con filtro dinámico. · Tablas: nom_documento, nom_periodopago, nom_estados, gen_moneda, gen_tasacambio
+- **dbo.nom_get_programado_trabajadorretencion** (procedure) — Muestra lo programado vs descontado de una retención de un trabajador en un programa. · Tablas: nom_trabajador_retencion, nom_trabajadorretencion_imp, nom_trabajadores, gen_trabajador, nom_retenciones, gen_area
+- **dbo.nom_get_puestostrab** (procedure) — Lista los puestos de trabajo con salario, categoría y concepto. · Tablas: nom_puestos_trb, nom_categoria_ocp, nom_base_tiempo, nom_conceptos_pago
+- **dbo.nom_get_puestostrabCAnormal** (procedure) — Lista las condiciones anormales asociadas a puestos de trabajo. · Tablas: nom_puestostrb_canormales, nom_canormales
+- **dbo.nom_get_rep_Cajero** (procedure) — Reporte para el cajero: importes a pagar en efectivo por trabajador y moneda. · Tablas: nom_documento, nom_documento_detalle_pago, nom_trabajadores, gen_trabajador, gen_area, nom_cod_tipid
+- **dbo.nom_get_rep_SNC** (procedure) — Reporte del Sistema Nacional de Contabilidad (SNC) de la nómina por área o año-mes. · Tablas: nom_documento, nom_documento_detalle_pago, nom_conceptos_pago, gen_trabajador, gen_area
+- **dbo.nom_get_rep_Slip** (procedure) — Genera el comprobante de pago (slip/nominilla) por trabajador. · Tablas: nom_documento, nom_documento_detalle_pago, nom_conceptos_pago, gen_trabajador, gen_area, nom_trabajadores
+- **dbo.nom_get_rep_SlipApmpliado** (procedure) — Variante ampliada del comprobante de pago con doble filtro. · Tablas: nom_documento, nom_documento_detalle_pago, nom_conceptos_pago, gen_trabajador, gen_area, nom_trabajadores
+- **dbo.nom_get_resumen_asientos** (procedure) — Resume los asientos generados de un documento por cuenta, centro y subelemento, con totales debe/haber. · Tablas: nom_asiento, con_cuenta, con_cuentanat, nom_asiento_gasto, cos_centro, cos_subelementogasto
+- **dbo.nom_get_resumen_recepcion** (procedure) — Resume por trabajador lo cobrado y retenido en recepciones de operaciones entre dependencias. · Tablas: nom_documento_detalle_pago, nom_documento, gen_trabajador, gen_moneda, nom_documento_anexo, gen_unidadcontable
+- **dbo.nom_get_resumenfg_mx** (procedure) — Resume por trabajador las retenciones liquidadas vía finanzas en moneda extranjera. · Tablas: nom_documento_fin_documentos, nom_documento, nom_documento_detalle_pago, nom_documento_detalle_retencion, nom_trabajadores, gen_trabajador
+- **dbo.nom_get_ret_oblig** (procedure) — Lista las retenciones que generan obligaciones, con cuenta y tipo.
+- **dbo.nom_get_retencion** (procedure) — Lista las retenciones configuradas en la unidad (todas o solo activas). · Tablas: nom_retenciones, nom_retenciones_unidad, con_cuenta, con_cuentadescrip, nom_tipo_retencion
+- **dbo.nom_get_retencion_doc** (procedure) — Lista las retenciones disponibles para aplicar en un documento. · Tablas: nom_retenciones, nom_retenciones_unidad, nom_tipo_retencion, nom_documento, ret_cursor, nom_retenciones_unidad_ctamoneda
+- **dbo.nom_get_retencionesxdescargar** (procedure) — Lista las retenciones pendientes de descargar por moneda. · Tablas: nom_documento, nom_documento_detalle_pago, gen_unidadcontable, nom_retenciones, nom_documento_detalle_retencion, con_cuenta
+- **dbo.nom_get_rows_detail** (procedure) — Vincula las entradas de acumulación de vacaciones (tipos 1 y 2) de cada línea de pago. · Tablas: nom_documento_detalle_subvacaciones, nom_documento_detalle_pago, nom_conceptos_pago
+- **dbo.nom_get_rows_detail_prenomina** (procedure) — Variante para pre-nómina del vínculo de entradas de vacaciones por línea. · Tablas: nom_documento_detalle_subvacaciones, nom_documento_detalle_pago, nom_conceptos_pago
+- **dbo.nom_get_sobre_ejecucion_gastos** (procedure) — Muestra el detalle de las combinaciones cuenta-centro-subelemento con sobre-ejecución presupuestaria. · Tablas: nom_documento, con_cuenta, cos_centro, cos_subelementogasto
+- **dbo.nom_get_submayor_retenciones** (procedure) — Submayor contable de retenciones por cuenta, retención y trabajador hasta una fecha. · Tablas: nom_retenciones, nom_documento_detalle_retencion, con_cuenta, nom_trabajadores, gen_trabajador, gen_area
+- **dbo.nom_get_submfg_mx** (procedure) — Submayor de retenciones de un trabajador en moneda extranjera. · Tablas: nom_documento_detalle_retencion, nom_trabajadores, gen_trabajador, gen_area, gen_moneda, nom_documento_detalle_pago
+- **dbo.nom_get_tarifa_pago** (procedure) — Recalcula la tarifa salarial de una línea de pago a partir de su salario básico y fondo de tiempo. · Tablas: nom_documento_detalle_pago, nom_conceptos_pago
+- **dbo.nom_get_tipoactividad** (procedure) — Lista los tipos de actividad de la unidad con su moneda. · Tablas: nom_tipo_actividad, gen_moneda
+- **dbo.nom_get_trabInfo** (procedure) — Ficha resumida del trabajador para selección en documentos (puesto, salario, área, centro). · Tablas: cos_centro, nom_trabajadores, gen_area, nom_tipo_contrato, nom_tipo_actividad, nom_puestos_trb
+- **dbo.nom_get_trab_progretenciones** (procedure) — Lista las retenciones con programa asignadas a trabajadores. · Tablas: nom_retenciones, nom_trabajador_retencion, nom_trabajadores, gen_area, gen_unidadcontable, nom_retenciones_unidad
+- **dbo.nom_get_trab_repetidos** (procedure) — Reporta los trabajadores duplicados en el período de pago activo (mismo trabajador, concepto, centro y puesto). · Tablas: nom_documento, nom_configuracion_unidad, nom_documento_detalle_pago, gen_trabajador, nom_conceptos_pago, nom_puestos_trb
+- **dbo.nom_get_trabajadorPenalizacion** (procedure) — Lista las penalizaciones asignadas a trabajadores. · Tablas: nom_trabajador_penalizacion, nom_base_valor, nom_penalizaciones, nom_aplicapen
+- **dbo.nom_get_trabajadorbonificacion** (procedure) — Lista las bonificaciones asignadas a trabajadores. · Tablas: nom_trabajador_bonificacion, nom_bonificaciones, nom_base_valor, nom_aplicabon
+- **dbo.nom_get_trabajadores** (procedure) — Listado principal de trabajadores con puesto, salario, área, centro, contrato y actividad. · Tablas: gen_unidadcontable, gen_area, cos_centro, nom_trabajadores, nom_tipo_contrato, nom_tipo_actividad
+- **dbo.nom_get_trabajadores_precheque** (procedure) — Lista trabajadores con pagos pendientes para generar el pre-cheque por unidad de origen. · Tablas: gen_unidadcontable, nom_documento_detalle_pago, nom_documento, gen_trabajador, nom_documento_anexo, nom_conceptos_pago
+- **dbo.nom_get_trabajadores_sinIncidencias** (procedure) — Detecta trabajadores sin movimientos reportados para los conceptos indicados. · Tablas: nom_trabajadores, gen_trabajador, gen_area, nom_puestos_trb, nom_configuracion_unidad, nom_conceptos_pago
+- **dbo.nom_get_trabajadorretencion** (procedure) — Calcula las retenciones a aplicar a un trabajador en el período: programa, descontado en mes/período/fecha y propuesto sin exceder el devengado. · Tablas: nom_configuracion_unidad, nom_periodopago, nom_retenciones, nom_trabajador_retencion, nom_trabajadores, gen_area
+- **dbo.nom_get_trabajadorretencion_adescontar** (procedure) — Lista por unidad y programa las retenciones con importe a descontar por trabajador. · Tablas: nom_trabajador_retencion, nom_trabajadorretencion_imp, nom_trabajadores, gen_trabajador, nom_retenciones, gen_area
+- **dbo.nom_get_trabajadorretencion_asociadas** (procedure) — Lista las retenciones asociadas a un conjunto de trabajadores para un programa. · Tablas: nom_trabajador_retencion, nom_trabajadorretencion_imp, nom_trabajadores, gen_trabajador, nom_retenciones, gen_area
+- **dbo.nom_get_trabajadorretencion_mx** (procedure) — Variante en moneda extranjera del cálculo de retenciones a aplicar al trabajador. · Tablas: nom_configuracion_unidad, nom_periodopago, nom_config_actividad_especial, nom_trabajadores, nom_puestos_trb, nom_documento_detalle_retencion
+- **dbo.nom_get_trabajadorretencionprg** (procedure) — Calcula las retenciones a aplicar a un trabajador para un programa específico. · Tablas: nom_retenciones, nom_trabajador_retencion, nom_trabajadores, gen_area, gen_unidadcontable, nom_retenciones_unidad
+- **dbo.nom_get_unconfirmed_docs** (procedure) — Lista los documentos sin confirmar que involucran a un trabajador en la unidad. · Tablas: nom_documento, nom_tipo_documento, unconfirmed_docs, nom_documento_detalle_pago, nom_documento_ajustevacaciones, nom_documento_descarga_retenciones
+- **dbo.nom_get_unterminatedoperations** (procedure) — Reporta las líneas con operaciones sin terminar (totales que no cuadran con sus resúmenes). · Tablas: nom_documento, nom_documento_detalle_pago, nom_resume_bonificaciones, gen_trabajador, nom_conceptos_pago, nom_resume_canormales
+- **dbo.nom_getretencionestoapply** (procedure) — Determina las retenciones a aplicar a un trabajador según el modo (automático/manual) y el salario devengado. · Tablas: nom_configuracion_unidad, nom_periodopago, nom_retenciones, nom_trabajador_retencion, nom_trabajadores, gen_area
+- **dbo.nom_guardar_retencion_trabajador** (procedure) — Asigna una retención a un trabajador con su valor programado para el período activo. · Tablas: nom_trabajador_retencion, nom_prgretenciones, nom_trabajadorretencion_imp
+- **dbo.nom_historia_operac_banco** (procedure) — Lista los envíos al banco realizados en un rango de fechas por tipo de movimiento. · Tablas: nom_tipo_movimiento, nom_trab_acciones_historico
+- **dbo.nom_historia_operac_bancoNroEnvio** (procedure) — Detalla los trabajadores incluidos en un número de envío al banco. · Tablas: nom_tipo_movimiento, nom_trab_acciones_historico, gen_trabajador
+- **dbo.nom_imp_Tarjeta** (procedure) — Importa/actualiza el número de tarjeta bancaria de un trabajador por código y moneda. · Tablas: gen_trabajador, gen_moneda, nom_trabajador_tarjeta
+- **dbo.nom_imp_cierre** (procedure) — Importa el cierre de movimientos de colaboradores (altas, bajas, modificaciones) con consecutivos por unidad. · Tablas: nom_tipo_mov_unidad_consecutivos
+- **dbo.nom_imp_colaborador** (procedure) — Importa un colaborador (alta) con sus datos, puesto, actividad y suplementarios. · Tablas: gen_area, nom_centro_Trabajo, nom_configuracion_unidad, gen_trabajador, nom_trabajadores
+- **dbo.nom_imp_colaborador_Modif** (procedure) — Importa la modificación de datos de un colaborador existente. · Tablas: gen_trabajador, nom_trabajadores, gen_area, nom_centro_Trabajo, nom_suplementarios
+- **dbo.nom_imp_puestostrab** (procedure) — Importa un puesto de trabajo resolviendo categoría, concepto de pago y base de tiempo por descripción. · Tablas: nom_conceptos_pago, nom_base_tiempo, nom_categoria_ocp, nom_puestos_trb
+- **dbo.nom_imp_retencion** (procedure) — Importa una retención para un trabajador identificado por su CI, con conversión de moneda. · Tablas: nom_retenciones, nom_retenciones_unidad, gen_trabajador, nom_trabajadores, gen_moneda, gen_tasacambio
+- **dbo.nom_imp_trabajador** (procedure) — Importa un trabajador desde datos externos (completa código con ceros, resuelve área, contrato y actividad). · Tablas: gen_trabajador, nom_trabajadores, gen_area, gen_areacuentacentro, con_areacuenta, cos_areacentro
+- **dbo.nom_iniciar_procesamiento** (procedure) — Inicia el procesamiento de nómina en la unidad: valida configuración y períodos, fija fecha de procesamiento y período activo. · Tablas: gen_subsistema, con_periodo, nom_configuracion_unidad, nom_periodopago, con_subsistema
+- **dbo.nom_insFinMision_activar** (trigger) — Al registrar una baja de colaborador, gestiona la activación de fin de misión según el motivo. · Tablas: nom_motivosmov, nom_trabajadores, nom_tipo_actividad, nom_trab_activados, nom_trab_acciones_historico, nom_Trab_acciones
+- **dbo.nom_ins_criterio_imp** (procedure) — Crea el criterio contable 'Aportes por impuestos empresariales' si no existe. · Tablas: gen_subsistema, con_criterio, nom_configuracion_unidad
+- **dbo.nom_insert_newmov** (procedure) — Registra un movimiento de alta de personal con sus datos y atributos. · Tablas: gen_trabajador, nom_trabajadores, gen_area, nom_tipo_actividad, nom_configuracion_unidad, nom_tipo_contrato
+- **dbo.nom_insert_upddatemov** (procedure) — Registra un movimiento de actualización de datos del trabajador con lista de atributos. · Tablas: gen_trabajador, nom_trabajadores, nom_configuracion_unidad, nom_motivosmov, nom_movimientos, nom_atributos
+- **dbo.nom_lockdocument** (procedure) — Bloquea un documento en edición para evitar accesos concurrentes. · Tablas: nom_documenuso
+- **dbo.nom_pago_addretencion** (procedure) — Inserta en la línea de pago las retenciones calculadas para el trabajador (conversión a moneda contable incluida). · Tablas: nom_configuracion_unidad, nom_documento_detalle_pago, nom_documento, gen_tasacambio, nom_documento_detalle_retencion
+- **dbo.nom_pago_addretencion_mx** (procedure) — Variante en moneda extranjera de la inserción de retenciones en la línea de pago. · Tablas: nom_configuracion_unidad, nom_trabajadores, nom_puestos_trb, nom_documento_detalle_pago, nom_documento, gen_moneda
+- **dbo.nom_procesar_Activac_Colab** (procedure) — Procesa la respuesta del banco a una activación: confirma o revierte la activación del colaborador. · Tablas: gen_trabajador, nom_trabajadores, nom_trabajador_tarjeta, nom_trab_activados, nom_Trab_acciones
+- **dbo.nom_procesar_CancelOK** (procedure) — Procesa la respuesta del banco a una cancelación: elimina la acción o la marca como rechazada. · Tablas: gen_trabajador, nom_Trab_acciones
+- **dbo.nom_procesar_ModOK** (procedure) — Procesa la respuesta del banco a una modificación: elimina la acción o la marca como rechazada. · Tablas: gen_trabajador, nom_Trab_acciones
+- **dbo.nom_procfecha** (procedure) — Devuelve la fecha de procesamiento activa de la unidad. · Tablas: nom_configuracion_unidad
+- **dbo.nom_regimppendientes** (procedure) — Registra el impuesto salarial pendiente de descontar de una línea como retención programada del trabajador. · Tablas: nom_documento_detalle_impsalarial, nom_documento_subdetalle_impsalarial, nom_documento_detalle_pago, nom_documento, nom_trabajador_retencion, nom_trabajadorretencion_imp
+- **dbo.nom_renumerar_docs** (procedure) — Renumeral los documentos en edición continuando la numeración del último confirmado del tipo y año. · Tablas: nom_configuracion_unidad, nom_documento, DocumentosARenumerar
+- **dbo.nom_resume_ImpSalariales** (view) — Totaliza por línea el importe de impuestos salariales (para validaciones de integridad). · Tablas: nom_documento_ImpSalariales
+- **dbo.nom_resume_bonificaciones** (view) — Totaliza por línea el importe de bonificaciones (para validaciones de integridad). · Tablas: nom_documento_Bonificaciones
+- **dbo.nom_resume_canormales** (view) — Totaliza por línea el importe de condiciones anormales (para validaciones de integridad). · Tablas: nom_documento_CAnormales
+- **dbo.nom_resume_retenciones** (view) — Totaliza por línea el importe de retenciones (para validaciones de integridad). · Tablas: nom_documento_detalle_retencion
+- **dbo.nom_resume_vacaciones** (view) — Totaliza por línea el importe acumulado de vacaciones (para validaciones de integridad). · Tablas: nom_documento_detalle_subvacaciones
+- **dbo.nom_retencion_ajuste_delete** (trigger) — Al borrar un ajuste de retención, elimina en cascada su detalle. · Tablas: nom_documento_detalle_retencion
+- **dbo.nom_retencion_criterio_delete** (trigger) — Al borrar un criterio contable de retención, elimina el criterio de Contabilidad. · Tablas: con_criterio
+- **dbo.nom_retencion_descarga_delete** (trigger) — Al borrar una descarga de retención, elimina en cascada su detalle. · Tablas: nom_documento_detalle_retencion
+- **dbo.nom_return_periodopago** (procedure) — Retrocede al período de pago anterior si no hay documentos sin confirmar en el actual. · Tablas: nom_configuracion_unidad, nom_documento, nom_periodopago
+- **dbo.nom_unidades_pendientes** (procedure) — Lista las unidades de origen con operaciones pendientes a una fecha.
+- **dbo.nom_upd_Acreditacion** (procedure) — Actualiza la acreditación bancaria (cuenta e importe) de un trabajador en un documento. · Tablas: gen_trabajador, nom_documento_detalle_carga
+- **dbo.nom_upd_CtasTrab** (procedure) — Actualiza las cuentas CUP y MLC de un trabajador identificado por su CI. · Tablas: gen_trabajador, gen_moneda, nom_trabajador_tarjeta
+- **dbo.nom_upd_PrgRetenciones** (procedure) — Modifica un programa de retenciones. · Tablas: nom_prgretenciones
+- **dbo.nom_upd_bonificacion** (procedure) — Modifica una bonificación del catálogo. · Tablas: nom_bonificaciones
+- **dbo.nom_upd_canormal** (procedure) — Modifica una condición anormal del catálogo. · Tablas: nom_canormales
+- **dbo.nom_upd_categoriaocp** (procedure) — Modifica una categoría ocupacional (OCP). · Tablas: nom_categoria_ocp
+- **dbo.nom_upd_conceptoajuste** (procedure) — Modifica un concepto de ajuste de vacaciones y su criterio contable. · Tablas: nom_concepto_ajustevacaciones, nom_tipo_documento, con_criterio
+- **dbo.nom_upd_conceptospago** (procedure) — Modifica un concepto de pago y regenera sus criterios de contabilización por tipo de documento. · Tablas: nom_concepto_criteriocontabilizacion, nom_tipo_documento, nom_conceptos_pago, nom_concepto_eledebito, nom_concepto_vacaciones, nom_concepto_otracuentadeb
+- **dbo.nom_upd_descargadoc** (procedure) — Modifica la cabecera de un documento de descarga si no está confirmado. · Tablas: nom_documento, gen_tasacambio
+- **dbo.nom_upd_descuentos** (procedure) — Modifica un descuento del catálogo. · Tablas: nom_descuentos
+- **dbo.nom_upd_detail_vacaciones** (procedure) — Modifica una entrada de acumulación de vacaciones. · Tablas: nom_documento_detalle_subvacaciones
+- **dbo.nom_upd_docajuste** (procedure) — Modifica la cabecera de un documento de ajuste si no está confirmado. · Tablas: nom_documento, gen_tasacambio
+- **dbo.nom_upd_gen_trabajador** (trigger) — Audita cambios en la ficha general del trabajador (guarda antes/después con usuario y equipo). · Tablas: As, nom_trabajadores, con_periodoprocesado, gen_periodo, gen_area, nom_configuracion_unidad
+- **dbo.nom_upd_impempresarial** (procedure) — Modifica un impuesto empresarial del catálogo. · Tablas: nom_impuestos_empresariales
+- **dbo.nom_upd_impempresarialunidad** (procedure) — Modifica un impuesto empresarial y su parametrización contable por unidad (crea la parametrización si no existe). · Tablas: nom_impuestos_empresariales_unidad
+- **dbo.nom_upd_impsalarial** (procedure) — Modifica un impuesto salarial del catálogo. · Tablas: nom_impuestos_salariales
+- **dbo.nom_upd_inc_salarial** (procedure) — Aplica un incremento salarial a una línea de pago y actualiza sus entradas de vacaciones asociadas. · Tablas: nom_documento_detalle_pago, nom_documento_detalle_historico
+- **dbo.nom_upd_nominadoc** (procedure) — Modifica la cabecera de un documento de nómina si no está confirmado. · Tablas: nom_documento, gen_tasacambio
+- **dbo.nom_upd_ocup_simplificado** (procedure) — Modifica un puesto de trabajo en modo simplificado. · Tablas: nom_configuracion_unidad, nom_conceptos_pago, nom_config_actividad_conceptopago, nom_operaciones, nom_puestos_trb
+- **dbo.nom_upd_param_puestostrab** (procedure) — Recalcula fondo de tiempo, jornada y factor de descuento de un conjunto de puestos según la configuración de la unidad. · Tablas: nom_configuracion_unidad, nom_puestos_trb, nom_conceptos_pago
+- **dbo.nom_upd_penalizaciones** (procedure) — Modifica una penalización del catálogo. · Tablas: nom_penalizaciones
+- **dbo.nom_upd_periodospago** (procedure) — Modifica un período de pago. · Tablas: nom_periodopago
+- **dbo.nom_upd_prenominadoc** (procedure) — Modifica la cabecera de un documento de pre-nómina. · Tablas: gen_tasacambio, nom_documento
+- **dbo.nom_upd_printing_order** (procedure) — Asigna el número de orden de impresión (nominilla) a un trabajador. · Tablas: nom_trabajadores
+- **dbo.nom_upd_puestostrab** (procedure) — Modifica un puesto de trabajo. · Tablas: nom_puestos_trb
+- **dbo.nom_upd_retencion** (procedure) — Modifica una retención y actualiza la descripción de sus criterios contables. · Tablas: nom_retenciones, nom_retencion_criteriocontabilizacion, nom_tipo_documento, retencion_criterio_cursor, con_criterio
+- **dbo.nom_upd_retencionunidad** (procedure) — Modifica la configuración por unidad de una retención, creando criterios contables si cambia a tipo 2. · Tablas: nom_retenciones_unidad, nom_documento_detalle_pago, nom_documento, nom_documento_detalle_retencion, nom_retencion_criteriocontabilizacion, nom_tipo_documento
+- **dbo.nom_upd_tipoactividad** (procedure) — Modifica un tipo de actividad. · Tablas: nom_tipo_actividad
+- **dbo.nom_upd_trabajador** (procedure) — Modifica la ficha general y la ficha de nómina de un trabajador en una transacción. · Tablas: gen_trabajador, nom_trabajadores
+- **dbo.nom_upd_trabajador_NEmp** (procedure) — Modifica datos básicos del trabajador y crea su ficha de nómina si no existe. · Tablas: gen_trabajador, nom_trabajadores
+- **dbo.nom_upd_trabajador_simplificado** (procedure) — Modifica datos básicos del trabajador resolviendo cuenta y centro desde el área. · Tablas: gen_trabajador, gen_areacuentacentro, nom_trabajadores
+- **dbo.nom_upd_trabajadores** (trigger) — Audita cambios en la ficha de nómina del trabajador (antes/después con usuario y equipo). · Tablas: As, gen_area, nom_configuracion_unidad, nom_Trabajadores_historico
+- **dbo.nom_update_incremento_salarial_fm** (procedure) — Calcula el incremento salarial de fin de misión a partir del histórico de 12 meses del trabajador. · Tablas: nom_documento, nom_config_recepcion, nom_doc_detallepago_vw, nom_documento_detalle_pago, nom_conceptos_pago, nom_tipo_documento
+- **dbo.nom_update_moneda_contable** (procedure) — Convierte los importes de los asientos primarios a moneda contable usando la tasa del documento. · Tablas: nom_documento, gen_moneda, gen_tasacambio
+- **dbo.nom_update_moneda_contable_mx** (procedure) — Convierte los importes a moneda contable y a CUC usando tasa de nómina y tasa de presupuesto. · Tablas: nom_documento, gen_moneda, gen_tasacambio
+- **dbo.nom_vac_acumulperiod** (procedure) — Reporta el tiempo acumulado de vacaciones por trabajador en el período de pago activo. · Tablas: nom_configuracion_unidad, nom_documento, nom_documento_detalle_pago, nom_trabajadores, gen_trabajador
+- **dbo.nom_vacacionestrabajador_check** (procedure) — Verifica el acumulado de vacaciones (tiempo e importe) por trabajador. · Tablas: nom_documento, nom_documento_detalle_pago, nom_trabajadores, gen_trabajador, nom_documento_detalle_subvacaciones, gen_area
+- **dbo.nom_version_colab** (procedure) — Devuelve la versión del módulo de colaboradores (3.6).
+- **dbo.nom_vw_asientos** (view) — Vista de los asientos generados por documento, agrupados por cuenta, criterio y moneda con signo. · Tablas: nom_asiento, con_cuenta
+- **dbo.nom_wzd_Import_descuentos** (procedure) — Calcula una línea de pago importada aplicando descuentos, bonificaciones, retenciones e impuestos según los flags. · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_documento_detalle_pago, nom_configuracion_unidad, nom_documento_detalle_canormales, nom_puestostrb_canormales
+- **dbo.nom_wzd_Import_pago** (procedure) — Calcula una línea de pago importada desde datos externos con todos sus componentes. · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_documento_detalle_pago, nom_configuracion_unidad, nom_documento_detalle_canormales, nom_puestostrb_canormales
+- **dbo.nom_wzd_acreditacion** (procedure) — Genera la acreditación bancaria (documento de carga) distribuyendo el neto a pagar por trabajador y cuenta. · Tablas: nom_documento, nom_doc_detallepago_vw, nom_dt_carga, nom_trabajador_tarjeta, nom_documento_detalle_carga, nom_documento_detalle_pago
+- **dbo.nom_wzd_acreditacion_rechazos** (procedure) — Regenera la acreditación bancaria para los pagos rechazados por el banco. · Tablas: nom_documento_detalle_carga, nom_dt_carga, nom_documento_detalle_pago, nom_vw_acreditacion, nom_documento, nom_trabajador_tarjeta
+- **dbo.nom_wzd_cancelar_pagos** (procedure) — Cancela los pagos acreditados de un trabajador (pone importes en cero y marca líneas como canceladas). · Tablas: nom_documento_detalle_carga, nom_dt_carga, nom_documento_detalle_pago
+- **dbo.nom_wzd_cancelar_pagosmx** (procedure) — Variante en moneda extranjera de la cancelación de pagos acreditados. · Tablas: nom_documento_detalle_pago
+- **dbo.nom_wzd_colaborador_ucm** (procedure) — Calcula la línea de pago de un colaborador UCM considerando fecha de alta y meses atrasados. · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_configuracion_unidad, nom_periodopago, nom_trabajadores, nom_documento_detalle_pago
+- **dbo.nom_wzd_descarga_ret** (procedure) — Genera la descarga de retenciones: mueve retenciones de líneas de pago a un documento de descarga. · Tablas: nom_documento, gen_tasacambio, nom_retenciones, nom_documento_detalle_pago, retenciones_cursor, nom_retencion_criteriocontabilizacion
+- **dbo.nom_wzd_import_op_e_dep** (procedure) — Calcula una línea de pago para operaciones entre dependencias (recepción). · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_documento_detalle_pago, nom_configuracion_unidad, nom_periodopago, nom_documento_Retenciones
+- **dbo.nom_wzd_incremento_salarial_fm** (procedure) — Calcula la línea de pago con incremento salarial de fin de misión, incluyendo pagos atrasados y otros pagos a colaboradores. · Tablas: nom_conceptos_pago, nom_concepto_criteriocontabilizacion, nom_documento, nom_trabajadores, nom_documento_detalle_pago, nom_config_recepcion
+- **dbo.nom_wzd_jornalero** (procedure) — Calcula la línea de pago de un jornalero: inserta el pago base, condiciones anormales del puesto, bonificaciones y penalizaciones. · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_documento_detalle_pago, nom_documento_detalle_canormales, nom_puestostrb_canormales, nom_documento_detalle_bonificacion
+- **dbo.nom_wzd_nomina_cambio_moneda** (procedure) — Calcula la línea de pago aplicando cambio de moneda en la acreditación. · Tablas: nom_documento, nom_doc_detallepago_vw, nom_dt_carga, nom_concepto_criteriocontabilizacion, nom_trabajadores, nom_documento_detalle_pago
+- **dbo.nom_wzd_nominilla_colaborador_ucm** (procedure) — Calcula la nominilla (línea de pago) de un colaborador UCM con fecha de alta y centro de trabajo. · Tablas: nom_concepto_criteriocontabilizacion, nom_trabajadores, nom_documento_detalle_pago
+- **dbo.nom_wzd_p_salario** (procedure) — Calcula la línea de pago por salario con todos los componentes (variante del asistente de cálculo). · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_documento_detalle_pago, nom_configuracion_unidad, nom_documento_detalle_canormales, nom_puestostrb_canormales
+- **dbo.nom_wzd_precheque** (procedure) — Genera el pre-cheque: consolida por trabajador los netos pendientes de pago para emisión del cheque. · Tablas: nom_vw_precheque, nom_documento_detalle_carga, nom_doc_detallepago_vw, nom_documento, nom_documento_anexo, nom_dt_carga
+- **dbo.nom_wzd_ps_cpto** (procedure) — Calcula la línea de pago por concepto considerando tiempo no ausente (variante del asistente). · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_documento_detalle_pago, nom_configuracion_unidad, nom_documento_detalle_canormales, nom_puestostrb_canormales
+- **dbo.nom_wzd_sueldista** (procedure) — Calcula la línea de pago de un sueldista: pago base, condiciones anormales, bonificaciones, penalizaciones, retenciones, impuestos salariales y acumulación de vacaciones. · Tablas: nom_concepto_criteriocontabilizacion, nom_documento, nom_documento_detalle_pago, nom_documento_detalle_canormales, nom_puestostrb_canormales, nom_documento_detalle_bonificacion
+
+## Planificación (399)
+
+- **dbo.pln_ActConfiguracion** (procedure) — Guarda la configuración global del módulo (modo presupuestado, moneda alternativa, UM de valor, cuentas de gastos diferidos, firmas, preservar mano de obra, ajustes, validación de cierre) en pln_configuracion. · Tablas: pln_AreasIndirectas, pln_ConfDestinoActividad, pln_ConfProduccion, pln_ConfSurtido, pln_ConfTraspasoAreasdeGastos, pln_Material
+- **dbo.pln_ActGrupoIndicador** (procedure) — Inserta o modifica un grupo de indicadores, con su asociación opcional a indicador de producción. · Tablas: pln_GrupoIndicadores
+- **dbo.pln_ActIndicador** (procedure) — Inserta, modifica o elimina un indicador: código, descripción, unidad de medida, grupo, totalización y modos de plan/real. · Tablas: gen_unidadcontable, pln_Indicador, pln_PlanIndicador, pln_PlanIndicadorPeriodo, pln_RealIndicador, pln_RealIndicadorFecha
+- **dbo.pln_Actividad** (view) — Vista de actividades que tienen cuenta de gasto y centro de costo asociados (intersección de nomencladores). · Tablas: pln_ActividadCtaGasto, pln_ActividadCtroCosto, pln_CodActividad
+- **dbo.pln_ActualizaPlan** (procedure) — Obtiene o crea el registro pln_Planes de una unidad para la versión oficial del ejercicio; si no existe versión oficial, crea la versión 'Importada del Presupuesto Maestro'. · Tablas: pln_Planes, pln_version
+- **dbo.pln_ActualizaRelacionSRG** (procedure) — Completa la relación centro↔grupo SRG derivando el grupo desde la clave del centro, y crea ramas 'Sin precisar' como comodines para pases a no hojas. · Tablas: gen_ent_grupo, gen_ent_rama, gen_ent_sector, pln_Configuracion, pln_MyCentros
+- **dbo.pln_AgrRealGrupoInd** (procedure) — Genera la tabla pivote plan/real por periodo de los indicadores de un grupo (columnas P/A por periodo) para una unidad. · Tablas: gen_ejercicio, gen_medida, gen_periodo, gen_unidadcontable, pln_Indicador, pln_ModoIndicador
+- **dbo.pln_AgregarFilaBalance** (procedure) — Suma una fila de talón sobre los balances confirmados (estado=2) de una unidad o grupo, devolviendo el total y el desglose por periodo. · Tablas: gen_unidadagrupada, pln_FilaBalPeriodo, pln_balance, pln_balanceactividad, pln_balancearea, pln_balancecaptura
+- **dbo.pln_AgregarFilaVentasMoneda** (procedure) — Igual que pln_AgregarFilaBalance pero para filas de venta en moneda (precio en moneda alternativa). · Tablas: gen_unidadagrupada, pln_FilaBalVentaMoneda, pln_FilaBalVentaPeriodo, pln_balance, pln_balanceactividad, pln_balancearea
+- **dbo.pln_AgregarFilaVentasParte** (procedure) — Igual que pln_AgregarFilaBalance pero para la parte MLC del precio de venta. · Tablas: gen_unidadagrupada, pln_FilaBalVentaParteMLC, pln_FilaBalVentaPeriodo, pln_balance, pln_balanceactividad, pln_balancearea
+- **dbo.pln_AgregarFilaVentasPorciento** (procedure) — Igual que pln_AgregarFilaBalance pero para el porciento MLC del precio de venta. · Tablas: gen_unidadagrupada, pln_FilaBalVentaPeriodo, pln_FilaBalVentaPorcientoMLC, pln_balance, pln_balanceactividad, pln_balancearea
+- **dbo.pln_AgregarFiladesgloseIndicador** (procedure) — Igual que pln_AgregarFilaBalance pero para el desglose de un indicador por centro. · Tablas: gen_unidadagrupada, pln_DesgloseIndicadorGrupo, pln_DesgloseIndicadorGrupoPeriodo, pln_balance, pln_balanceactividad, pln_balancearea
+- **dbo.pln_AgregarFiladesgloseIngreso** (procedure) — Igual que pln_AgregarFilaBalance pero para el desglose de ingresos por cuenta. · Tablas: gen_unidadagrupada, pln_FilaBalCta, pln_balance, pln_balanceactividad, pln_balancearea, pln_balancecaptura
+- **dbo.pln_AgregarFiladesglosePartida** (procedure) — Igual que pln_AgregarFilaBalance pero para el desglose de partidas (cuenta/centro/subelemento). · Tablas: gen_unidadagrupada, pln_FilaBalCta, pln_FilaBalPartida, pln_balance, pln_balanceactividad, pln_balancearea
+- **dbo.pln_AgregarFiladesgloseProd** (procedure) — Igual que pln_AgregarFilaBalance para desglose de partidas, parametrizable por moneda (MN/MLC). · Tablas: gen_unidadagrupada, pln_FilaBalCta, pln_FilaBalPartida, pln_balance, pln_balanceactividad, pln_balancearea
+- **dbo.pln_AgregarFiladesgloseServicio** (procedure) — Igual que pln_AgregarFilaBalance pero para el desglose de servicios. · Tablas: gen_unidadagrupada, pln_DesgloseServicioPeriodo, pln_DesgloseServicios, pln_balance, pln_balanceactividad, pln_balancearea
+- **dbo.pln_AjustaTasas** (procedure) — Reconvierte los valores en $ de las proformas de la nueva versión (divide por tasa vieja, multiplica por tasa nueva) al cambiar la tasa plan entre versiones. · Tablas: pln_DesgloseIngresos, pln_DesglosePartidas, pln_DesgloseServicioPeriodo, pln_DesgloseServicios, pln_FilaBalCta, pln_FilaBalPartida
+- **dbo.pln_AjusteFinalTraspaso** (procedure) — Ajuste final de traspasos de insumos dentro de un plan: cuadra lo insumido contra lo transferido en producciones para insumos. · Tablas: pln_ConfProduccion, pln_DesglosePartidas, pln_FilaBalCta, pln_FilaBalIndicador, pln_FilaBalProdParaInsumos, pln_FilaBalVenta
+- **dbo.pln_AjusteTraspasoGastosInd** (procedure) — Cuadra la distribución de gastos indirectos de un plan: compara lo rebajado (tipo_fila=20) contra lo distribuido (tipo_fila=10) y corrige la diferencia. · Tablas: pln_DesglosePartidas, pln_balance, pln_filabalance, pln_filabalcta, pln_filabalpartida, pln_filatalon
+- **dbo.pln_AprobadoActualConcepto** (procedure) — Calcula el valor aprobado vigente de un concepto restringido a una fecha: aplica modificaciones y notificaciones en orden cronológico, con respaldo al valor del modelo. · Tablas: pln_FilaModeloNotif, pln_Modificacion, pln_ModificacionEntidad, pln_Notificacion, pln_NotificacionEntidad, pln_filaModificacion
+- **dbo.pln_Areaclaveagr** (procedure) — Resuelve la clave de área agregadora que contiene una clave de entrada, por jerarquía de aperturas de área. · Tablas: gen_aperturaarea, gen_aperturasubarea, gen_area, pln_ConfigAreaCons
+- **dbo.pln_CHKGastosEjec** (procedure) — Compara para una cuenta/centro/subelemento el saldo planificado acumulado hasta el periodo de la fecha contra el ejecutado contable (chequeo plan vs ejecución de gastos). · Tablas: gen_periodo, pln_MyCentros, pln_MyCuentas, pln_MySubElementos, pln_Planes, pln_Version
+- **dbo.pln_CalcularAgregada** (procedure) — Evalúa la agregación de una fila de talón: expande los elementos de agregación (grupos, SRG, epígrafes, partidas, incisos, cuentas, indicador) contra los pases del plan. · Tablas: gen_ent_grupo, gen_unidadagrupada, pln_FilaAgregada, pln_MyCentros, pln_MyCuentas, pln_MySubElementos
+- **dbo.pln_CalcularConsumo** (procedure) — Calcula el plan de compras consolidado de materiales de una versión: consume normas de consumo y otros consumos de los balances confirmados, y recalcula necesidad = consumo − existencia inicial + existencia final; consolida existencias y desglose por proveedor de las unidades. · Tablas: pln_FilaBalMaterial, pln_FilaBalance, pln_NormaConsMaterial, pln_OtrosConsMaterial, pln_PlanCompras, pln_Planes
+- **dbo.pln_CalcularPlanEjecConceptoRest** (procedure) — Calcula para un concepto restringido el valor planificado y el ejecutado hasta un periodo, indicando si la unidad de medida es de valor monetario. · Tablas: gen_periodo, gen_unidadagrupada, pln_ConceptoRestAgr, pln_MyCentros, pln_MyCuentas, pln_MySubElementos
+- **dbo.pln_CalcularPlanIndicadorAgregado** (procedure) — Evalúa un indicador con modo agregado en el plan: expande los elementos de cuenta y suma los saldos de los pases (pln_MyCuentas). · Tablas: pln_Indicador, pln_ModoAgr, pln_MyCentros, pln_MyCuentas, pln_MySubElementos, pln_PlanIndicador
+- **dbo.pln_CalcularRealIndicadorAgregado** (procedure) — Evalúa un indicador con modo agregado sobre datos reales (ejecución contable) a una fecha dada. · Tablas: gen_periodo, pln_Indicador, pln_ModoAgr, pln_RealIndicador, pln_RealIndicadorFecha, pln_VistaUnidadPresupuesto
+- **dbo.pln_CalcularRestriccion** (procedure) — Calcula el valor planificado de un concepto restringido desde los balances confirmados (desgloses de partidas e ingresos). · Tablas: pln_ConceptoRestAgr, pln_Configuracion, pln_DesglosePartidas, pln_FilaBalPartida, pln_Indicador, pln_PlanIndicador
+- **dbo.pln_CalcularRestriccionEntidad** (procedure) — Igual que pln_CalcularRestriccion pero limitado a las proformas de captura (estado=2) de una entidad. · Tablas: pln_BalanceCaptura, pln_ConceptoRestAgr, pln_DesglosePartidas, pln_FilaBalCta, pln_FilaBalPartida, pln_Planes
+- **dbo.pln_CalcularRestriccionUnidad** (procedure) — Igual que pln_CalcularRestriccion para una unidad o grupo de unidades, usando pases e indicadores. · Tablas: gen_unidadagrupada, pln_ConceptoRestAgr, pln_Indicador, pln_MyCentros, pln_MyCuentas, pln_MySubElementos
+- **dbo.pln_ChequeoParaEliminarCUC** (procedure) — Verifica si una moneda (CUC) puede eliminarse del plan: detecta cuentas planificadas con hijos en otras monedas. · Tablas: gen_area, gen_ejercicio, gen_moneda, gen_unidadcontable, pln_IncidenciaFilaCuenta, pln_areasindirectas
+- **dbo.pln_CierreEjercicio** (procedure) — Cierra el ejercicio: crea la versión oficial 'Desagregación del Presupuesto' del próximo ejercicio copiando la versión vigente (con sus tasas plan), o la crea vacía si no hay base; exige tasas plan configuradas. · Tablas: gen_ejercicio, gen_moneda, gen_tasacambio, pln_ConfigTasaCambio, pln_configuracion, pln_version
+- **dbo.pln_ConfPlanIndicador** (procedure) — Confirma el total planificado de un indicador en un plan: inserta el registro o acumula al existente. · Tablas: pln_Indicador, pln_ModoCalculado, pln_PlanIndicador, pln_indicador
+- **dbo.pln_ConfPlanIndicadorCentro** (procedure) — Confirma el total planificado de un indicador desglosado por centro de costo (inserta o acumula). · Tablas: pln_PlanIndicadorCentro
+- **dbo.pln_ConfPlanIndicadorPeriodo** (procedure) — Acumula el valor por periodo (y por centro-periodo) del plan de un indicador. · Tablas: pln_PlanIndicadorCentroPeriodo, pln_PlanIndicadorPeriodo
+- **dbo.pln_ConfValidacion** (procedure) — Lista las validaciones configuradas, propias o del sistema. · Tablas: gen_unidadcontable, pln_Validacion, pln_ValidacionUdad
+- **dbo.pln_ConfirmarBalance** (procedure) — Confirma (o desconfirma) una proforma: vuelca sus ingresos, gastos e indicadores a los pases del plan (pln_MyCuentas/Centros/Subelementos y pln_PlanIndicador*) y marca estado=2; con Op=-1 revierte y limpia pases en cero. · Tablas: gen_moneda, pln_FilaBalIndicador, pln_Indicador, pln_ModoCalculado, pln_ModoIndicador, pln_MyCentros
+- **dbo.pln_CopiarConfigTraspaso** (procedure) — Clona la configuración de traspasos (producción, actividad, áreas de gastos indirectos y destinos por periodo) de un ejercicio a otro. · Tablas: gen_periodo, pln_ConfDestinoActividad, pln_ConfDestinoPeriodo, pln_ConfDestinoProduccion, pln_ConfDestinoTraspaso, pln_ConfTraspasoActividad
+- **dbo.pln_CopiarVersion** (procedure) — Clona íntegra una versión del presupuesto (planes, balances, filas, desgloses, ventas, materiales, mano de obra, normas y parámetros) dentro del mismo ejercicio, en una transacción. · Tablas: gen_unidadcontable, pln_Balance, pln_BalanceCaptura, pln_ConfigTasaCambio, pln_DesgloseIndicadorGrupo, pln_DesgloseIndicadorGrupoPeriodo
+- **dbo.pln_CopiarVersionEjecucion** (procedure) — Clona una versión para pasarla a etapa de ejecución (copia hasta un periodo dado). · Tablas: gen_periodo, gen_unidadcontable, pln_Balance, pln_BalanceCaptura, pln_ConfigTasaCambio, pln_DesgloseIndicadorGrupo
+- **dbo.pln_CopiarVersionNuevoEj** (procedure) — Clona una versión completa hacia un nuevo ejercicio, remapeando periodos por mes/día (en etapa 0/anteproyecto suma todo al primer periodo) y copiando tasas, salarios y materiales; es el motor del cierre de ejercicio. · Tablas: gen_periodo, gen_unidadcontable, pln_Balance, pln_BalanceCaptura, pln_ConfigTasaCambio, pln_DesgloseIndicadorGrupo
+- **dbo.pln_Ctroagr** (procedure) — Resuelve la clave de centro agregador que contiene una clave de entrada.
+- **dbo.pln_DesactivarIndicador** (procedure) — Desactiva en masa los indicadores de un grupo que no estén referenciados en fórmulas ni datos. · Tablas: pln_Indicador
+- **dbo.pln_Destinotraspasoarea** (procedure) — Distribuye los gastos indirectos de un área entre producciones o actividades destino según la base de distribución configurada (subelemento base MN/MA o porciento). · Tablas: pln_ConfDestinoProduccion, pln_ConfDestinoTraspaso, pln_ConfDestinoactividad, pln_ConfTraspasoAreasPeriodo, pln_ConfTraspasoAreasdeGastos, pln_DesglosePartidas
+- **dbo.pln_ElimGrupoNormado** (procedure) — Elimina un grupo normado con sus asociaciones a epígrafes y valores de parámetros. · Tablas: pln_AsocGrupoNorma, pln_AsocGrupoNormaEpig, pln_ParametrosNormaValor
+- **dbo.pln_EliminaPasesCero** (procedure) — Limpia los pases con saldo cero del plan: subelementos, centros, cuentas huérfanas e indicadores por centro/periodo. · Tablas: pln_MyCentros, pln_MyCuentas, pln_MySubElementos, pln_PlanIndicador, pln_planIndicadorCentro, pln_planIndicadorCentroPeriodo
+- **dbo.pln_EpigrafePorUnidad** (procedure) — Reporte de ejecución vs plan por epígrafe/inciso: importe planificado, acumulado del periodo y ejecutado contable, con conversión de moneda por tasa plan. · Tablas: gen_moneda, gen_periodo, gen_unidadagrupada, gen_unidadcontable, nom_config_cuentasFluctuacion, pln_IncidenciaFilaSubElm
+- **dbo.pln_EvaluaIndicador** (procedure) — Evalúa la fórmula (modo calculado) de un indicador: sustituye recursivamente las dependencias I<código> por sus valores y ejecuta la expresión resultante con SQL dinámico. · Tablas: pln_ModoCalculado, pln_indicador
+- **dbo.pln_EvaluarRealIndicadorAgregado** (procedure) — Evalúa un indicador agregado sobre datos reales a una fecha, con control de moneda de origen. · Tablas: gen_ejercicio, pln_Indicador, pln_ModoAgr, pln_RealIndicador, pln_RealIndicadorFecha, pln_VistaUnidadPresupuesto
+- **dbo.pln_ExportarIndicadores** (procedure) — Exporta el plan de indicadores (total y por periodo) de una unidad o grupo para un ejercicio. · Tablas: gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_IndicadorValor, pln_PlanIndicador
+- **dbo.pln_ExportarPresupuesto** (procedure) — Exporta los pases del presupuesto (cuenta/centro/subelemento/periodo/saldo) de una unidad o grupo para un ejercicio. · Tablas: gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros, pln_MyCuentas, pln_MySubElementos
+- **dbo.pln_ExtraeRestriccionesEntidad** (procedure) — Extrae a tablas temporales globales las restricciones vigentes de una entidad, combinando modificaciones y notificaciones. · Tablas: pln_ConceptoRestAgr, pln_FilaModeloNotif, pln_Modificacion, pln_ModificacionEntidad, pln_Notificacion, pln_NotificacionEntidad
+- **dbo.pln_ExtraeRestriccionesGrupo** (procedure) — Igual que pln_ExtraeRestriccionesEntidad pero para un grupo de unidades. · Tablas: pln_ConceptoRestAgr, pln_FilaModeloNotif, pln_Modificacion, pln_ModificacionGrupo, pln_Notificacion, pln_NotificacionGrupo
+- **dbo.pln_ExtraeRestriccionesUnidad** (procedure) — Igual que pln_ExtraeRestriccionesEntidad pero para una unidad sin entidad asociada. · Tablas: pln_ConceptoRestAgr, pln_FilaModeloNotif, pln_Modificacion, pln_ModificacionEntidad, pln_Notificacion, pln_NotificacionEntidad
+- **dbo.pln_FiltroCtas** (procedure) — Devuelve las cuentas planificables según el filtro: ingresos o gastos de una producción, actividad o área. · Tablas: pln_Actividad, pln_ActividadCtaGasto, pln_AreasIndirectas, pln_Produccion, pln_cuentas
+- **dbo.pln_ImportGrupoIndicador** (procedure) — Importa un grupo de indicadores por código (inserta o actualiza nombre y asociación). · Tablas: pln_AsocGrupoIndicadorProd, pln_GrupoIndicadores
+- **dbo.pln_ImportIndicador** (procedure) — Importa un indicador por código, creando la unidad de medida si no existe. · Tablas: gen_medida, pln_Indicador
+- **dbo.pln_ImportPlanIndicador** (procedure) — Importa el plan de un indicador con sus valores por periodo, validando que la unidad de medida coincida. · Tablas: gen_medida, pln_Indicador, pln_PlanIndicador, pln_PlanIndicadorPeriodo
+- **dbo.pln_ImportRealIndicador** (procedure) — Importa el real de un indicador para ejercicio/unidad/periodo, validando la unidad de medida. · Tablas: gen_medida, gen_periodo, pln_Indicador, pln_RealIndicador, pln_RealIndicadorPeriodo, pln_RealIndicadorperiodo
+- **dbo.pln_ImportRealIndicadorCentro** (procedure) — Importa el real de un indicador desglosado por centro, resolviendo la clave del centro de costo. · Tablas: pln_RealIndicador, pln_RealIndicadorCentro, pln_RealIndicadorCentroPeriodo
+- **dbo.pln_ImportaRealIndicadorFecha** (procedure) — Acumula (inserta o suma) el valor real de un indicador en una fecha. · Tablas: pln_RealIndicadorFecha
+- **dbo.pln_IncisoPorUnidad** (procedure) — Reporte de ejecución vs plan por inciso/partida y subelemento de gasto, con conversión de moneda. · Tablas: gen_moneda, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros, pln_MyCuentas
+- **dbo.pln_Inicializa** (procedure) — Limpia todos los datos de planificación de una unidad en la versión oficial del ejercicio (balances de captura, desgloses, pases e indicadores). · Tablas: pln_DesgloseIndicadorGrupo, pln_DesgloseIndicadorGrupoPeriodo, pln_DesgloseIngresos, pln_DesglosePartidas, pln_DesgloseServicioPeriodo, pln_DesgloseServicios
+- **dbo.pln_InicializaRealPeriodo** (procedure) — Borra los reales de indicadores de una unidad y periodo (o fecha) para recargarlos. · Tablas: pln_RealIndicador, pln_RealIndicadorCentro, pln_RealIndicadorCentroPeriodo, pln_RealIndicadorFecha, pln_RealIndicadorPeriodo, pln_RealIndicadorperiodo
+- **dbo.pln_LimpiaPresup** (procedure) — Desconfirma (estado 2→1) los balances de una versión/unidad y devuelve la lista de los que estaban confirmados. · Tablas: pln_BalanceCaptura, pln_MyCentros, pln_MyCuentas, pln_MySubelementos, pln_PlanIndicador, pln_PlanIndicadorCentro
+- **dbo.pln_ListaIndicadorAgregado** (procedure) — Lista los indicadores con modo agregado, de plan o de real. · Tablas: pln_Indicador, pln_ModoAgr
+- **dbo.pln_ListaIndicadorCalculado** (procedure) — Lista los indicadores con modo calculado, de plan o de real. · Tablas: pln_Indicador, pln_ModoCalculado, pln_indicadorUdad
+- **dbo.pln_ListaIndicadorEditado** (procedure) — Lista los grupos e indicadores de captura manual de real con sus valores por periodo o fecha. · Tablas: pln_GrupoIndicadores, pln_Indicador, pln_RealIndicador, pln_RealIndicadorFecha, pln_RealIndicadorPeriodo
+- **dbo.pln_ListaIndicadorFuncion** (procedure) — Lista los indicadores con modo función, de plan o de real. · Tablas: pln_Indicador, pln_ModoFuncion
+- **dbo.pln_ListaIndicadores** (procedure) — Lista los indicadores de un grupo con su estimado y real anterior. · Tablas: pln_GrupoIndicadores, pln_Indicador, pln_IndicadorValor, pln_ModoIndicador
+- **dbo.pln_ListaValidaciones** (procedure) — Lista las validaciones asignadas a una unidad. · Tablas: pln_Validacion, pln_ValidacionUdad
+- **dbo.pln_LlenarSRG** (procedure) — Carga inicial del nomenclador SRG cubano: sectores, ramas y grupos económicos. · Tablas: gen_ent_grupo, gen_ent_rama, gen_ent_sector
+- **dbo.pln_Mostrartraspaso** (procedure) — Muestra el detalle de partidas (cuenta, centro, subelemento, tipo de fila) de los traspasos de un plan. · Tablas: gen_area, gen_periodo, pln_DesglosePartidas, pln_FilaBalCta, pln_FilaBalPartida, pln_FilaBalance
+- **dbo.pln_MuestraFilasTalon** (procedure) — Lista las filas de los talones con su tipo y el detalle del desglose (servicios, partidas, ingresos, costos). · Tablas: pln_FilaCalculada, pln_FilaIndicador, pln_FilaTalon, pln_Filadesglosada, pln_Indicador, pln_tipoFila
+- **dbo.pln_OprActividad** (procedure) — CRUD de actividad económica: código, descripción, cuenta de ingreso y sus cuentas de gasto y centros de costo. · Tablas: pln_ActividadCtaGasto, pln_ActividadCtroCosto, pln_CodActividad
+- **dbo.pln_OprAreaPlan** (procedure) — Mantiene el área de planificación indirecta: cuentas MN/MLC y sus centros asociados. · Tablas: pln_AreasIndirectas
+- **dbo.pln_OprAsocTalonProd** (procedure) — Asocia o desasocia un talón con una producción. · Tablas: pln_AsocTalonProd
+- **dbo.pln_OprBalance** (procedure) — CRUD del balance/proforma (cabecera): crea el plan de la unidad/versión si no existe. · Tablas: pln_Balance, pln_BalanceCaptura, pln_BalancePendiente, pln_Balance_historia, pln_ComentarioFilaBalance, pln_DesgloseIndicadorGrupo
+- **dbo.pln_OprCargo** (procedure) — CRUD de cargos (puestos de trabajo). · Tablas: gen_cargo
+- **dbo.pln_OprClasificacion** (procedure) — CRUD de clasificaciones de modificaciones. · Tablas: pln_ClasificacionModificaciones
+- **dbo.pln_OprCompraMaterial** (procedure) — CRUD del plan de compras de un material: consumo, existencias inicial/final y necesidad (necesidad = consumo − existencia inicial + existencia final). · Tablas: pln_PlanCompras
+- **dbo.pln_OprConceptoRest** (procedure) — CRUD de conceptos restringidos (límites presupuestarios). · Tablas: pln_ConceptoRest, pln_ConceptoRestAgr
+- **dbo.pln_OprConceptoRestAgr** (procedure) — Define los elementos de agregación de un concepto restringido: grupos, rango SRG, epígrafes, partidas, incisos, cuentas e indicador. · Tablas: pln_ConceptoRestAgr
+- **dbo.pln_OprConfImpuestEmp** (procedure) — CRUD de la configuración de impuestos empresariales por ejercicio, subelemento y porciento (fijo o variable). · Tablas: pln_ConfImpuestosEmp
+- **dbo.pln_OprConfMaterial** (procedure) — CRUD de precios MN/MLC de un material por ejercicio. · Tablas: pln_ConfMaterial
+- **dbo.pln_OprConfTasaCambio** (procedure) — CRUD de la tasa de cambio plan por moneda y versión. · Tablas: pln_ConfigTasaCambio
+- **dbo.pln_OprConfigValidacion** (procedure) — Asigna o desasigna validaciones a una unidad o a todas las de un grupo. · Tablas: gen_unidadagrupada, pln_ValidacionUdad
+- **dbo.pln_OprConsumoPeriodo** (procedure) — CRUD del consumo de material por periodo (otros consumos). · Tablas: pln_OtrosConsMaterial
+- **dbo.pln_OprCostodeducidodeProduccion** (procedure) — CRUD del costo deducido de la producción principal por fila de balance. · Tablas: pln_FilaBalCostodeducido, pln_FilaBalCostodeducidoPeriodo
+- **dbo.pln_OprCostodeducidodeProduccionPeriodo** (procedure) — CRUD del volumen por periodo del costo deducido de producción. · Tablas: pln_FilaBalCostodeducidoPeriodo
+- **dbo.pln_OprDeduccionCoProducto** (procedure) — CRUD de la deducción por coproducto en una fila de balance. · Tablas: pln_FilaBalDeduccionCoProd, pln_FilaBalDeduccionCoProdPeriodo
+- **dbo.pln_OprDeduccionCoProductoPeriodo** (procedure) — CRUD del volumen por periodo de la deducción por coproducto. · Tablas: pln_FilaBalDeduccionCoProdPeriodo
+- **dbo.pln_OprDesgProveedor** (procedure) — Registra el desglose por proveedor del plan de compras: inserta o acumula el monto por entidad proveedora. · Tablas: pln_DesgProveedor
+- **dbo.pln_OprDesgloseIndicadorGrupo** (procedure) — CRUD del desglose de un indicador por centro de costo. · Tablas: pln_DesgloseIndicadorGrupo, pln_DesgloseIndicadorGrupoPeriodo
+- **dbo.pln_OprDesgloseIndicadorGrupoPeriodo** (procedure) — CRUD del valor por periodo del desglose de indicador por centro. · Tablas: pln_DesgloseIndicadorGrupoPeriodo
+- **dbo.pln_OprDesgloseIngreso** (procedure) — CRUD del desglose de ingresos por cuenta (crea la fila-cuenta si no existe). · Tablas: pln_DesgloseIngresos, pln_FilaBalCta
+- **dbo.pln_OprDesgloseIngresoPeriodo** (procedure) — CRUD acumulativo del valor por periodo del desglose de ingresos. · Tablas: pln_DesgloseIngresos
+- **dbo.pln_OprDesglosePartida** (procedure) — CRUD del desglose de partidas: cuenta, centro y subelemento por fila de balance. · Tablas: pln_DesglosePartidas, pln_FilaBalCta, pln_FilaBalPartida, pln_FilaBalpartida
+- **dbo.pln_OprDesglosePartidaPeriodo** (procedure) — CRUD acumulativo del valor por periodo del desglose de partidas. · Tablas: pln_DesglosePartidas
+- **dbo.pln_OprDesgloseServicio** (procedure) — CRUD del desglose de servicios por fila de balance. · Tablas: pln_DesgloseServicioPeriodo, pln_DesgloseServicios, pln_FilaBalCta
+- **dbo.pln_OprDesgloseServicioPeriodo** (procedure) — CRUD del valor por periodo del desglose de servicios. · Tablas: pln_DesgloseServicioPeriodo
+- **dbo.pln_OprDestinoPeriodo** (procedure) — CRUD del valor por periodo de un destino de traspaso de gastos. · Tablas: pln_ConfDestinoPeriodo
+- **dbo.pln_OprDestinoTraspasoGasto** (procedure) — CRUD de destinos de traspaso de gastos de un área: destino a producción (con centro) o a actividad (con cuentas MN/MLC y centro). · Tablas: pln_ConfDestinoActividad, pln_ConfDestinoProduccion, pln_ConfDestinoTraspaso, pln_ConfDestinoperiodo
+- **dbo.pln_OprFilaAgregada** (procedure) — Define los elementos de agregación de una fila de talón (grupos, SRG, epígrafes, partidas, incisos, cuentas, indicador). · Tablas: pln_FilaAgregada, pln_filaagregada
+- **dbo.pln_OprFilaBalDesglosadaProd** (procedure) — CRUD de la fila de balance desglosada por producción. · Tablas: pln_DesglosePartidas, pln_FilaBalCta, pln_FilaBalPartida, pln_FilaBalance
+- **dbo.pln_OprFilaBalMateriales** (procedure) — CRUD de la base de cálculo de la fila de materiales (elimina en cascada normas, consumos y gastos). · Tablas: pln_FilaBalMaterial, pln_FilaBalMaterialCta, pln_FilaBalanceConfMaterial, pln_GastoUnitMaterial, pln_NormaConsMaterial, pln_OtrosConsMaterial
+- **dbo.pln_OprFilaBalPeriodo** (procedure) — CRUD del valor por periodo de una fila de balance. · Tablas: pln_FilaBalPeriodo
+- **dbo.pln_OprFilaBalVentas** (procedure) — CRUD de la fila de ventas: surtido, cliente y precio. · Tablas: pln_FilaBalVenta, pln_FilaBalVentaMoneda, pln_FilaBalVentaParteMLC, pln_FilaBalVentaPeriodo, pln_FilaBalVentaPorcientoMLC
+- **dbo.pln_OprFilaBalance** (procedure) — CRUD de fila de balance con comentario e indicador asociado. · Tablas: pln_FilaBalCta, pln_FilaBalIndicador, pln_FilaBalPartida, pln_FilaBalance
+- **dbo.pln_OprFilaCalculada** (procedure) — CRUD de fila calculada: expresión, dependencias, fila que ajusta en el periodo siguiente e incidencias (cuenta/centro/subelemento/indicador). · Tablas: pln_FilaCalculada, pln_IncidenciaFila, pln_IncidenciaFilaCentro, pln_IncidenciaFilaCuenta, pln_IncidenciaFilaIndProd, pln_IncidenciaFilaIndicador
+- **dbo.pln_OprFilaDesglosada** (procedure) — CRUD de fila desglosada (servicios/partidas/ingresos/costos) con sus incidencias. · Tablas: pln_FilaDesglosada, pln_IncidenciaFila, pln_IncidenciaFilaCentro, pln_IncidenciaFilaCuenta, pln_IncidenciaFilaSubElm
+- **dbo.pln_OprFilaEditada** (procedure) — CRUD de especializaciones de fila editada: no totalizable, atípica en agregación, ajuste de periodo siguiente e incidencias. · Tablas: pln_IncidenciaFila, pln_IncidenciaFilaCentro, pln_IncidenciaFilaCuenta, pln_IncidenciaFilaIndProd, pln_IncidenciaFilaIndicador, pln_IncidenciaFilaSubElm
+- **dbo.pln_OprFilaIndicador** (procedure) — Asocia (inserta, cambia o elimina) un indicador a una fila de talón. · Tablas: pln_FilaIndicador
+- **dbo.pln_OprFilaModeloNotif** (procedure) — CRUD de fila de modelo de notificación: concepto restringido, orden, clasificación de límite y expresión calculada opcional. · Tablas: pln_FilaModeloNotif, pln_FilaModeloNotifCalculada
+- **dbo.pln_OprFilaModificacion** (procedure) — CRUD de fila de modificación de concepto restringido: planificado, variación y valor. · Tablas: pln_FilaModificacion
+- **dbo.pln_OprFilaNotificacion** (procedure) — CRUD del valor de una fila dentro de una notificación oficial. · Tablas: pln_FilaNotificacion
+- **dbo.pln_OprFilaTalon** (procedure) — CRUD de fila de talón: número, descripción, tipo, orden, UM en valor y fila padre. · Tablas: pln_FilaAgregada, pln_FilaAjustePeriodo, pln_FilaAtipicaAgr, pln_FilaCalculada, pln_FilaDesglosada, pln_FilaIndicador
+- **dbo.pln_OprGastoPeriodo** (procedure) — CRUD del gasto de material por periodo. · Tablas: pln_OtrosGastosMaterial
+- **dbo.pln_OprGastoPeriodoMO** (procedure) — CRUD del gasto de mano de obra por periodo. · Tablas: pln_GastosMObra
+- **dbo.pln_OprGastoUnitMObra** (procedure) — CRUD del gasto unitario de mano de obra por centro y subelemento; rechaza duplicados. · Tablas: pln_FilaBalMObra, pln_GastoUnitMObra
+- **dbo.pln_OprGastoUnitMaterial** (procedure) — CRUD del gasto unitario de material por centro y subelemento; rechaza duplicados. · Tablas: pln_FilaBalMaterial, pln_GastoUnitMaterial
+- **dbo.pln_OprGastosTotMObra** (procedure) — CRUD del gasto total de mano de obra por centro, subelemento y cuenta; rechaza duplicados. · Tablas: pln_FilaBalMObra, pln_filaBalMO_Cta
+- **dbo.pln_OprImpuestEmp** (procedure) — CRUD de impuestos empresariales de nómina. · Tablas: nom_impuestos_empresariales
+- **dbo.pln_OprImpuestVar** (procedure) — CRUD del porciento de impuesto variable por impuesto y cargo. · Tablas: pln_ConfImpuestoVariable
+- **dbo.pln_OprIndicadorValor** (procedure) — CRUD del estimado y real anterior de un indicador por ejercicio y unidad; devuelve los indicadores calculados que dependen de él. · Tablas: pln_Indicador, pln_IndicadorValor, pln_ModoCalculado, pln_indicador
+- **dbo.pln_OprIndicadorValorCentro** (procedure) — CRUD del estimado y real anterior de un indicador por centro de costo. · Tablas: pln_IndicadorValorCentro
+- **dbo.pln_OprInsumoProdPropia** (procedure) — CRUD del insumo de producción propia por fila de balance (producción y centro). · Tablas: pln_FilaBalInsumos, pln_FilaBalInsumosPeriodo
+- **dbo.pln_OprInsumoProdPropiaPeriodo** (procedure) — CRUD del volumen por periodo del insumo de producción propia. · Tablas: pln_FilaBalInsumosPeriodo
+- **dbo.pln_OprMaterial** (procedure) — CRUD del nomenclador jerárquico de materiales: código, descripción, UM y subelementos MN/MLC. · Tablas: pln_ConfMaterial, pln_Material, pln_MaterialNivelClasInventario, pln_MaterialProducto
+- **dbo.pln_OprModeloNotif** (procedure) — CRUD del modelo de notificación oficial con sus filas (elimina en cascada). · Tablas: pln_FilaModeloNotif, pln_FilaModeloNotifCalculada, pln_ModeloNotif, pln_filaModeloNotif
+- **dbo.pln_OprModificacion** (procedure) — CRUD de la modificación a un concepto restringido: clasificación, consecutivo, fecha, referencia, estado, emisión y alcance (entidad o grupo). · Tablas: pln_FilaModificacion, pln_Modificacion, pln_ModificacionEntidad, pln_ModificacionGrupo
+- **dbo.pln_OprModoAgregado** (procedure) — Define los elementos de agregación de un modo de indicador (grupos, SRG, epígrafes, partidas, incisos, cuentas). · Tablas: pln_ModoAgr
+- **dbo.pln_OprModoCalculado** (procedure) — CRUD de la expresión y dependencias de un modo calculado. · Tablas: pln_ModoCalculado
+- **dbo.pln_OprModoIndicador** (procedure) — CRUD del tipo de modo de indicador; al eliminar propaga al modo agregado. · Tablas: pln_ModoIndicador
+- **dbo.pln_OprModofuncion** (procedure) — CRUD del modo función: función asociada y sus parámetros. · Tablas: pln_Modofuncion, pln_parametrovalor
+- **dbo.pln_OprNorma** (procedure) — CRUD de norma de gasto con sus parámetros (elimina parámetros en cascada). · Tablas: pln_Normas, pln_ParametrosNorma
+- **dbo.pln_OprNormaConsMaterial** (procedure) — CRUD de la norma de consumo de material por centro; rechaza duplicados. · Tablas: pln_FilaBalMaterial, pln_NormaConsMaterial
+- **dbo.pln_OprNotificacionOficial** (procedure) — CRUD de notificación oficial; impide más de una notificación para la misma unidad/entidad/grupo en el ejercicio. · Tablas: pln_FilaNotificacion, pln_Notificacion, pln_NotificacionEntidad, pln_NotificacionGrupo
+- **dbo.pln_OprOtrosConsMaterial** (procedure) — CRUD de otros consumos de material por centro, material y cuentas MN/MA; rechaza duplicados. · Tablas: pln_FilaBalMaterial, pln_FilaBalMaterialCta
+- **dbo.pln_OprOtrosGastosMaterial** (procedure) — CRUD de otros gastos de material por centro, subelemento y cuenta; rechaza duplicados. · Tablas: pln_FilaBalMaterial, pln_FilaBalMaterialCta
+- **dbo.pln_OprParametroNorma** (procedure) — CRUD de la asociación parámetro↔norma. · Tablas: pln_ParametrosNorma
+- **dbo.pln_OprPlanIndicador** (procedure) — CRUD del total planificado de un indicador en una unidad/versión: crea el plan si no existe y devuelve los indicadores calculados dependientes. · Tablas: pln_Indicador, pln_ModoCalculado, pln_PlanIndicador, pln_PlanIndicadorPeriodo, pln_Planes, pln_indicador
+- **dbo.pln_OprPlanIndicadorPeriodo** (procedure) — CRUD del valor por periodo del plan de un indicador. · Tablas: pln_PlanIndicadorPeriodo
+- **dbo.pln_OprProduccion** (procedure) — CRUD de producción con su configuración contable completa: cuentas de ingreso/proceso/gasto MN/MLC, unidad de costo e indicadores de venta y de costo (mercantil, bruta, predeterminado, plan). · Tablas: pln_CodProduccion, pln_CodSurtido, pln_ConfProduccion, pln_ConfSurtido, pln_ProduccionCtroCosto
+- **dbo.pln_OprProduccionParaInsumoPeriodo** (procedure) — CRUD del volumen por periodo de la producción destinada a insumo. · Tablas: pln_FilaBalProdParaInsumoPeriodo
+- **dbo.pln_OprProduccionParaInsumos** (procedure) — CRUD de la producción para insumos: destino y tipo de destino. · Tablas: pln_FilaBalProdParaInsumoPeriodo, pln_FilaBalProdParaInsumos
+- **dbo.pln_OprProformaActividad** (procedure) — CRUD de la proforma (balance) de una actividad. · Tablas: pln_Balance, pln_BalanceActividad, pln_BalancePendiente, pln_Balance_Historia, pln_FilaBalance, pln_Planes
+- **dbo.pln_OprProformaArea** (procedure) — CRUD de la proforma (balance) de un área de gastos indirectos. · Tablas: pln_Balance, pln_BalanceArea, pln_BalancePendiente, pln_Balance_Historia, pln_FilaBalance, pln_Planes
+- **dbo.pln_OprProformaProd** (procedure) — CRUD de la proforma (balance) de una producción. · Tablas: pln_Balance, pln_BalancePendiente, pln_BalanceProduccion, pln_Balance_Historia, pln_FilaBalance, pln_Planes
+- **dbo.pln_OprRealIndicador** (procedure) — CRUD del total real de un indicador por ejercicio y unidad; devuelve los indicadores calculados que dependen de él. · Tablas: pln_Indicador, pln_ModoCalculado, pln_RealIndicador, pln_RealIndicadorPeriodo, pln_indicador
+- **dbo.pln_OprRealIndicadorCentro** (procedure) — CRUD del real de un indicador por centro de costo. · Tablas: pln_RealIndicadorCentro
+- **dbo.pln_OprRealIndicadorCentroPeriodo** (procedure) — CRUD del valor y acumulado por periodo y centro del real de un indicador. · Tablas: pln_RealIndicadorCentroPeriodo
+- **dbo.pln_OprRealIndicadorFecha** (procedure) — Reemplaza el valor real de un indicador en una fecha (borra e inserta).
+- **dbo.pln_OprRealIndicadorPeriodo** (procedure) — CRUD del valor y acumulado por periodo del real de un indicador; actualiza el total del real. · Tablas: pln_RealIndicador, pln_RealIndicadorPeriodo, pln_RealIndicadorperiodo
+- **dbo.pln_OprRelProducto** (procedure) — Relaciona un material con un producto (hoja) o con un nivel de clasificación de inventario.
+- **dbo.pln_OprSalCargo** (procedure) — CRUD del salario por cargo y ejercicio. · Tablas: pln_ConfCargo
+- **dbo.pln_OprSurtido** (procedure) — CRUD del surtido de una producción con su configuración de cuentas e indicadores de venta MN/MLC. · Tablas: pln_CodSurtido, pln_ConfSurtido
+- **dbo.pln_OprTalon** (procedure) — CRUD del talón (plantilla de captura o reporte): descripción, número, tipo y entidad de captura. · Tablas: pln_AsocTalonProd, pln_FilaAgregada, pln_FilaAjustePeriodo, pln_FilaAtipicaAgr, pln_FilaCalculada, pln_FilaDesglosada
+- **dbo.pln_OprTiempoPeriodo** (procedure) — CRUD del tiempo de mano de obra por periodo. · Tablas: pln_TiemposMObra
+- **dbo.pln_OprTiempoTotMObra** (procedure) — CRUD del tiempo total de mano de obra por centro, cargo y cuenta. · Tablas: pln_FilaBalMObra, pln_filaBalMO_Cta
+- **dbo.pln_OprTraspasoActividad** (procedure) — CRUD de la configuración de traspaso de una actividad (cuenta destino). · Tablas: pln_ConfTraspasoActividad
+- **dbo.pln_OprTraspasoGasto** (procedure) — CRUD de la configuración de traspaso de gastos de un área: subelementos MN/MA, base de distribución, subelementos base y porciento a distribuir. · Tablas: pln_ConfDestinoActividad, pln_ConfDestinoPeriodo, pln_ConfDestinoProduccion, pln_ConfDestinoTraspaso, pln_ConfTraspasoAreasPeriodo, pln_ConfTraspasoAreasdeGastos
+- **dbo.pln_OprTraspasoProduccion** (procedure) — CRUD de la configuración de traspaso de una producción: centro, cuenta y subelemento destino en MN. · Tablas: pln_ConfTraspasoProduccion
+- **dbo.pln_OprValidacion** (procedure) — CRUD de validaciones: código, descripción, expresión, dependencias y marca de propia; elimina asignaciones en cascada. · Tablas: pln_Validacion, pln_ValidacionUdad
+- **dbo.pln_OprValorParametroNorma** (procedure) — CRUD del valor de un parámetro de norma por versión y unidad (o nivel empresarial). · Tablas: pln_ParametrosNormaValor, pln_planes, pln_version
+- **dbo.pln_OprVentaPeriodo** (procedure) — CRUD acumulativo del volumen de ventas por periodo. · Tablas: pln_FilaBalVentaPeriodo
+- **dbo.pln_OprVentasMoneda** (procedure) — CRUD de la venta en una moneda: surtido, cliente, precio y moneda. · Tablas: pln_FilaBalVenta
+- **dbo.pln_OprVentasParteMlc** (procedure) — CRUD de la parte MLC del precio de venta. · Tablas: pln_FilaBalVenta
+- **dbo.pln_OprVentasPorciento** (procedure) — CRUD del porciento MLC del precio de venta. · Tablas: pln_FilaBalVenta
+- **dbo.pln_Oprparametrovalor** (procedure) — CRUD del valor de un parámetro de una función de modo. · Tablas: pln_parametrovalor
+- **dbo.pln_PasesIndicadorCentroEj** (procedure) — Aplica un pase de ajuste (positivo o negativo) al plan de un indicador por centro, distribuyendo el total en periodos según la cadena periodo=valor. · Tablas: pln_PlanIndicador, pln_PlanIndicadorCentro, pln_PlanIndicadorCentroPeriodo, pln_Planes
+- **dbo.pln_PlanIndCentros** (procedure) — Consolida hacia el plan los estimados y reales anteriores de indicadores capturados por centro. · Tablas: pln_IndicadorValor, pln_IndicadorValorCentro, pln_PlanIndicador, pln_PlanIndicadorCentro, pln_PlanIndicadorCentroPeriodo, pln_planes
+- **dbo.pln_PresupuestoVariasMonedas** (function) — Función que indica si alguna unidad activa presupuesta en una moneda distinta a la moneda contable. · Tablas: gen_moneda, gen_unidadcontable
+- **dbo.pln_RealesIndCentros** (procedure) — Consulta los reales de indicadores por centro y periodo (valor y acumulado). · Tablas: pln_RealIndicador, pln_RealIndicadorCentro, pln_RealIndicadorCentroPeriodo
+- **dbo.pln_RecDocPrimario** (procedure) — Reconstruye el documento primario de un balance: toma los saldos del plan (pln_MyCuentas) y los vuelca como filas del balance con sus totales por periodo. · Tablas: gen_ejercicio, gen_mascara, gen_periodo, gen_unidadcontable, pln_Cuentas, pln_FilaBalance
+- **dbo.pln_ReconstruyePresup** (procedure) — Reconstruye el presupuesto (pases de cuentas, centros e indicadores) a partir de los balances confirmados de una versión y unidad. · Tablas: gen_moneda, pln_BalanceCaptura, pln_FilaBalIndicador, pln_Indicador, pln_ModoIndicador, pln_MyCentros
+- **dbo.pln_RepBalanceDesag** (procedure) — Reporte desagregado por periodo de un balance: filas del talón × periodos. · Tablas: gen_ejercicio, gen_periodo, pln_FilaBalPeriodo, pln_Filatalon, pln_TalonCaptura, pln_Version
+- **dbo.pln_RepCCosto_ElmGasto** (procedure) — Reporte de gastos por centro de costo y elemento/inciso/partida, con filtros de columnas, centros, cuentas y rango. · Tablas: gen_mascara, gen_moneda, gen_unidadagrupada, pln_MyCentros, pln_MyCuentas, pln_MySubElementos
+- **dbo.pln_RepIndGruposDesag** (procedure) — Reporte del desglose de indicadores por centro y periodo de un balance. · Tablas: gen_ejercicio, gen_periodo, pln_DesgloseIndicadorGrupo, pln_DesgloseIndicadorGrupoPeriodo, pln_Filatalon, pln_Version
+- **dbo.pln_RepIngresosDesag** (procedure) — Reporte del desglose de ingresos por cuenta y periodo de un balance. · Tablas: gen_ejercicio, gen_periodo, pln_DesgloseIngresos, pln_Filatalon, pln_Version, pln_filaBalCta
+- **dbo.pln_RepMaterialesDesag** (procedure) — Reporte de materiales de un balance: material, UM, norma y consumo. · Tablas: gen_medida, pln_ConfMaterial, pln_NormaConsMaterial, pln_OtrosConsMaterial, pln_Version, pln_balance
+- **dbo.pln_RepNormaUnit** (procedure) — Reporte de normas unitarias por grupo SRG: nivel de actividad, valor normado y gasto planificado. · Tablas: gen_unidadcontable, pln_AsocGrupoNorma, pln_AsocGrupoNormaEpig, pln_MyCentros, pln_MyCuentas, pln_MySubElementos
+- **dbo.pln_RepNormaUnitConsolidado** (procedure) — Consolidado de normas unitarias por grupos normados, restringido a las unidades del usuario. · Tablas: gen_ent_grupo, pln_AsocGrupoNorma, pln_AsocGrupoNormaEpig, pln_MyCentros, pln_MyCuentas, pln_MySubElementos
+- **dbo.pln_RepPITS** (procedure) — Reporte de servicios (PITS): tarifa × nivel de actividad = importe, por servicio de una versión/unidad. · Tablas: gen_medida, pln_DesgloseServicios, pln_balance, pln_confServicios, pln_filabalance, pln_filabalcta
+- **dbo.pln_RepPartidasDesag** (procedure) — Reporte del desglose de partidas (cuenta/centro/subelemento) por periodo de un balance. · Tablas: gen_ejercicio, gen_periodo, pln_DesglosePartidas, pln_Filatalon, pln_Version, pln_filaBalCta
+- **dbo.pln_RepPlanCtaCentros** (procedure) — Reporte del plan por cuentas y centros a un nivel de cuenta, con conversión de moneda por tasa plan. · Tablas: gen_ejercicio, gen_mascara, gen_moneda, gen_periodo, pln_MyCuentas, pln_Planes
+- **dbo.pln_RepPlanCtaEgresos** (procedure) — Reporte de egresos del plan por cuenta y periodo, acumulado o del periodo. · Tablas: gen_mascara, gen_moneda, gen_periodo, pln_MyCuentas, pln_Planes, pln_Version
+- **dbo.pln_RepPlanCtaEjec** (procedure) — Reporte de cuentas del plan con el ejecutado contable (plan vs ejecución). · Tablas: gen_mascara, gen_moneda, gen_periodo, nom_config_cuentasFluctuacion, pln_MyCuentas, pln_Planes
+- **dbo.pln_RepPlanEjecucionInd** (procedure) — Reporte plan vs ejecución de indicadores: total plan, estimado, real anterior, real del periodo y real acumulado. · Tablas: pln_Indicador, pln_IndicadorValor, pln_PlanIndicadorPeriodo, pln_Planes, pln_RealIndicador, pln_RealIndicadorPeriodo
+- **dbo.pln_RepPlanGastos** (procedure) — Reporte del plan de gastos por cuenta y centro a los niveles dados, con tasa de cambio. · Tablas: gen_ejercicio, gen_mascara, gen_moneda, gen_periodo, pln_MyCentros, pln_MyCuentas
+- **dbo.pln_RepPlanGastosEjec** (procedure) — Reporte del plan de gastos con el ejecutado contable por periodo (acumulado o no). · Tablas: gen_mascara, gen_moneda, gen_periodo, nom_config_cuentasFluctuacion, pln_MyCentros, pln_MyCuentas
+- **dbo.pln_RepPlanInd** (procedure) — Reporte del plan de indicadores por periodo: total, estimado y real anterior, para una unidad o grupo. · Tablas: gen_ejercicio, gen_medida, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_Indicador
+- **dbo.pln_RepPlanIndCentro** (procedure) — Reporte del plan de indicadores por centro de costo y periodo. · Tablas: gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_IndicadorValor, pln_IndicadorValorCentro
+- **dbo.pln_RepPlanProd** (procedure) — Reporte del plan de producción: ventas, insumos, producción terminada y en proceso (inicial/final). · Tablas: gen_medida, pln_Balance, pln_BalanceProduccion, pln_FilaBalance, pln_Produccion, pln_filaTalon
+- **dbo.pln_RepPlanProdDesag** (procedure) — Reporte desagregado por periodo del plan de producción: producción, ventas e insumos. · Tablas: gen_ejercicio, gen_medida, gen_periodo, pln_Balance, pln_BalanceProduccion, pln_FilaBalPeriodo
+- **dbo.pln_RepPlanProdSurtido** (procedure) — Reporte del plan de producción por surtido. · Tablas: gen_medida, pln_produccion, pln_surtido
+- **dbo.pln_RepPresupArea** (procedure) — Reporte del presupuesto de un área por cuenta, centro y subelemento, con columnas por periodo. · Tablas: gen_area, gen_ejercicio, gen_periodo, pln_MyCentros, pln_MyCuentas, pln_MySubelementos
+- **dbo.pln_RepPresupAreaCta** (procedure) — Reporte del presupuesto de un área por cuenta. · Tablas: gen_area, gen_ejercicio, gen_periodo, pln_MyCentros, pln_MyCuentas, pln_MySubElementos
+- **dbo.pln_RepPresupAreaCtro** (procedure) — Reporte del presupuesto de un área por cuenta y centro, restringido a los centros del usuario. · Tablas: gen_area, gen_ejercicio, gen_periodo, pln_MyCentros, pln_MyCuentas, pln_MySubelementos
+- **dbo.pln_RepPresupAreaSubElem** (procedure) — Reporte del presupuesto de un área por subelemento. · Tablas: gen_area, gen_ejercicio, gen_periodo, pln_MyCentros, pln_MyCuentas, pln_MySubelementos
+- **dbo.pln_RepRealInd** (procedure) — Reporte de reales de indicadores por periodo. · Tablas: gen_ejercicio, gen_medida, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_Indicador
+- **dbo.pln_RepRealIndCentros** (procedure) — Reporte de reales de indicadores por centro y periodo. · Tablas: gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_RealIndicador, pln_RealIndicadorCentro
+- **dbo.pln_RepSRG_IncEpig** (procedure) — Reporte del plan por estructura SRG (sector/rama/grupo) cruzado con incisos, epígrafes o partidas. · Tablas: gen_ent_grupo, gen_ent_rama, gen_ent_sector, pln_MyCentros, pln_MyCuentas, pln_MySubElementos
+- **dbo.pln_RepServiciosDesag** (procedure) — Reporte del desglose de servicios por periodo de un balance. · Tablas: gen_ejercicio, gen_periodo, pln_DesgloseServicioPeriodo, pln_DesgloseServicios, pln_Filatalon, pln_Version
+- **dbo.pln_RepUnidad_CCosto_IncEpig** (procedure) — Reporte del plan por unidad y centro de costo cruzado con incisos, epígrafes o partidas. · Tablas: gen_unidadcontable, pln_MyCentros, pln_MyCuentas, pln_MySubElementos, pln_Planes
+- **dbo.pln_RepUnidad_SRG_IncEpig** (procedure) — Reporte del plan por unidad y estructura SRG cruzado con incisos, epígrafes o partidas. · Tablas: gen_ent_grupo, gen_ent_rama, gen_ent_sector, gen_unidadcontable, pln_MyCentros, pln_MyCuentas
+- **dbo.pln_RepUtilidad** (procedure) — Reporte de utilidad (ingresos menos costos y gastos) por nivel de cuenta, unidad o grupo, para un periodo o rango de fechas. · Tablas: gen_grupounidad, gen_mascara, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_Balance
+- **dbo.pln_RepUtilidadProd** (procedure) — Reporte de utilidad por producción: ingresos MN/MLC, costo y utilidad. · Tablas: gen_medida, pln_FilaBalCta, pln_FilaBalance, pln_FilaTalon, pln_Produccion, pln_balance
+- **dbo.pln_ResPlanGrupoInd** (procedure) — Resumen del plan de un grupo de indicadores con conversión a moneda de presupuesto. · Tablas: gen_medida, gen_moneda, gen_unidadagrupada, pln_Indicador, pln_IndicadorValor, pln_ModoIndicador
+- **dbo.pln_ResPlanIndicador** (procedure) — Resumen del plan de un indicador: total, estimado y real anterior, con tasa de cambio. · Tablas: gen_ejercicio, gen_moneda, gen_periodo, pln_IndicadorValor, pln_ModoIndicador, pln_PlanIndicador
+- **dbo.pln_ResRealAgrInd** (procedure) — Agrega los reales de indicadores capturados en contabilidad para un grupo de unidades (tabla temporal global). · Tablas: gen_grupounidad, gen_medida, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador
+- **dbo.pln_ResRealCentrosAgrInd** (procedure) — Agrega los reales de indicadores por centro para un grupo de unidades. · Tablas: gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_RealIndicador, pln_RealIndicadorCentro, pln_RealIndicadorCentroPeriodo
+- **dbo.pln_ResRealGrupoInd** (procedure) — Resumen de reales de un grupo de indicadores (prepara la tabla temporal para visualización). · Tablas: gen_medida, pln_Indicador, pln_ModoIndicador, pln_RealIndicador
+- **dbo.pln_ResRealIndicador** (procedure) — Detalle por periodo del real de un indicador: valor del periodo y acumulado. · Tablas: gen_ejercicio, gen_periodo, pln_Indicador, pln_ModoIndicador, pln_RealIndicador, pln_RealIndicadorPeriodo
+- **dbo.pln_RestriccionesVigentes** (procedure) — Calcula las restricciones (límites) vigentes combinando modificaciones y notificaciones, para una unidad, un grupo o una entidad. · Tablas: gen_moneda, pln_ClasificacionLimite, pln_ConceptoRest, pln_VistaUnidadPresupuesto, pln_version
+- **dbo.pln_RestriccionesVigentesEjec** (procedure) — Igual que pln_RestriccionesVigentes pero añadiendo el ejecutado del periodo (control plan vs ejecución de límites). · Tablas: pln_ClasificacionLimite, pln_ConceptoRest
+- **dbo.pln_ResultadoIndicador** (function) — Función que devuelve el valor de un indicador (suma del plan) o su expresión, según el tipo de modo (directo vs calculado). · Tablas: pln_Indicador, pln_ModoCalculado, pln_ModoIndicador, pln_PlanIndicador, pln_Planes
+- **dbo.pln_RpteUnidadesRestricciones** (procedure) — Reporte de unidades con sus restricciones incumplidas. · Tablas: gen_unidadcontable
+- **dbo.pln_SalvarEntidad** (procedure) — Guarda (inserta o actualiza) una entidad asociada: REUP, nombre, tipo y unidad. · Tablas: pln_EntidadAsoc
+- **dbo.pln_SalvarParametro** (procedure) — Guarda (inserta o actualiza) un parámetro de norma. · Tablas: pln_Parametro
+- **dbo.pln_SePuedeDesactivarIndicador** (function) — Función que verifica si un indicador puede desactivarse: no debe estar referenciado en fórmulas, validaciones, filas de talón ni tener datos. · Tablas: pln_filaBalIndicador, pln_filaIndicador, pln_indicador, pln_modocalculado, pln_planIndicador, pln_realIndicador
+- **dbo.pln_SelActividad** (procedure) — Consulta actividades: lista o detalle con sus cuentas y centros. · Tablas: pln_ActividadCtaGasto, pln_ActividadCtroCosto, pln_CodActividad
+- **dbo.pln_SelAreaPlan** (procedure) — Consulta áreas de planificación indirecta y sus centros asociados. · Tablas: gen_area, pln_AreasIndirectas
+- **dbo.pln_SelBalance** (procedure) — Consulta balances/proformas: lista por versión o detalle de uno. · Tablas: pln_Balance, pln_BalanceCaptura, pln_EntidadAsoc, pln_balance, pln_planes
+- **dbo.pln_SelCalculoNorma** (procedure) — Consulta las asociaciones de grupos normados (grupo, inciso, epígrafe, indicador) para el cálculo de normas. · Tablas: pln_AsocGrupoNorma, pln_AsocGrupoNormaEpig, pln_ParametrosNormaValor, pln_planIndicador, pln_planes
+- **dbo.pln_SelCompraMaterial** (procedure) — Consulta el plan de compras de materiales por unidad, versión o material. · Tablas: pln_PlanCompras
+- **dbo.pln_SelConceptoRest** (procedure) — Consulta conceptos restringidos (lista o uno). · Tablas: pln_ConceptoRest
+- **dbo.pln_SelConceptoRestAgr** (procedure) — Consulta los elementos de agregación definidos para un concepto restringido. · Tablas: pln_ConceptoRestAgr
+- **dbo.pln_SelConfMaterial** (procedure) — Consulta los precios MN/MLC de un material por ejercicio. · Tablas: pln_ConfMaterial
+- **dbo.pln_SelConfTasaCambio** (procedure) — Consulta la tasa plan de una moneda en una versión. · Tablas: pln_ConfigTasaCambio
+- **dbo.pln_SelConsumoPeriodo** (procedure) — Consulta los consumos de material por periodo de una fila. · Tablas: gen_periodo, pln_OtrosConsMaterial
+- **dbo.pln_SelCostodeducidodeProduccion** (procedure) — Consulta los costos deducidos de producción de una fila de balance. · Tablas: pln_FilaBalCostodeducido
+- **dbo.pln_SelCostodeducidodeProduccionPeriodo** (procedure) — Consulta los volúmenes por periodo del costo deducido. · Tablas: gen_periodo, pln_FilaBalCostodeducidoPeriodo
+- **dbo.pln_SelDeduccionCoProducto** (procedure) — Consulta las deducciones por coproducto de una fila de balance. · Tablas: pln_FilaBalDeduccionCoProd
+- **dbo.pln_SelDeduccionCoProductoPeriodo** (procedure) — Consulta los volúmenes por periodo de la deducción por coproducto. · Tablas: gen_periodo, pln_FilaBalDeduccionCoProdPeriodo
+- **dbo.pln_SelDesgProveedor** (procedure) — Consulta el desglose por proveedor del plan de compras. · Tablas: pln_DesgProveedor
+- **dbo.pln_SelDesgloseIndicadorGrupo** (procedure) — Consulta los desgloses de indicador por centro de una fila de balance. · Tablas: pln_DesgloseIndicadorGrupo
+- **dbo.pln_SelDesgloseIndicadorGrupoPeriodo** (procedure) — Consulta los valores por periodo de un desglose de indicador. · Tablas: pln_DesgloseIndicadorGrupoPeriodo
+- **dbo.pln_SelDesgloseIngreso** (procedure) — Consulta los desgloses de ingreso (filas-cuenta) de una fila de balance. · Tablas: pln_FilaBalCta
+- **dbo.pln_SelDesgloseIngresoPeriodo** (procedure) — Consulta los valores por periodo del desglose de ingresos. · Tablas: gen_periodo, pln_DesgloseIngresos
+- **dbo.pln_SelDesglosePartida** (procedure) — Consulta los desgloses de partida de una fila de balance, con filtro opcional de moneda. · Tablas: pln_FilaBalCTa, pln_FilaBalPartida
+- **dbo.pln_SelDesglosePartidaPeriodo** (procedure) — Consulta los valores por periodo del desglose de partidas. · Tablas: gen_periodo, pln_DesglosePartidas
+- **dbo.pln_SelDesgloseServicio** (procedure) — Consulta los desgloses de servicio con su tarifa e indicador asociado. · Tablas: pln_ConfServicios, pln_DesgloseServicios, pln_FilaBalCta
+- **dbo.pln_SelDesgloseServicioPeriodo** (procedure) — Consulta los valores por periodo del desglose de servicios. · Tablas: gen_periodo, pln_DesgloseServicioPeriodo
+- **dbo.pln_SelDestinoPeriodo** (procedure) — Consulta los valores por periodo de los destinos de traspaso. · Tablas: gen_periodo, pln_ConfDestinoPeriodo
+- **dbo.pln_SelDestinoTraspasoGasto** (procedure) — Consulta los destinos de traspaso de gastos configurados para un área. · Tablas: pln_ConfDestinoActividad, pln_ConfDestinoProduccion, pln_ConfDestinoTraspaso, pln_Produccion, pln_actividad
+- **dbo.pln_SelFilaAgregada** (procedure) — Consulta los elementos de agregación definidos para una fila de talón. · Tablas: pln_filaagregada
+- **dbo.pln_SelFilaBalDesglosadaProd** (procedure) — Consulta la fila de balance desglosada con su tipo de fila. · Tablas: pln_FilaBalCta, pln_FilaBalPartida, pln_FilaBalance, pln_filaTalon
+- **dbo.pln_SelFilaBalManoObra** (procedure) — Consulta la base de cálculo de mano de obra de una fila de balance. · Tablas: pln_BaseCalculoManoObra
+- **dbo.pln_SelFilaBalMateriales** (procedure) — Consulta la configuración (base de cálculo) de la fila de materiales. · Tablas: pln_FilaBalanceConfMaterial
+- **dbo.pln_SelFilaBalPeriodo** (procedure) — Consulta los valores por periodo de una fila de balance. · Tablas: gen_periodo, pln_FilaBalPeriodo
+- **dbo.pln_SelFilaBalVentas** (procedure) — Consulta las filas de venta de un balance. · Tablas: pln_filaBalVenta
+- **dbo.pln_SelFilaBalance** (procedure) — Consulta las filas de un balance: lista o detalle con tipo de fila, incidencias y comentarios. · Tablas: pln_ComentarioFilaBalance, pln_FilaBalCta, pln_FilaBalIndicador, pln_FilaBalPartida, pln_FilaBalance, pln_FilaDesglosada
+- **dbo.pln_SelFilaCalculada** (procedure) — Consulta la definición de una fila calculada: expresión, dependencias e incidencias. · Tablas: pln_FilaAjustePeriodo, pln_FilaCalculada, pln_IncidenciaFilaCentro, pln_IncidenciaFilaCuenta, pln_IncidenciaFilaIndProd, pln_IncidenciaFilaIndicador
+- **dbo.pln_SelFilaDesglosada** (procedure) — Consulta la definición de una fila desglosada y sus incidencias. · Tablas: pln_FilaDesglosada
+- **dbo.pln_SelFilaEditada** (procedure) — Consulta la definición completa de una fila editada: especializaciones e incidencias. · Tablas: pln_FilaAjustePeriodo, pln_FilaAtipicaAgr, pln_FilaNoTotalizable, pln_Filatalon, pln_IncidenciaFilaCentro, pln_IncidenciaFilaCuenta
+- **dbo.pln_SelFilaIndicador** (procedure) — Consulta el indicador asociado a una fila de talón. · Tablas: pln_FilaIndicador
+- **dbo.pln_SelFilaModeloNotif** (procedure) — Consulta las filas de un modelo de notificación con su clasificación de límite y expresión. · Tablas: pln_ClasificacionLimite, pln_FilaModeloNotif, pln_FilaModeloNotifCalculada
+- **dbo.pln_SelFilaModificacion** (procedure) — Consulta las filas de una modificación de concepto restringido. · Tablas: pln_ClasificacionLimite, pln_FilaModificacion
+- **dbo.pln_SelFilaNotificacion** (procedure) — Consulta los valores de las filas de una notificación oficial. · Tablas: pln_FilaNotificacion
+- **dbo.pln_SelFilaTalon** (procedure) — Consulta las filas de un talón (lista ordenada o una fila). · Tablas: pln_FilaTalon
+- **dbo.pln_SelGastoPeriodo** (procedure) — Consulta los gastos de material por periodo de una fila. · Tablas: gen_periodo, pln_OtrosGastosMaterial
+- **dbo.pln_SelGastoPeriodoMO** (procedure) — Consulta los gastos de mano de obra por periodo de una fila. · Tablas: gen_periodo, pln_GastosMObra
+- **dbo.pln_SelGastoUnitMObra** (procedure) — Consulta los gastos unitarios de mano de obra por centro y cargo. · Tablas: pln_FilaBalMObra, pln_GastoUnitMObra
+- **dbo.pln_SelGastoUnitMaterial** (procedure) — Consulta los gastos unitarios de material por centro y subelemento. · Tablas: pln_FilaBalMaterial, pln_GastoUnitMaterial
+- **dbo.pln_SelGastosTotMObra** (procedure) — Consulta los gastos totales de mano de obra por centro, subelemento y cuenta. · Tablas: pln_FilaBalMObra, pln_GastosMObra, pln_filaBalMO_Cta
+- **dbo.pln_SelImpuestos** (procedure) — Consulta los impuestos de un ejercicio: porcientos variables por cargo más los fijos. · Tablas: pln_ConfImpuestoVariable, pln_ConfImpuestosEmp
+- **dbo.pln_SelImpuestosFijo** (procedure) — Consulta los impuestos fijos de un ejercicio. · Tablas: pln_ConfImpuestosEmp
+- **dbo.pln_SelIndicador** (procedure) — Consulta indicadores activos: lista o detalle con grupo, UM y tipos de modo. · Tablas: gen_medida, pln_GrupoIndicadores, pln_ModoIndicador, pln_indicador
+- **dbo.pln_SelIndicadorValor** (procedure) — Consulta los estimados y reales anteriores de indicadores por ejercicio y unidad. · Tablas: pln_Indicador, pln_IndicadorValor, pln_ModoIndicador
+- **dbo.pln_SelIndicadorValorCentro** (procedure) — Consulta los estimados y reales anteriores de un indicador por centro. · Tablas: pln_IndicadorValorCentro
+- **dbo.pln_SelInsumoProdPropia** (procedure) — Consulta los insumos de producción propia de una fila de balance. · Tablas: pln_FilaBalInsumos
+- **dbo.pln_SelInsumoProdPropiaPeriodo** (procedure) — Consulta los volúmenes por periodo de un insumo de producción propia. · Tablas: pln_FilaBalInsumosPeriodo
+- **dbo.pln_SelMaterial** (procedure) — Consulta el nomenclador de materiales (lista o uno). · Tablas: pln_Material
+- **dbo.pln_SelModeloNotif** (procedure) — Consulta los modelos de notificación de un ejercicio. · Tablas: pln_ModeloNotif
+- **dbo.pln_SelModificacion** (procedure) — Consulta modificaciones: lista por ejercicio o detalle con entidad/grupo. · Tablas: pln_EntidadAsoc, pln_Modificacion, pln_ModificacionEntidad, pln_ModificacionGrupo
+- **dbo.pln_SelModoAgregado** (procedure) — Consulta los elementos de agregación de un modo de indicador. · Tablas: pln_ModoAgr
+- **dbo.pln_SelModoCalculado** (procedure) — Consulta la expresión y dependencias de un modo calculado. · Tablas: pln_ModoCalculado
+- **dbo.pln_SelModoIndicador** (procedure) — Consulta un modo de indicador. · Tablas: pln_ModoIndicador
+- **dbo.pln_SelModofuncion** (procedure) — Consulta el modo función (función asociada). · Tablas: pln_Modofuncion
+- **dbo.pln_SelNorma** (procedure) — Consulta las normas de gasto (lista o una). · Tablas: pln_Normas
+- **dbo.pln_SelNormaConsMaterial** (procedure) — Consulta las normas de consumo de material por centro. · Tablas: pln_FilaBalMaterial, pln_NormaConsMaterial
+- **dbo.pln_SelNormaTiempoUnitMObra** (procedure) — Consulta las normas de tiempo de mano de obra por centro y cargo. · Tablas: pln_FilaBalMObra, pln_NormaTiempoMObra
+- **dbo.pln_SelNotificacionOficial** (procedure) — Consulta notificaciones oficiales: lista por ejercicio o detalle. · Tablas: pln_EntidadAsoc, pln_Notificacion, pln_NotificacionEntidad, pln_NotificacionGrupo
+- **dbo.pln_SelOtrosConsMaterial** (procedure) — Consulta otros consumos de material por centro y material. · Tablas: pln_FilaBalMaterial, pln_FilaBalMaterialCta, pln_OtrosConsMaterial
+- **dbo.pln_SelOtrosGastosMaterial** (procedure) — Consulta otros gastos de material por centro, subelemento y cuenta. · Tablas: pln_FilaBalMaterial, pln_FilaBalMaterialCta, pln_OtrosGastosMaterial
+- **dbo.pln_SelParametroNorma** (procedure) — Consulta los parámetros asociados a una norma. · Tablas: pln_ParametrosNorma, pln_parametro
+- **dbo.pln_SelPlanIndicador** (procedure) — Consulta el plan de indicadores de una unidad y versión. · Tablas: pln_Indicador, pln_IndicadorValor, pln_ModoIndicador, pln_PlanIndicador, pln_indicador, pln_planes
+- **dbo.pln_SelPlanIndicadorAgr** (procedure) — Consulta el plan de un indicador agregado por grupo de unidades. · Tablas: gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_IndicadorValor, pln_ModoIndicador, pln_PlanIndicador
+- **dbo.pln_SelPlanIndicadorPeriodo** (procedure) — Consulta los valores por periodo del plan de un indicador, con acumulado si el indicador totaliza. · Tablas: gen_periodo, pln_PlanIndicadorPeriodo, pln_indicador, pln_planindicador
+- **dbo.pln_SelPlanIndicadorPeriodoAgr** (procedure) — Agrega por periodo el plan de un indicador no calculado entre las unidades de un grupo. · Tablas: gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_PlanIndicador, pln_PlanIndicadorPeriodo, pln_Planes
+- **dbo.pln_SelPlanOficialIndicador** (procedure) — Consulta el plan oficial de un indicador con su estimado y real anterior. · Tablas: gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_IndicadorValor, pln_ModoIndicador, pln_PlanIndicador
+- **dbo.pln_SelProduccion** (procedure) — Consulta producciones con su configuración contable completa. · Tablas: pln_CodProduccion, pln_ConfProduccion, pln_ProduccionCtroCosto
+- **dbo.pln_SelProduccionParaInsumoPeriodo** (procedure) — Consulta los volúmenes por periodo de la producción para insumo. · Tablas: pln_FilaBalProdParaInsumoPeriodo
+- **dbo.pln_SelProduccionParaInsumos** (procedure) — Consulta las producciones destinadas a insumo de una fila de balance. · Tablas: pln_FilaBalProdParaInsumos
+- **dbo.pln_SelProformaActividad** (procedure) — Consulta proformas de actividad (lista o una). · Tablas: pln_Balance, pln_BalanceActividad, pln_balance, pln_balanceActividad, pln_planes
+- **dbo.pln_SelProformaArea** (procedure) — Consulta proformas de área (lista o una). · Tablas: pln_Balance, pln_BalanceArea, pln_balance, pln_balanceArea, pln_planes
+- **dbo.pln_SelProformaProd** (procedure) — Consulta proformas de producción (lista o una). · Tablas: pln_Balance, pln_BalanceProduccion, pln_balance, pln_balanceProduccion, pln_planes
+- **dbo.pln_SelProformatraspaso** (procedure) — Lista los balances con traspasos pendientes por tipo: coproducto, áreas de gastos indirectos, insumos de áreas/actividades/producciones. · Tablas: pln_ConfTraspasoAreasdeGastos, pln_FilaBalCostoDeducido, pln_FilaBalInsumos, pln_FilaBalProdParaInsumos, pln_balance, pln_balanceactividad
+- **dbo.pln_SelRealIndicador** (procedure) — Consulta el real de un indicador con conversión opcional a moneda de presupuesto. · Tablas: pln_Indicador, pln_ModoIndicador, pln_RealIndicador, pln_VistaUnidadPresupuesto, pln_configuracion, pln_indicador
+- **dbo.pln_SelRealIndicadorAgr** (procedure) — Agrega el real de un indicador por grupo de unidades, con conversión de moneda. · Tablas: gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador, pln_RealIndicador, pln_VistaUnidadPresupuesto
+- **dbo.pln_SelRealIndicadorCentro** (procedure) — Consulta los reales de un indicador por centro. · Tablas: pln_RealIndicadorCentro
+- **dbo.pln_SelRealIndicadorCentroPeriodo** (procedure) — Consulta los valores por periodo y centro del real de un indicador. · Tablas: pln_RealIndicadorCentroPeriodo
+- **dbo.pln_SelRealIndicadorFecha** (procedure) — Consulta el real de un indicador a una fecha, con conversión de moneda. · Tablas: gen_ejercicio, gen_periodo, pln_ModoIndicador, pln_RealIndicador, pln_RealIndicadorFecha, pln_RealIndicadorPeriodo
+- **dbo.pln_SelRealIndicadorFechaAgr** (procedure) — Agrega por fecha el real de un indicador entre las unidades de un grupo. · Tablas: gen_ejercicio, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador, pln_RealIndicador
+- **dbo.pln_SelRealIndicadorPeriodo** (procedure) — Consulta los valores por periodo del real de un indicador. · Tablas: gen_periodo, pln_RealIndicadorPeriodo
+- **dbo.pln_SelRealIndicadorPeriodoAgr** (procedure) — Agrega por periodo el real de un indicador no calculado entre unidades. · Tablas: gen_unidadagrupada, gen_unidadcontable, pln_RealIndicador, pln_RealIndicadorPeriodo, pln_VistaUnidadPresupuesto
+- **dbo.pln_SelRelProducto** (procedure) — Consulta las relaciones de un material con productos o niveles de clasificación de inventario. · Tablas: gen_nivelclasprod, gen_producto, pln_MaterialNivelClasInventario, pln_MaterialProducto
+- **dbo.pln_SelSurtido** (procedure) — Consulta los surtidos de una producción (lista o uno con configuración). · Tablas: pln_CodSurtido, pln_confSurtido
+- **dbo.pln_SelTalon** (procedure) — Consulta los talones activos (lista o uno). · Tablas: pln_Talon, pln_taloncaptura
+- **dbo.pln_SelTiempoPeriodo** (procedure) — Consulta los tiempos de mano de obra por periodo de una fila. · Tablas: pln_TiemposMObra
+- **dbo.pln_SelTiempoTotMObra** (procedure) — Consulta los tiempos totales de mano de obra por centro y cargo. · Tablas: pln_FilaBalMObra, pln_TiemposMObra, pln_filaBalMO_Cta
+- **dbo.pln_SelTraspasoActividad** (procedure) — Consulta la configuración de traspaso de una actividad. · Tablas: pln_ConfTraspasoActividad
+- **dbo.pln_SelTraspasoGasto** (procedure) — Consulta la configuración de traspaso de gastos de un área. · Tablas: pln_ConfTraspasoAreasdeGastos
+- **dbo.pln_SelTraspasoProduccion** (procedure) — Consulta la configuración de traspaso de una producción. · Tablas: pln_ConfTraspasoProduccion
+- **dbo.pln_SelValidacion** (procedure) — Consulta validaciones: todas, propias o del sistema. · Tablas: pln_Validacion
+- **dbo.pln_SelValorParametroNorma** (procedure) — Consulta los valores de parámetros de norma por asociación, versión y unidad. · Tablas: pln_Parametro, pln_ParametrosNorma, pln_ParametrosNormaValor, pln_planes
+- **dbo.pln_SelValoresMediosParametros** (procedure) — Calcula los valores medios de parámetros de norma ponderados por el total del plan de indicadores. · Tablas: gen_unidadagrupada, pln_AsocGrupoNorma, pln_Normas, pln_ParametrosNormaValor, pln_PlanIndicador, pln_parametro
+- **dbo.pln_SelVentasMoneda** (procedure) — Consulta las ventas por moneda de una fila de balance. · Tablas: pln_FilaBalVentaMoneda, pln_filaBalVenta
+- **dbo.pln_SelVentasParteMLC** (procedure) — Consulta la parte MLC del precio en las ventas de una fila. · Tablas: pln_FilaBalVentaParteMLC, pln_filaBalVenta
+- **dbo.pln_SelVentasPeriodo** (procedure) — Consulta los volúmenes de venta por periodo. · Tablas: pln_FilaBalVentaPeriodo
+- **dbo.pln_SelVentasPorciento** (procedure) — Consulta el porciento MLC del precio en las ventas de una fila. · Tablas: pln_FilaBalVentaPorcientoMLC, pln_filaBalVenta
+- **dbo.pln_Sel_Cargo** (procedure) — Consulta cargos (lista o uno). · Tablas: gen_cargo
+- **dbo.pln_Sel_ConfImpuestEmp** (procedure) — Consulta la configuración de impuestos empresariales de un impuesto. · Tablas: pln_ConfImpuestosEmp
+- **dbo.pln_Sel_ConfImpuestVar** (procedure) — Consulta los impuestos variables por impuesto y cargo. · Tablas: pln_ConfImpuestoVariable
+- **dbo.pln_Sel_ConfSalario** (procedure) — Consulta la configuración salarial de un ejercicio. · Tablas: pln_ConfSalario
+- **dbo.pln_Sel_ImpuestEmp** (procedure) — Consulta impuestos empresariales de nómina (lista o uno). · Tablas: nom_impuestos_empresariales
+- **dbo.pln_Sel_SalCargo** (procedure) — Consulta los salarios por cargo (todos los ejercicios o uno). · Tablas: pln_ConfCargo
+- **dbo.pln_Selparametrovalor** (procedure) — Consulta los valores de parámetros de funciones de modo. · Tablas: pln_parametrovalor
+- **dbo.pln_Selplan** (procedure) — Consulta planes: todos, por versión o uno. · Tablas: gen_unidadcontable, pln_planes
+- **dbo.pln_Selversion** (procedure) — Consulta versiones del presupuesto con su ejercicio y etapa. · Tablas: gen_ejercicio, pln_Etapa, pln_version
+- **dbo.pln_SubelemtsSalnoVac** (function) — Función que indica si un subelemento es salarial y distinto al subelemento de vacaciones. · Tablas: pln_ConfSalario
+- **dbo.pln_TotalPlanIndicador** (function) — Función que devuelve el total planificado de un indicador (nulo si el indicador es calculado). · Tablas: pln_Indicador, pln_ModoIndicador, pln_PlanIndicador, pln_Planes
+- **dbo.pln_TraspasoInsumos** (procedure) — Ejecuta el traspaso contable de insumos entre producciones: rebaja el costo (volumen × costo plan) en la producción insumida y lo carga en la producción que insume, por periodo; crea las filas tipo 17 si no existen. · Tablas: gen_periodo, pln_BalanceProduccion, pln_ConfProduccion, pln_ConfTraspasoProduccion, pln_DesglosePartidas, pln_FilaBalIndicador
+- **dbo.pln_UnidadIncluida** (procedure) — Verifica si una unidad está incluida en un grupo dado (por código de grupo o lista explícita). · Tablas: gen_grupounidad, gen_unidadagrupada, gen_unidadcontable
+- **dbo.pln_ValidaFuncion** (procedure) — Anula funciones no permitidas en expresiones (pone a cero los IDs de la lista negra).
+- **dbo.pln_ValidaNivelCta** (procedure) — Detecta cuentas de distintos niveles mezcladas en una selección (claves contenidas entre sí).
+- **dbo.pln_ValidaNivelCtro** (procedure) — Detecta centros de costo de distintos niveles mezclados en una selección.
+- **dbo.pln_ValidaNiveles** (procedure) — Valida que los saldos por cuenta del plan cuadren con la suma de sus centros. · Tablas: pln_MyCentros, pln_MyCuentas, pln_planes
+- **dbo.pln_ValidarNormas** (procedure) — Valida las normas de gasto contra el plan: compara el valor normado × nivel de actividad contra el presupuesto por grupo normado. · Tablas: pln_AsocGrupoNorma, pln_AsocGrupoNormaEpig, pln_Indicador, pln_ModoIndicador, pln_MyCentros, pln_MyCuentas
+- **dbo.pln_ValidarPlan** (procedure) — Valida un plan completo: cuentas activas y planificables, niveles de cuenta/centro/subelemento; devuelve la lista de errores. · Tablas: gen_mascara, pln_MyCentros, pln_MyCuentas, pln_MySubElementos, pln_MySubelementos, pln_Planes
+- **dbo.pln_ValorPlanIndicadorTotal** (procedure) — Calcula el total del plan de indicadores asociado a un grupo normado. · Tablas: pln_AsocGrupoNorma, pln_AsocGrupoNormaEpig, pln_ParametrosNormaValor
+- **dbo.pln_ValorRealGrupo** (procedure) — Suma el saldo real (pases confirmados) de un grupo, inciso o epígrafe. · Tablas: pln_MyCentros, pln_MyCuentas, pln_MySubelementos, pln_planes
+- **dbo.pln_ValoresPlanIndicador** (procedure) — Devuelve el total y los valores por periodo del plan de un indicador, con filtro SRG opcional. · Tablas: gen_ent_grupo, pln_PlanIndicador, pln_PlanIndicadorCentro, pln_PlanIndicadorCentroPeriodo, pln_PlanIndicadorPeriodo, pln_Planes
+- **dbo.pln_ValuarVersion** (procedure) — Revaloriza una versión: multiplica por una tasa todos los valores en $ de proformas, desgloses y precios de materiales. · Tablas: pln_ConfMaterial, pln_DesgloseIngresos, pln_DesglosePartidas, pln_DesgloseServicioPeriodo, pln_DesgloseServicios, pln_FilaBalCta
+- **dbo.pln_VerificaConfiguracion** (trigger) — Trigger que impide que exista más de una fila en la tabla de configuración del módulo. · Tablas: pln_configuracion
+- **dbo.pln_VistaFilasBalance** (view) — Vista de filas de balance con totales, unidad, ejercicio y tasa de presupuesto. · Tablas: pln_FilaBalance, pln_FilaTalon, pln_Talon, pln_VistaUnidadPresupuesto, pln_balance, pln_planes
+- **dbo.pln_VistaGrupoIndicadores** (view) — Vista de grupos de indicadores con su asociación a indicador de producción. · Tablas: pln_AsocGrupoIndicadorprod, pln_GrupoIndicadores
+- **dbo.pln_balanceActividadduplicado** (trigger) — Trigger que impide registrar más de una proforma de la misma actividad en el mismo plan. · Tablas: pln_Balance, pln_BalanceActividad
+- **dbo.pln_balanceAreaduplicado** (trigger) — Trigger que impide registrar más de una proforma de la misma área en el mismo plan. · Tablas: pln_Balance, pln_BalanceArea
+- **dbo.pln_balanceEntidadduplicado** (trigger) — Trigger que impide registrar más de una proforma de la misma entidad y talón en el mismo plan. · Tablas: pln_Balance, pln_BalanceCaptura
+- **dbo.pln_balanceProduccionduplicado** (trigger) — Trigger que impide registrar más de una proforma de la misma producción en el mismo plan. · Tablas: pln_Balance, pln_BalanceProduccion
+- **dbo.pln_centroPadreNivelempresarial** (function) — Función que devuelve el centro padre a nivel empresarial según la jerarquía de claves.
+- **dbo.pln_claveMaterialagr** (procedure) — Resuelve la clave agregadora de un material a partir de una clave de entrada. · Tablas: pln_Material
+- **dbo.pln_claveProdagr** (procedure) — Resuelve la clave agregadora de una producción a partir de una clave de entrada. · Tablas: pln_CodProduccion, pln_Produccion
+- **dbo.pln_claveactividadagr** (procedure) — Resuelve la clave agregadora de una actividad a partir de una clave de entrada. · Tablas: pln_CodActividad, pln_configuracion
+- **dbo.pln_copyConfImpMObra** (procedure) — Copia la configuración de impuestos de mano de obra de un ejercicio al siguiente. · Tablas: pln_ConfImpuestoVariable, pln_ConfImpuestosEmp
+- **dbo.pln_copyConfMaterial** (procedure) — Copia los precios de materiales de un ejercicio al siguiente. · Tablas: pln_ConfMaterial
+- **dbo.pln_copyConfSalario** (procedure) — Copia la configuración salarial de un ejercicio al siguiente. · Tablas: pln_ConfSalario
+- **dbo.pln_copySalario** (procedure) — Copia los salarios por cargo de un ejercicio al siguiente. · Tablas: pln_ConfCargo, pln_confCargo
+- **dbo.pln_ctaagr** (procedure) — Resuelve la clave de cuenta agregadora que contiene una clave de entrada.
+- **dbo.pln_cuentaPadreNivelempresarial** (function) — Función que devuelve la cuenta padre a nivel empresarial según la jerarquía de claves.
+- **dbo.pln_elim_Cuenta** (trigger) — Trigger que impide eliminar una cuenta contable usada en talones de planificación. · Tablas: pln_incidenciafilaCuenta
+- **dbo.pln_elim_IncidenciaFila** (trigger) — Trigger que impide eliminar una incidencia de fila usada en proformas. · Tablas: pln_filabalance, pln_filabalcta, pln_filabalindicador, pln_filatalon
+- **dbo.pln_elim_IncidenciaFilaCentro** (trigger) — Trigger que impide modificar el centro de una incidencia de fila usada en balances. · Tablas: pln_filabalance, pln_filatalon
+- **dbo.pln_elim_IncidenciaFilaSubElm** (trigger) — Trigger que impide eliminar una incidencia de subelemento usada en balances. · Tablas: pln_filabalance, pln_filabalcta, pln_filabalpartida, pln_filatalon
+- **dbo.pln_elim_Indicador** (trigger) — Trigger que impide eliminar un indicador referenciado en expresiones de calculados o en validaciones. · Tablas: pln_modocalculado, pln_validacion
+- **dbo.pln_elim_filaModeloNotif** (trigger) — Trigger que impide eliminar una fila de modelo de notificación usada en notificaciones. · Tablas: pln_filaNotificacion
+- **dbo.pln_elim_filatalon** (trigger) — Trigger que impide eliminar una fila de talón usada en balances. · Tablas: pln_filabalance
+- **dbo.pln_elim_mod_FilaIndicador** (trigger) — Trigger que impide modificar o eliminar el indicador de una fila usada en balances. · Tablas: pln_filaIndicador, pln_filabalance
+- **dbo.pln_eliminarPlanCtaEj** (procedure) — Elimina del plan todos los pases (subelementos, centros y cuentas) de una cuenta dada. · Tablas: pln_MyCentros, pln_MyCuentas, pln_MySubElementos, pln_Planes
+- **dbo.pln_filaindicadorduplicada** (trigger) — Trigger que impide asignar el mismo indicador a varias filas de un talón. · Tablas: pln_FilaIndicador, pln_FilaTalon
+- **dbo.pln_imptalon** (procedure) — Importa la definición de talones desde una lista de IDs: cabecera, filas, tipos y modos. · Tablas: pln_FilaCalculada, pln_FilaIndicador, pln_Filadesglosada, pln_Indicador, pln_filatalon, pln_talon
+- **dbo.pln_ins_pasecentro** (trigger) — Trigger que impide usar en comprobantes contables centros de uso exclusivo de planificación. · Tablas: pln_CCsoloPlan
+- **dbo.pln_ins_pasesubelemento** (trigger) — Trigger que impide usar en comprobantes contables subelementos de uso exclusivo de planificación. · Tablas: pln_SubEsoloPlan
+- **dbo.pln_insmod_FilaAjustePeriodo** (trigger) — Trigger que impide que una fila sea ajustada por más de una fila dentro del mismo talón. · Tablas: pln_FilaAjustePeriodo, pln_FilaTalon
+- **dbo.pln_insmod_Talon** (trigger) — Trigger que impide duplicar el número o el tipo de un talón. · Tablas: pln_Talon
+- **dbo.pln_mod_ConfProduccion** (trigger) — Trigger que propaga a las proformas el cambio de subcuenta de gastos en la configuración de una producción. · Tablas: pln_balanceproduccion, pln_filabalIndicador, pln_filabalance, pln_filabalcta
+- **dbo.pln_mod_IncidenciaFilaCentro** (trigger) — Trigger que impide modificar el centro de una incidencia usada en un balance. · Tablas: pln_filabalance, pln_filatalon
+- **dbo.pln_mod_IncidenciaFilaCuenta** (trigger) — Trigger que impide modificar la cuenta de una incidencia usada en una proforma. · Tablas: pln_filabalance, pln_filatalon
+- **dbo.pln_mod_IncidenciaFilaSubElm** (trigger) — Trigger que impide modificar el subelemento de una incidencia usada en un balance. · Tablas: pln_filabalance, pln_filatalon
+- **dbo.pln_mod_Indicador** (trigger) — Trigger que impide cambiar el código de un indicador referenciado en fórmulas de calculados o en validaciones. · Tablas: pln_modocalculado, pln_validacion
+- **dbo.pln_mod_version** (trigger) — Trigger que al marcar una versión como oficial desmarca las demás del ejercicio, e impide más de una versión en ejecución. · Tablas: pln_version
+- **dbo.pln_oprConfSalario** (procedure) — CRUD de la configuración salarial del ejercicio: subelementos de salario y vacaciones, porciento de vacaciones y fondos de horas/días. · Tablas: pln_ConfSalario
+- **dbo.pln_oprFilaBalMO** (procedure) — CRUD de la base de cálculo de mano de obra de una fila (al eliminar borra también sus filas de mano de obra). · Tablas: pln_BaseCalculoManoObra, pln_FilaBalMObra
+- **dbo.pln_oprNormaTiempoUnitMObra** (procedure) — CRUD de la norma de tiempo unitaria de mano de obra por centro y cargo; rechaza duplicados. · Tablas: pln_FilaBalMObra, pln_NormaTiempoMObra
+- **dbo.pln_oprPlan** (procedure) — CRUD del plan: asociación unidad↔versión. · Tablas: pln_Planes, pln_planes
+- **dbo.pln_oprVersion** (procedure) — CRUD de versiones del presupuesto; al crear una versión prefija las tasas plan constantes por moneda del ejercicio. · Tablas: gen_tasacambio, pln_BalanceActividad, pln_BalanceArea, pln_BalanceProduccion, pln_BaseCalculoManoObra, pln_ComentarioFilaBalance
+- **dbo.pln_origentraspasoarea** (procedure) — Calcula el origen del traspaso de gastos de un área: cuentas, subelementos y periodos configurados. · Tablas: pln_Areasindirectas, pln_ConfTraspasoAreasPeriodo, pln_ConfTraspasoAreasdeGastos, pln_DesglosePartidas, pln_FilaBalPartida, pln_filabalance
+- **dbo.pln_paseMyCentros** (procedure) — Inserta o acumula un pase de centro en el plan, creando el subelemento si no existe. · Tablas: pln_MyCentros, pln_MySubelementos
+- **dbo.pln_paseMyCuentas** (procedure) — Inserta o acumula un pase de cuenta en el plan (usado en la importación del plan). · Tablas: pln_MyCuentas
+- **dbo.pln_paseMySubElementos** (procedure) — Inserta el subelemento de un pase de centro.
+- **dbo.pln_pasesCentroEj** (procedure) — Aplica pases de ejecución por cuenta/centro/subelemento distribuidos en periodos a partir de la cadena 'periodo=importe'. · Tablas: pln_MyCuentas, pln_Planes
+- **dbo.pln_pasesCuentaEj** (procedure) — Aplica pases de ejecución por cuenta con centro y subelemento; marca el plan y la versión como no validados. · Tablas: pln_MyCentros, pln_MyCuentas, pln_MySubElementos, pln_Planes, pln_Version
+- **dbo.pln_planCtasEntidad** (procedure) — Consolida por cuenta los balances de captura confirmados de una entidad. · Tablas: gen_ejercicio, gen_periodo, pln_Balance, pln_BalanceCaptura, pln_FilaBalCta, pln_FilaBalPeriodo
+- **dbo.pln_planCuentas** (procedure) — Consolida el plan por cuentas: totales de ingresos, gastos imputables, gastos no imputables y costos. · Tablas: gen_ejercicio, gen_mascara, gen_moneda, gen_periodo, pln_MyCuentas, pln_Planes
+- **dbo.pln_planGastos** (procedure) — Consolida el plan de gastos por cuenta, centro y subelemento. · Tablas: gen_ejercicio, gen_periodo, pln_MyCentros, pln_MyCuentas, pln_MySubElementos, pln_Planes
+- **dbo.pln_planGastosEntidad** (procedure) — Consolida los gastos de los balances de captura confirmados de una entidad. · Tablas: gen_ejercicio, gen_periodo, pln_Balance, pln_BalanceCaptura, pln_DesglosePartidas, pln_FilaBalCta
+- **dbo.pln_vistaUnidadPresupuesto** (view) — Vista de unidades presupuestadas con su moneda de presupuesto y la tasa vigente de la versión oficial. · Tablas: gen_moneda, gen_unidadcontable, pln_ConfigTasaCambio, pln_version
+
+## Reportería (169)
+
+- **dbo.rep_AgregarSheetRow** (procedure) — Agrega una fila calculada a la hoja del reporte (agregación por columna de talón) · Tablas: gen_unidadagrupada, rep_columnatalon, rep_plnceldaperiodo, rep_plnceldatalon, rep_plnfilataloncalculado, rep_plntaloncalculado
+- **dbo.rep_CodigoTrabajadorNumIdent** (procedure) — Dato auxiliar de nómina para reportes: CodigoTrabajadorNumIdent · Tablas: gen_trabajador
+- **dbo.rep_ComprasGrupoAcumuladoPeriodo** (procedure) — Reporte de compras (grupoacumuladoperiodo) · Tablas: dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, mb_Configuracion, mb_activo
+- **dbo.rep_ComprasGrupoPeriodo** (procedure) — Reporte de compras (grupoperiodo) · Tablas: dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, mb_Configuracion, mb_activo, mb_concepto
+- **dbo.rep_ConfProdPrcProdMLC** (procedure) — Reporte de conformidad de producción/venta (ConfProdPrcProdMLC) · Tablas: pln_CodProduccion, pln_ConfProduccion
+- **dbo.rep_ConfProdPrcProdMN** (procedure) — Reporte de conformidad de producción/venta (ConfProdPrcProdMN) · Tablas: pln_CodProduccion, pln_ConfProduccion
+- **dbo.rep_ConfProdPrcVtaMLC** (procedure) — Reporte de conformidad de producción/venta (ConfProdPrcVtaMLC) · Tablas: pln_CodProduccion, pln_ConfProduccion
+- **dbo.rep_ConfProdPrcVtaMN** (procedure) — Reporte de conformidad de producción/venta (ConfProdPrcVtaMN) · Tablas: pln_CodProduccion, pln_ConfProduccion
+- **dbo.rep_FinanciamientoTasaPlan** (procedure) — Reporte de financiamiento (otasaplan) · Tablas: con_MonedaEjercicioUnidad, dbo.gen_grupounidad, fin_asiento, fin_asientofinanciamiento, fin_criterio, fin_operacion
+- **dbo.rep_FinanciamientoTasaRealMC** (procedure) — Reporte de financiamiento (otasarealmc) · Tablas: con_MonedaEjercicioUnidad, dbo.gen_grupounidad, fin_asiento, fin_asientofinanciamiento, fin_criterio, fin_operacion
+- **dbo.rep_GetFilasTalon** (procedure) — Opera la definición de talones del generador de reportes (report builder) · Tablas: rep_filatalon
+- **dbo.rep_GruposComprasEjercicio** (procedure) — Reporte de compras agrupadas (ejercicio) · Tablas: dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, mb_Configuracion, mb_activo
+- **dbo.rep_MediaCuentaEjercicio** (procedure) — Calcula la media (promedio) del saldo de una cuenta en el ejercicio · Tablas: con_periodo, con_periodoProcesado, con_periodoprocesado, gen_periodo
+- **dbo.rep_NumIdentTrabajadorCodigo** (procedure) — Dato auxiliar de nómina para reportes: NumIdentTrabajadorCodigo · Tablas: gen_trabajador
+- **dbo.rep_OcupacionTrabajador** (procedure) — Dato auxiliar de nómina para reportes: OcupacionTrabajador · Tablas: gen_trabajador, nom_puestos_trb, nom_trabajadores
+- **dbo.rep_OperacionCuentaCentroSubelementoPeriodo** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentacentrosubelementoperiodo) para reportes · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, opt_centro_sub_periodoOK
+- **dbo.rep_OperacionCuentaCentroSubelementoejercicio** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentacentrosubelementoejercicio) para reportes · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada
+- **dbo.rep_OperacionCuentaEjercicio** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentaejercicio) para reportes · Tablas: con_cuentanatur, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, opt_cuenta_periodo
+- **dbo.rep_OperacionCuentaElementoejercicio** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentaelementoejercicio) para reportes · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada
+- **dbo.rep_OperacionCuentaHastaPeriodo** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentahastaperiodo) para reportes · Tablas: gen_ejercicio
+- **dbo.rep_OperacionCuentaPartidaPeriodo** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentapartidaperiodo) para reportes · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, opt_centro_sub_periodoOK
+- **dbo.rep_OperacionCuentaPartidaejercicio** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentapartidaejercicio) para reportes · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada
+- **dbo.rep_OperacionCuentaSubelementoPeriodo** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentasubelementoperiodo) para reportes · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, opt_centro_sub_periodoOK
+- **dbo.rep_OperacionCuentaSubelementoejercicio** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentasubelementoejercicio) para reportes · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada
+- **dbo.rep_OperacionCuentacentroEjercicio** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentacentroejercicio) para reportes · Tablas: con_cuentanatur, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, opt_centro_sub_periodoOK
+- **dbo.rep_OperacionCuentacentroPeriodo** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentacentroperiodo) para reportes · Tablas: con_cuentanatur, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, opt_centro_sub_periodoOK, opt_centro_sub_periodoOKMO
+- **dbo.rep_OperacionCuentaelementoPeriodo** (procedure) — Motor de cálculo de operaciones contables acumuladas (cuentaelementoperiodo) para reportes · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, opt_centro_sub_periodoOK
+- **dbo.rep_OperacionPartidaPeriodo** (procedure) — Motor de cálculo de operaciones contables acumuladas (partidaperiodo) para reportes · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, opt_Partida_periodo, opt_Partida_periodoMO
+- **dbo.rep_OperacionPartidaejercicio** (procedure) — Motor de cálculo de operaciones contables acumuladas (partidaejercicio) para reportes · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_OperacionSubelementoPeriodo** (procedure) — Motor de cálculo de operaciones contables acumuladas (subelementoperiodo) para reportes · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, opt_Subelemento_periodo, opt_centro_sub_periodoOK
+- **dbo.rep_OperacionSubelementoejercicio** (procedure) — Motor de cálculo de operaciones contables acumuladas (subelementoejercicio) para reportes · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_OperacioncentroEjercicio** (procedure) — Motor de cálculo de operaciones contables acumuladas (centroejercicio) para reportes · Tablas: dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, opt_centro_periodo, opt_centro_periodoMO
+- **dbo.rep_OperacioncentroPeriodo** (procedure) — Motor de cálculo de operaciones contables acumuladas (centroperiodo) para reportes · Tablas: dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, opt_centro_periodo, opt_centro_periodoMO, opt_centro_sub_periodoOK
+- **dbo.rep_OperacionelementoPeriodo** (procedure) — Motor de cálculo de operaciones contables acumuladas (elementoperiodo) para reportes · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, opt_centro_sub_periodoOK, opt_centro_sub_periodoOKMO
+- **dbo.rep_Operacionelementoejercicio** (procedure) — Motor de cálculo de operaciones contables acumuladas (elementoejercicio) para reportes · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_OprCeldaCalculada** (procedure) — Opera la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_celdaCalculada, rep_celdatalon
+- **dbo.rep_OprCeldaFila** (procedure) — Opera la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_celdatalon
+- **dbo.rep_OprColTalon** (procedure) — Opera la definición de talones del generador de reportes (report builder) · Tablas: rep_columnatalon
+- **dbo.rep_OprExpresion** (procedure) — Opera la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_expresion
+- **dbo.rep_OprFilaEncabezado** (procedure) — Opera la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_enc_talon
+- **dbo.rep_OprFilaPlnTalonCalculado** (procedure) — Opera la definición de talones del generador de reportes (report builder) · Tablas: rep_plnfilataloncalculado
+- **dbo.rep_OprFilaTalon** (procedure) — Opera la definición de talones del generador de reportes (report builder) · Tablas: rep_filatalon
+- **dbo.rep_OprFilaTalonCalculado** (procedure) — Opera la definición de talones del generador de reportes (report builder) · Tablas: rep_filataloncalculado
+- **dbo.rep_OprFilaValidacion** (procedure) — Opera la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_fila_validacion
+- **dbo.rep_OprPlnCeldaPeriodo** (procedure) — Opera la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_plnceldaperiodo
+- **dbo.rep_OprPlnCeldaTalon** (procedure) — Opera la definición de talones del generador de reportes (report builder) · Tablas: rep_plnceldatalon
+- **dbo.rep_OprTalon** (procedure) — Opera la definición de talones del generador de reportes (report builder) · Tablas: rep_Talon, rep_grupo, rep_talon
+- **dbo.rep_OprTalonCalculado** (procedure) — Opera la definición de talones del generador de reportes (report builder) · Tablas: rep_taloncalculado
+- **dbo.rep_OprTalonPlnCalculado** (procedure) — Opera la definición de talones del generador de reportes (report builder) · Tablas: rep_plntaloncalculado
+- **dbo.rep_OprValidacion** (procedure) — Opera la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_validacion
+- **dbo.rep_OprValidacionCalculada** (procedure) — Opera la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_filavalidacioncalculado
+- **dbo.rep_PlanCentroAcumuladoPeriodo** (procedure) — Reporte de plan por centro (acumuladoperiodo) del módulo de planificación · Tablas: cos_centro, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanCentroEjercicio** (procedure) — Reporte de plan por centro (ejercicio) del módulo de planificación · Tablas: cos_centro, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros, pln_MyCuentas
+- **dbo.rep_PlanCentroPeriodo** (procedure) — Reporte de plan por centro (periodo) del módulo de planificación · Tablas: cos_centro, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros, pln_MyCuentas
+- **dbo.rep_PlanCentroRangoPeriodos** (procedure) — Reporte de plan por centro (rangoperiodos) del módulo de planificación · Tablas: cos_centro, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanCentroSubElementoAcumuladoPeriodo** (procedure) — Reporte de plan por centro (subelementoacumuladoperiodo) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanCentroSubElementoPeriodo** (procedure) — Reporte de plan por centro (subelementoperiodo) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanCentroSubElementoRangoPeriodos** (procedure) — Reporte de plan por centro (subelementorangoperiodos) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanCentroSubelementoEjercicio** (procedure) — Reporte de plan por centro (subelementoejercicio) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanCuentaAcumuladoPeriodo** (procedure) — Reporte de plan por cuenta (acumuladoperiodo) del módulo de planificación · Tablas: con_cuenta, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCuentas
+- **dbo.rep_PlanCuentaCentroEjercicio** (procedure) — Reporte de plan por cuenta (centroejercicio) del módulo de planificación · Tablas: con_cuenta, cos_centro, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanCuentaCentroPeriodo** (procedure) — Reporte de plan por cuenta (centroperiodo) del módulo de planificación · Tablas: con_cuenta, cos_centro, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanCuentaCentroRangoPeriodos** (procedure) — Reporte de plan por cuenta (centrorangoperiodos) del módulo de planificación · Tablas: con_cuenta, cos_centro, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanCuentaCentroSubElementoAcumuladoPeriodo** (procedure) — Reporte de plan por cuenta (centrosubelementoacumuladoperiodo) del módulo de planificación · Tablas: con_cuenta, cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada
+- **dbo.rep_PlanCuentaCentroSubElementoPeriodo** (procedure) — Reporte de plan por cuenta (centrosubelementoperiodo) del módulo de planificación · Tablas: con_cuenta, cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanCuentaCentroSubElementoRangoPeriodos** (procedure) — Reporte de plan por cuenta (centrosubelementorangoperiodos) del módulo de planificación · Tablas: con_cuenta, cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada
+- **dbo.rep_PlanCuentaCentroSubelementoEjercicio** (procedure) — Reporte de plan por cuenta (centrosubelementoejercicio) del módulo de planificación · Tablas: con_cuenta, cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanCuentaEjercicio** (procedure) — Reporte de plan por cuenta (ejercicio) del módulo de planificación · Tablas: con_cuenta, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCuentas, pln_Planes
+- **dbo.rep_PlanCuentaElementoEjercicio** (procedure) — Reporte de plan por cuenta (elementoejercicio) del módulo de planificación · Tablas: con_cuenta, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanCuentaElementosPeriodo** (procedure) — Reporte de plan por cuenta (elementosperiodo) del módulo de planificación · Tablas: con_cuenta, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanCuentaPeriodo** (procedure) — Reporte de plan por cuenta (periodo) del módulo de planificación · Tablas: con_cuenta, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCuentas, pln_Planes
+- **dbo.rep_PlanCuentaRangoPeriodos** (procedure) — Reporte de plan por cuenta (rangoperiodos) del módulo de planificación · Tablas: con_cuenta, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCuentas
+- **dbo.rep_PlanCuentaSubElementoRangoPeriodos** (procedure) — Reporte de plan por cuenta (subelementorangoperiodos) del módulo de planificación · Tablas: con_cuenta, cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanCuentaSubElementosAcumuladoPeriodo** (procedure) — Reporte de plan por cuenta (subelementosacumuladoperiodo) del módulo de planificación · Tablas: con_cuenta, cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanCuentaSubElementosPeriodo** (procedure) — Reporte de plan por cuenta (subelementosperiodo) del módulo de planificación · Tablas: con_cuenta, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanCuentaSubelementoEjercicio** (procedure) — Reporte de plan por cuenta (subelementoejercicio) del módulo de planificación · Tablas: con_cuenta, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanElementoAcumuladoPeriodo** (procedure) — Reporte de plan por elemento (acumuladoperiodo) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanElementoCentroAcumuladoPeriodo** (procedure) — Reporte de plan por elemento (centroacumuladoperiodo) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanElementoCentroEjercicio** (procedure) — Reporte de plan por elemento (centroejercicio) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanElementoCentroPeriodo** (procedure) — Reporte de plan por elemento (centroperiodo) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanElementoCentroRangoPeriodos** (procedure) — Reporte de plan por elemento (centrorangoperiodos) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanElementoEjercicio** (procedure) — Reporte de plan por elemento (ejercicio) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros, pln_MyCuentas
+- **dbo.rep_PlanElementoPeriodo** (procedure) — Reporte de plan por elemento (periodo) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros, pln_MyCuentas
+- **dbo.rep_PlanElementoRangoPeriodos** (procedure) — Reporte de plan por elemento (rangoperiodos) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanIndicadorAcumuladoPeriodo** (procedure) — Reporte de plan por indicador (acumuladoperiodo) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador
+- **dbo.rep_PlanIndicadorDescripcion** (procedure) — Reporte de plan por indicador (descripcion) del módulo de planificación · Tablas: pln_indicador
+- **dbo.rep_PlanIndicadorEjercicio** (procedure) — Reporte de plan por indicador (ejercicio) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador, pln_PlanIndicador
+- **dbo.rep_PlanIndicadorEstBase** (procedure) — Reporte de plan por indicador (estbase) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_IndicadorValor, pln_ModoIndicador
+- **dbo.rep_PlanIndicadorPeriodo** (procedure) — Reporte de plan por indicador (periodo) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador, pln_PlanIndicador
+- **dbo.rep_PlanIndicadorRangoPeriodos** (procedure) — Reporte de plan por indicador (rangoperiodos) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador
+- **dbo.rep_PlanIndicadorRealAA** (procedure) — Reporte de plan por indicador (realaa) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_IndicadorValor, pln_ModoIndicador
+- **dbo.rep_PlanIndicadorUM** (procedure) — Reporte de plan por indicador (um) del módulo de planificación · Tablas: gen_medida, pln_indicador
+- **dbo.rep_PlanIndicadorcentroEjercicio** (procedure) — Reporte de plan por indicador (centroejercicio) del módulo de planificación · Tablas: cos_centro, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_PlanIndicador
+- **dbo.rep_PlanIndicadorcentroEstBase** (procedure) — Reporte de plan por indicador (centroestbase) del módulo de planificación · Tablas: cos_centro, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_IndicadorValor
+- **dbo.rep_PlanIndicadorcentroPeriodo** (procedure) — Reporte de plan por indicador (centroperiodo) del módulo de planificación · Tablas: cos_centro, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_PlanIndicador
+- **dbo.rep_PlanIngresoGastoEjercicio** (procedure) — Reporte de plan por ingresogasto (ejercicio) del módulo de planificación · Tablas: con_cuenta, con_cuentasganper
+- **dbo.rep_PlanIngresoGastoPeriodo** (procedure) — Reporte de plan por ingresogasto (periodo) del módulo de planificación · Tablas: con_cuenta, con_cuentasganper
+- **dbo.rep_PlanNormaUnitaria_Epigrafe** (procedure) — Reporte de plan por normaunitaria (_epigrafe) del módulo de planificación · Tablas: cos_centro, gen_unidadcontable, pln_AsocGrupoNorma, pln_AsocGrupoNormaEpig, pln_ParametrosNorma, pln_ParametrosNormaValor
+- **dbo.rep_PlanNormaUnitaria_Inciso** (procedure) — Reporte de plan por normaunitaria (_inciso) del módulo de planificación · Tablas: cos_centro, gen_unidadcontable, pln_AsocGrupoNorma, pln_ParametrosNorma, pln_ParametrosNormaValor, pln_normas
+- **dbo.rep_PlanPartidaAcumuladoPeriodo** (procedure) — Reporte de plan por partida (acumuladoperiodo) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanPartidaCentroAcumuladoPeriodo** (procedure) — Reporte de plan por partida (centroacumuladoperiodo) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanPartidaCentroEjercicio** (procedure) — Reporte de plan por partida (centroejercicio) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanPartidaCentroPeriodo** (procedure) — Reporte de plan por partida (centroperiodo) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanPartidaCentroRangoPeriodos** (procedure) — Reporte de plan por partida (centrorangoperiodos) del módulo de planificación · Tablas: cos_centro, cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlanPartidaEjercicio** (procedure) — Reporte de plan por partida (ejercicio) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros, pln_MyCuentas
+- **dbo.rep_PlanPartidaPeriodo** (procedure) — Reporte de plan por partida (periodo) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros, pln_MyCuentas
+- **dbo.rep_PlanPartidaRangoPeriodos** (procedure) — Reporte de plan por partida (rangoperiodos) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanServicioDescripcion** (procedure) — Reporte de plan por servicio (descripcion) del módulo de planificación · Tablas: fac_codservicios, pln_confservicios
+- **dbo.rep_PlanServicioNivelActividadEjercicio** (procedure) — Reporte de plan por servicio (nivelactividadejercicio) del módulo de planificación · Tablas: dbo.gen_grupounidad, fac_codservicios, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador
+- **dbo.rep_PlanServicioNivelActividadPeriodo** (procedure) — Reporte de plan por servicio (nivelactividadperiodo) del módulo de planificación · Tablas: fac_codservicios, gen_unidadcontable, pln_Indicador, pln_ModoIndicador, pln_PlanIndicador, pln_PlanIndicadorPeriodo
+- **dbo.rep_PlanServicioTarifa** (procedure) — Reporte de plan por servicio (tarifa) del módulo de planificación · Tablas: fac_codservicios, pln_confservicios
+- **dbo.rep_PlanSubElementoAcumuladoPeriodo** (procedure) — Reporte de plan por subelemento (acumuladoperiodo) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanSubElementoPeriodo** (procedure) — Reporte de plan por subelemento (periodo) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros, pln_MyCuentas
+- **dbo.rep_PlanSubElementoRangoPeriodos** (procedure) — Reporte de plan por subelemento (rangoperiodos) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros
+- **dbo.rep_PlanSubelementoEjercicio** (procedure) — Reporte de plan por subelemento (ejercicio) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_MyCentros, pln_MyCuentas
+- **dbo.rep_PlanVentasEntidadEjercicio** (procedure) — Reporte de plan por ventasentidad (ejercicio) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_entidad, gen_entidadgrupo, gen_grupoentidad, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_PlancentroNivelActividadEjercicio** (procedure) — Reporte de plan por centro (nivelactividadejercicio) del módulo de planificación · Tablas: cos_centro, dbo.pln_AsocGrupoNorma, pln_indicador
+- **dbo.rep_PlancentroNivelActividadPeriodo** (procedure) — Reporte de plan por centro (nivelactividadperiodo) del módulo de planificación · Tablas: cos_centro, dbo.pln_AsocGrupoNorma, pln_indicador
+- **dbo.rep_RealIndicadorAcumuladoPeriodo** (procedure) — Reporte de real ejecutado de indicadores (indicadoracumuladoperiodo) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador, pln_RealIndicador
+- **dbo.rep_RealIndicadorEjercicio** (procedure) — Reporte de real ejecutado de indicadores (indicadorejercicio) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador, pln_RealIndicador
+- **dbo.rep_RealIndicadorPeriodo** (procedure) — Reporte de real ejecutado de indicadores (indicadorperiodo) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador, pln_RealIndicador
+- **dbo.rep_RealIndicadorRangoPeriodos** (procedure) — Reporte de real ejecutado de indicadores (indicadorrangoperiodos) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, pln_Indicador, pln_ModoIndicador
+- **dbo.rep_SaldoCuentaCentroEjercicio** (procedure) — Reporte de saldos contables (cuentacentroejercicio) del módulo de planificación · Tablas: con_cuentanatur, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_SaldoCuentaCentroSubelementoEjercicio** (procedure) — Reporte de saldos contables (cuentacentrosubelementoejercicio) del módulo de planificación
+- **dbo.rep_SaldoCuentaCentroSubelementoPeriodo** (procedure) — Reporte de saldos contables (cuentacentrosubelementoperiodo) del módulo de planificación · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada
+- **dbo.rep_SaldoCuentaEjercicio** (procedure) — Reporte de saldos contables (cuentaejercicio) del módulo de planificación · Tablas: con_cuentanatur, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_SaldoCuentaElementoEjercicio** (procedure) — Reporte de saldos contables (cuentaelementoejercicio) del módulo de planificación
+- **dbo.rep_SaldoCuentaPartidaEjercicio** (procedure) — Reporte de saldos contables (cuentapartidaejercicio) del módulo de planificación
+- **dbo.rep_SaldoCuentaPartidaPeriodo** (procedure) — Reporte de saldos contables (cuentapartidaperiodo) del módulo de planificación · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada
+- **dbo.rep_SaldoCuentaPeriodo** (procedure) — Reporte de saldos contables (cuentaperiodo) del módulo de planificación · Tablas: con_cuentanatur, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, opt_cuenta_periodo
+- **dbo.rep_SaldoCuentaSubelementoEjercicio** (procedure) — Reporte de saldos contables (cuentasubelementoejercicio) del módulo de planificación
+- **dbo.rep_SaldoCuentaSubelementoPeriodo** (procedure) — Reporte de saldos contables (cuentasubelementoperiodo) del módulo de planificación · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada
+- **dbo.rep_SaldoCuentaelementoPeriodo** (procedure) — Reporte de saldos contables (cuentaelementoperiodo) del módulo de planificación · Tablas: con_cuentanatur, cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada
+- **dbo.rep_SaldoPartidaEjercicio** (procedure) — Reporte de saldos contables (partidaejercicio) del módulo de planificación
+- **dbo.rep_SaldoPartidaPeriodo** (procedure) — Reporte de saldos contables (partidaperiodo) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_SaldoSubelementoPeriodo** (procedure) — Reporte de saldos contables (subelementoperiodo) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_SaldoSubelementoejercicio** (procedure) — Reporte de saldos contables (subelementoejercicio) del módulo de planificación
+- **dbo.rep_SaldocentroEjercicio** (procedure) — Reporte de saldos contables (centroejercicio) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable, opt_centro_periodo
+- **dbo.rep_SaldocentroPeriodo** (procedure) — Reporte de saldos contables (centroperiodo) del módulo de planificación · Tablas: dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, opt_centro_periodo, opt_centro_periodoMO
+- **dbo.rep_SaldocuentacentroPeriodo** (procedure) — Reporte de saldos contables (cuentacentroperiodo) del módulo de planificación · Tablas: con_cuentanatur, dbo.gen_grupounidad, gen_periodo, gen_unidadagrupada, gen_unidadcontable, opt_centro_sub_periodoOK
+- **dbo.rep_SaldoelementoPeriodo** (procedure) — Reporte de saldos contables (elementoperiodo) del módulo de planificación · Tablas: cos_subelementogasto, dbo.gen_grupounidad, gen_ejercicio, gen_periodo, gen_unidadagrupada, gen_unidadcontable
+- **dbo.rep_Saldoelementoejercicio** (procedure) — Reporte de saldos contables (elementoejercicio) del módulo de planificación
+- **dbo.rep_SelCeldaCalculada** (procedure) — Consulta la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_celdacalculada
+- **dbo.rep_SelCeldaCol** (procedure) — Consulta la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_celdatalon, rep_columnatalon
+- **dbo.rep_SelCeldaFila** (procedure) — Consulta la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_celdatalon, rep_columnatalon
+- **dbo.rep_SelColTalon** (procedure) — Consulta la definición de talones del generador de reportes (report builder) · Tablas: rep_columnatalon, rep_tipocolumna
+- **dbo.rep_SelExpresion** (procedure) — Consulta la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_expresion
+- **dbo.rep_SelFilaTalon** (procedure) — Consulta la definición de talones del generador de reportes (report builder) · Tablas: rep_FilaTalon
+- **dbo.rep_SelFilaTalonCalculado** (procedure) — Consulta la definición de talones del generador de reportes (report builder) · Tablas: rep_filataloncalculado
+- **dbo.rep_SelFilaValidacion** (procedure) — Consulta la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_fila_validacion
+- **dbo.rep_SelPlnCeldaPeriodo** (procedure) — Consulta la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_plnceldaperiodo
+- **dbo.rep_SelPlnCeldaTalon** (procedure) — Consulta la definición de talones del generador de reportes (report builder) · Tablas: rep_plnceldatalon
+- **dbo.rep_SelPlnFilaTalonCalculado** (procedure) — Consulta la definición de talones del generador de reportes (report builder) · Tablas: rep_plnfilataloncalculado
+- **dbo.rep_SelTalon** (procedure) — Consulta la definición de talones del generador de reportes (report builder) · Tablas: rep_Talon, rep_grupo
+- **dbo.rep_SelTalonCalculado** (procedure) — Consulta la definición de talones del generador de reportes (report builder) · Tablas: rep_taloncalculado
+- **dbo.rep_SelTalonPlnCalculado** (procedure) — Consulta la definición de talones del generador de reportes (report builder) · Tablas: rep_plntaloncalculado
+- **dbo.rep_SelValidacion** (procedure) — Consulta la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_validacion
+- **dbo.rep_SelValidacionCalculada** (procedure) — Consulta la definición de filas/columnas del generador de reportes (report builder) · Tablas: rep_filavalidacioncalculado
+- **dbo.rep_Tasa_salarial** (procedure) — Dato auxiliar de nómina para reportes: Tasa_salarial · Tablas: gen_trabajador, nom_puestos_trb, nom_trabajadores
+- **dbo.rep_Vac_Acumuladas_Importe** (procedure) — Reporte de vacaciones (acumuladas_importe) para nómina · Tablas: dbo.gen_trabajador, dbo.nom_documento, dbo.nom_documento_detalle_pago, dbo.nom_documento_detalle_subvacaciones, dbo.nom_trabajadores
+- **dbo.rep_Vac_Acumuladas_Tiempo** (procedure) — Reporte de vacaciones (acumuladas_tiempo) para nómina · Tablas: dbo.gen_trabajador, dbo.nom_documento, dbo.nom_documento_detalle_pago, dbo.nom_documento_detalle_subvacaciones, dbo.nom_trabajadores
+- **dbo.rep_get_encabezado** (procedure) — Arma el encabezado del reporte (unidad, organismo, NAE/DPA/REEUP formateados) · Tablas: gen_clasificadordpa, gen_clasificadornae, gen_clasificadorreup, gen_dpa, gen_empresa, gen_formato
+- **dbo.rep_getfooterlist** (procedure) — Arma la lista de pie de página del reporte
+- **dbo.rep_gettokencount** (procedure) — Cuenta los tokens de una cadena separada (utilidad de parseo del motor de reportes)
+- **dbo.rep_nombretrabajador** (procedure) — Dato auxiliar de nómina para reportes: nombretrabajador · Tablas: gen_trabajador
+- **dbo.rep_operacionCuentaPeriodo** (procedure) — Calcula la operación acumulada de una cuenta en el período (motor de reportes) · Tablas: con_cuentanatur, dbo.gen_grupounidad, gen_unidadagrupada, gen_unidadcontable, opt_cuenta_periodo, opt_cuenta_periodoMO
+- **dbo.rep_plnadddynamicCols** (procedure) — Agrega columnas dinámicas al talón de plan calculado · Tablas: plncols, rep_plnceldatalon, rep_plnfilataloncalculado
+- **dbo.rep_printtalonpln** (procedure) — Prepara la tabla temporal para imprimir el talón de plan · Tablas: gen_periodo, infoceldapln, rep_plnceldaperiodo, rep_plnceldatalon, rep_plnfilataloncalculado, rep_plntaloncalculado
+- **dbo.rep_salario_basico** (procedure) — Dato auxiliar de nómina para reportes: salario_basico · Tablas: gen_trabajador, nom_puestos_trb, nom_trabajadores

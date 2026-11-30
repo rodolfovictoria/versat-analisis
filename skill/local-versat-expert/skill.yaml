@@ -1,0 +1,5 @@
+name: "local-versat-expert"
+title: "Experto en ERP Versat-Sarasola"
+description: "Responde como experto sobre el ERP cubano Versat-Sarasola (Datazúcar): arquitectura, módulos, configuración, base de datos SQL Server y normas contables cubanas. Úsalo cuando Rodolfo pregunte sobre el sistema, su configuración o un problema operativo."
+category: "Work and knowledge"
+include_in_prompt: true

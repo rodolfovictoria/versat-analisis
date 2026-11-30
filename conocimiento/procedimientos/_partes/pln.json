@@ -1,0 +1,4817 @@
+[
+ {
+  "nombre": "dbo.pln_ActConfiguracion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Guarda la configuración global del módulo (modo presupuestado, moneda alternativa, UM de valor, cuentas de gastos diferidos, firmas, preservar mano de obra, ajustes, validación de cierre) en pln_configuracion.",
+  "tablas_principales": [
+   "pln_AreasIndirectas",
+   "pln_ConfDestinoActividad",
+   "pln_ConfProduccion",
+   "pln_ConfSurtido",
+   "pln_ConfTraspasoAreasdeGastos",
+   "pln_Material",
+   "pln_configuracion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ActGrupoIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Inserta o modifica un grupo de indicadores, con su asociación opcional a indicador de producción.",
+  "tablas_principales": [
+   "pln_GrupoIndicadores"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ActIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Inserta, modifica o elimina un indicador: código, descripción, unidad de medida, grupo, totalización y modos de plan/real.",
+  "tablas_principales": [
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorPeriodo",
+   "pln_RealIndicador",
+   "pln_RealIndicadorFecha",
+   "pln_RealIndicadorPeriodo",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Actividad",
+  "tipo": "view",
+  "modulo": "pln",
+  "descripcion": "Vista de actividades que tienen cuenta de gasto y centro de costo asociados (intersección de nomencladores).",
+  "tablas_principales": [
+   "pln_ActividadCtaGasto",
+   "pln_ActividadCtroCosto",
+   "pln_CodActividad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ActualizaPlan",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Obtiene o crea el registro pln_Planes de una unidad para la versión oficial del ejercicio; si no existe versión oficial, crea la versión 'Importada del Presupuesto Maestro'.",
+  "tablas_principales": [
+   "pln_Planes",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ActualizaRelacionSRG",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Completa la relación centro↔grupo SRG derivando el grupo desde la clave del centro, y crea ramas 'Sin precisar' como comodines para pases a no hojas.",
+  "tablas_principales": [
+   "gen_ent_grupo",
+   "gen_ent_rama",
+   "gen_ent_sector",
+   "pln_Configuracion",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AgrRealGrupoInd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Genera la tabla pivote plan/real por periodo de los indicadores de un grupo (columnas P/A por periodo) para una unidad.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_medida",
+   "gen_periodo",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo",
+   "pln_VistaUnidadPresupuesto",
+   "pln_configuracion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AgregarFilaBalance",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Suma una fila de talón sobre los balances confirmados (estado=2) de una unidad o grupo, devolviendo el total y el desglose por periodo.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_FilaBalPeriodo",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balancecaptura",
+   "pln_balanceproduccion",
+   "pln_filabalance",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AgregarFilaVentasMoneda",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_AgregarFilaBalance pero para filas de venta en moneda (precio en moneda alternativa).",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_FilaBalVentaMoneda",
+   "pln_FilaBalVentaPeriodo",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balancecaptura",
+   "pln_balanceproduccion",
+   "pln_filabalVenta",
+   "pln_filabalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AgregarFilaVentasParte",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_AgregarFilaBalance pero para la parte MLC del precio de venta.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_FilaBalVentaParteMLC",
+   "pln_FilaBalVentaPeriodo",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balancecaptura",
+   "pln_balanceproduccion",
+   "pln_filabalVenta",
+   "pln_filabalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AgregarFilaVentasPorciento",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_AgregarFilaBalance pero para el porciento MLC del precio de venta.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_FilaBalVentaPeriodo",
+   "pln_FilaBalVentaPorcientoMLC",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balancecaptura",
+   "pln_balanceproduccion",
+   "pln_filabalVenta",
+   "pln_filabalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AgregarFiladesgloseIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_AgregarFilaBalance pero para el desglose de un indicador por centro.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_DesgloseIndicadorGrupo",
+   "pln_DesgloseIndicadorGrupoPeriodo",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balancecaptura",
+   "pln_balanceproduccion",
+   "pln_filabalance",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AgregarFiladesgloseIngreso",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_AgregarFilaBalance pero para el desglose de ingresos por cuenta.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_FilaBalCta",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balancecaptura",
+   "pln_balanceproduccion",
+   "pln_desgloseingresos",
+   "pln_filabalance",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AgregarFiladesglosePartida",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_AgregarFilaBalance pero para el desglose de partidas (cuenta/centro/subelemento).",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balancecaptura",
+   "pln_balanceproduccion",
+   "pln_desglosePartidas",
+   "pln_filabalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AgregarFiladesgloseProd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_AgregarFilaBalance para desglose de partidas, parametrizable por moneda (MN/MLC).",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balanceproduccion",
+   "pln_desglosePartidas",
+   "pln_filabalance",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AgregarFiladesgloseServicio",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_AgregarFilaBalance pero para el desglose de servicios.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_DesgloseServicioPeriodo",
+   "pln_DesgloseServicios",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balancecaptura",
+   "pln_balanceproduccion",
+   "pln_filabalance",
+   "pln_filabalcta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AjustaTasas",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reconvierte los valores en $ de las proformas de la nueva versión (divide por tasa vieja, multiplica por tasa nueva) al cambiar la tasa plan entre versiones.",
+  "tablas_principales": [
+   "pln_DesgloseIngresos",
+   "pln_DesglosePartidas",
+   "pln_DesgloseServicioPeriodo",
+   "pln_DesgloseServicios",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_VistaUnidadPresupuesto",
+   "pln_balance",
+   "pln_configtasacambio",
+   "pln_filaBalPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AjusteFinalTraspaso",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Ajuste final de traspasos de insumos dentro de un plan: cuadra lo insumido contra lo transferido en producciones para insumos.",
+  "tablas_principales": [
+   "pln_ConfProduccion",
+   "pln_DesglosePartidas",
+   "pln_FilaBalCta",
+   "pln_FilaBalIndicador",
+   "pln_FilaBalProdParaInsumos",
+   "pln_FilaBalVenta",
+   "pln_FilaBalance",
+   "pln_balance",
+   "pln_balanceproduccion",
+   "pln_filaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AjusteTraspasoGastosInd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Cuadra la distribución de gastos indirectos de un plan: compara lo rebajado (tipo_fila=20) contra lo distribuido (tipo_fila=10) y corrige la diferencia.",
+  "tablas_principales": [
+   "pln_DesglosePartidas",
+   "pln_balance",
+   "pln_filabalance",
+   "pln_filabalcta",
+   "pln_filabalpartida",
+   "pln_filatalon",
+   "pln_talon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_AprobadoActualConcepto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Calcula el valor aprobado vigente de un concepto restringido a una fecha: aplica modificaciones y notificaciones en orden cronológico, con respaldo al valor del modelo.",
+  "tablas_principales": [
+   "pln_FilaModeloNotif",
+   "pln_Modificacion",
+   "pln_ModificacionEntidad",
+   "pln_Notificacion",
+   "pln_NotificacionEntidad",
+   "pln_filaModificacion",
+   "pln_filaNotificacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Areaclaveagr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Resuelve la clave de área agregadora que contiene una clave de entrada, por jerarquía de aperturas de área.",
+  "tablas_principales": [
+   "gen_aperturaarea",
+   "gen_aperturasubarea",
+   "gen_area",
+   "pln_ConfigAreaCons"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CHKGastosEjec",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Compara para una cuenta/centro/subelemento el saldo planificado acumulado hasta el periodo de la fecha contra el ejecutado contable (chequeo plan vs ejecución de gastos).",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Planes",
+   "pln_Version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CalcularAgregada",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Evalúa la agregación de una fila de talón: expande los elementos de agregación (grupos, SRG, epígrafes, partidas, incisos, cuentas, indicador) contra los pases del plan.",
+  "tablas_principales": [
+   "gen_ent_grupo",
+   "gen_unidadagrupada",
+   "pln_FilaAgregada",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_PlanIndicador",
+   "pln_indicador",
+   "pln_planes",
+   "pln_planindicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CalcularConsumo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Calcula el plan de compras consolidado de materiales de una versión: consume normas de consumo y otros consumos de los balances confirmados, y recalcula necesidad = consumo − existencia inicial + existencia final; consolida existencias y desglose por proveedor de las unidades.",
+  "tablas_principales": [
+   "pln_FilaBalMaterial",
+   "pln_FilaBalance",
+   "pln_NormaConsMaterial",
+   "pln_OtrosConsMaterial",
+   "pln_PlanCompras",
+   "pln_Planes",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balanceproduccion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CalcularPlanEjecConceptoRest",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Calcula para un concepto restringido el valor planificado y el ejecutado hasta un periodo, indicando si la unidad de medida es de valor monetario.",
+  "tablas_principales": [
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "pln_ConceptoRestAgr",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_PlanIndicador",
+   "pln_RealIndicador",
+   "pln_VistaUnidadPresupuesto",
+   "pln_configuracion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CalcularPlanIndicadorAgregado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Evalúa un indicador con modo agregado en el plan: expande los elementos de cuenta y suma los saldos de los pases (pln_MyCuentas).",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_ModoAgr",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_PlanIndicador",
+   "pln_planIndicadorPeriodo",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CalcularRealIndicadorAgregado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Evalúa un indicador con modo agregado sobre datos reales (ejecución contable) a una fecha dada.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_Indicador",
+   "pln_ModoAgr",
+   "pln_RealIndicador",
+   "pln_RealIndicadorFecha",
+   "pln_VistaUnidadPresupuesto",
+   "pln_realIndicador",
+   "pln_realIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CalcularRestriccion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Calcula el valor planificado de un concepto restringido desde los balances confirmados (desgloses de partidas e ingresos).",
+  "tablas_principales": [
+   "pln_ConceptoRestAgr",
+   "pln_Configuracion",
+   "pln_DesglosePartidas",
+   "pln_FilaBalPartida",
+   "pln_Indicador",
+   "pln_PlanIndicador",
+   "pln_Planes",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CalcularRestriccionEntidad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_CalcularRestriccion pero limitado a las proformas de captura (estado=2) de una entidad.",
+  "tablas_principales": [
+   "pln_BalanceCaptura",
+   "pln_ConceptoRestAgr",
+   "pln_DesglosePartidas",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_Planes",
+   "pln_balance",
+   "pln_filabalance",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CalcularRestriccionUnidad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_CalcularRestriccion para una unidad o grupo de unidades, usando pases e indicadores.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_ConceptoRestAgr",
+   "pln_Indicador",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_PlanIndicador",
+   "pln_configuracion",
+   "pln_indicador",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ChequeoParaEliminarCUC",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Verifica si una moneda (CUC) puede eliminarse del plan: detecta cuentas planificadas con hijos en otras monedas.",
+  "tablas_principales": [
+   "gen_area",
+   "gen_ejercicio",
+   "gen_moneda",
+   "gen_unidadcontable",
+   "pln_IncidenciaFilaCuenta",
+   "pln_areasindirectas",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balancecaptura"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CierreEjercicio",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Cierra el ejercicio: crea la versión oficial 'Desagregación del Presupuesto' del próximo ejercicio copiando la versión vigente (con sus tasas plan), o la crea vacía si no hay base; exige tasas plan configuradas.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_moneda",
+   "gen_tasacambio",
+   "pln_ConfigTasaCambio",
+   "pln_configuracion",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ConfPlanIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Confirma el total planificado de un indicador en un plan: inserta el registro o acumula al existente.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_ModoCalculado",
+   "pln_PlanIndicador",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ConfPlanIndicadorCentro",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Confirma el total planificado de un indicador desglosado por centro de costo (inserta o acumula).",
+  "tablas_principales": [
+   "pln_PlanIndicadorCentro"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ConfPlanIndicadorPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Acumula el valor por periodo (y por centro-periodo) del plan de un indicador.",
+  "tablas_principales": [
+   "pln_PlanIndicadorCentroPeriodo",
+   "pln_PlanIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ConfValidacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Lista las validaciones configuradas, propias o del sistema.",
+  "tablas_principales": [
+   "gen_unidadcontable",
+   "pln_Validacion",
+   "pln_ValidacionUdad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ConfirmarBalance",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Confirma (o desconfirma) una proforma: vuelca sus ingresos, gastos e indicadores a los pases del plan (pln_MyCuentas/Centros/Subelementos y pln_PlanIndicador*) y marca estado=2; con Op=-1 revierte y limpia pases en cero.",
+  "tablas_principales": [
+   "gen_moneda",
+   "pln_FilaBalIndicador",
+   "pln_Indicador",
+   "pln_ModoCalculado",
+   "pln_ModoIndicador",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorCentro",
+   "pln_PlanIndicadorCentroPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CopiarConfigTraspaso",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Clona la configuración de traspasos (producción, actividad, áreas de gastos indirectos y destinos por periodo) de un ejercicio a otro.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_ConfDestinoActividad",
+   "pln_ConfDestinoPeriodo",
+   "pln_ConfDestinoProduccion",
+   "pln_ConfDestinoTraspaso",
+   "pln_ConfTraspasoActividad",
+   "pln_ConfTraspasoAreasPeriodo",
+   "pln_ConfTraspasoAreasdeGastos",
+   "pln_ConfTraspasoProduccion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CopiarVersion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Clona íntegra una versión del presupuesto (planes, balances, filas, desgloses, ventas, materiales, mano de obra, normas y parámetros) dentro del mismo ejercicio, en una transacción.",
+  "tablas_principales": [
+   "gen_unidadcontable",
+   "pln_Balance",
+   "pln_BalanceCaptura",
+   "pln_ConfigTasaCambio",
+   "pln_DesgloseIndicadorGrupo",
+   "pln_DesgloseIndicadorGrupoPeriodo",
+   "pln_DesgloseIngresos",
+   "pln_DesglosePartidas",
+   "pln_DesgloseServicioPeriodo",
+   "pln_DesgloseServicios"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CopiarVersionEjecucion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Clona una versión para pasarla a etapa de ejecución (copia hasta un periodo dado).",
+  "tablas_principales": [
+   "gen_periodo",
+   "gen_unidadcontable",
+   "pln_Balance",
+   "pln_BalanceCaptura",
+   "pln_ConfigTasaCambio",
+   "pln_DesgloseIndicadorGrupo",
+   "pln_DesgloseIndicadorGrupoPeriodo",
+   "pln_DesgloseIngresos",
+   "pln_DesglosePartidas",
+   "pln_DesgloseServicioPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_CopiarVersionNuevoEj",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Clona una versión completa hacia un nuevo ejercicio, remapeando periodos por mes/día (en etapa 0/anteproyecto suma todo al primer periodo) y copiando tasas, salarios y materiales; es el motor del cierre de ejercicio.",
+  "tablas_principales": [
+   "gen_periodo",
+   "gen_unidadcontable",
+   "pln_Balance",
+   "pln_BalanceCaptura",
+   "pln_ConfigTasaCambio",
+   "pln_DesgloseIndicadorGrupo",
+   "pln_DesgloseIndicadorGrupoPeriodo",
+   "pln_DesgloseIngresos",
+   "pln_DesglosePartidas",
+   "pln_DesgloseServicioPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Ctroagr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Resuelve la clave de centro agregador que contiene una clave de entrada.",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.pln_DesactivarIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Desactiva en masa los indicadores de un grupo que no estén referenciados en fórmulas ni datos.",
+  "tablas_principales": [
+   "pln_Indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Destinotraspasoarea",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Distribuye los gastos indirectos de un área entre producciones o actividades destino según la base de distribución configurada (subelemento base MN/MA o porciento).",
+  "tablas_principales": [
+   "pln_ConfDestinoProduccion",
+   "pln_ConfDestinoTraspaso",
+   "pln_ConfDestinoactividad",
+   "pln_ConfTraspasoAreasPeriodo",
+   "pln_ConfTraspasoAreasdeGastos",
+   "pln_DesglosePartidas",
+   "pln_FilaBalPartida",
+   "pln_Produccion",
+   "pln_actividad",
+   "pln_balance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ElimGrupoNormado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Elimina un grupo normado con sus asociaciones a epígrafes y valores de parámetros.",
+  "tablas_principales": [
+   "pln_AsocGrupoNorma",
+   "pln_AsocGrupoNormaEpig",
+   "pln_ParametrosNormaValor"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_EliminaPasesCero",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Limpia los pases con saldo cero del plan: subelementos, centros, cuentas huérfanas e indicadores por centro/periodo.",
+  "tablas_principales": [
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_PlanIndicador",
+   "pln_planIndicadorCentro",
+   "pln_planIndicadorCentroPeriodo",
+   "pln_planIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_EpigrafePorUnidad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de ejecución vs plan por epígrafe/inciso: importe planificado, acumulado del periodo y ejecutado contable, con conversión de moneda por tasa plan.",
+  "tablas_principales": [
+   "gen_moneda",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "nom_config_cuentasFluctuacion",
+   "pln_IncidenciaFilaSubElm",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_MySubelementos"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_EvaluaIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Evalúa la fórmula (modo calculado) de un indicador: sustituye recursivamente las dependencias I<código> por sus valores y ejecuta la expresión resultante con SQL dinámico.",
+  "tablas_principales": [
+   "pln_ModoCalculado",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_EvaluarRealIndicadorAgregado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Evalúa un indicador agregado sobre datos reales a una fecha, con control de moneda de origen.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "pln_Indicador",
+   "pln_ModoAgr",
+   "pln_RealIndicador",
+   "pln_RealIndicadorFecha",
+   "pln_VistaUnidadPresupuesto",
+   "pln_realindicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ExportarIndicadores",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Exporta el plan de indicadores (total y por periodo) de una unidad o grupo para un ejercicio.",
+  "tablas_principales": [
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorPeriodo",
+   "pln_planes",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ExportarPresupuesto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Exporta los pases del presupuesto (cuenta/centro/subelemento/periodo/saldo) de una unidad o grupo para un ejercicio.",
+  "tablas_principales": [
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_planes",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ExtraeRestriccionesEntidad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Extrae a tablas temporales globales las restricciones vigentes de una entidad, combinando modificaciones y notificaciones.",
+  "tablas_principales": [
+   "pln_ConceptoRestAgr",
+   "pln_FilaModeloNotif",
+   "pln_Modificacion",
+   "pln_ModificacionEntidad",
+   "pln_Notificacion",
+   "pln_NotificacionEntidad",
+   "pln_filaModificacion",
+   "pln_filaNotificacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ExtraeRestriccionesGrupo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_ExtraeRestriccionesEntidad pero para un grupo de unidades.",
+  "tablas_principales": [
+   "pln_ConceptoRestAgr",
+   "pln_FilaModeloNotif",
+   "pln_Modificacion",
+   "pln_ModificacionGrupo",
+   "pln_Notificacion",
+   "pln_NotificacionGrupo",
+   "pln_filaModificacion",
+   "pln_filaNotificacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ExtraeRestriccionesUnidad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_ExtraeRestriccionesEntidad pero para una unidad sin entidad asociada.",
+  "tablas_principales": [
+   "pln_ConceptoRestAgr",
+   "pln_FilaModeloNotif",
+   "pln_Modificacion",
+   "pln_ModificacionEntidad",
+   "pln_Notificacion",
+   "pln_NotificacionEntidad",
+   "pln_filaModificacion",
+   "pln_filaNotificacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_FiltroCtas",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Devuelve las cuentas planificables según el filtro: ingresos o gastos de una producción, actividad o área.",
+  "tablas_principales": [
+   "pln_Actividad",
+   "pln_ActividadCtaGasto",
+   "pln_AreasIndirectas",
+   "pln_Produccion",
+   "pln_cuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ImportGrupoIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Importa un grupo de indicadores por código (inserta o actualiza nombre y asociación).",
+  "tablas_principales": [
+   "pln_AsocGrupoIndicadorProd",
+   "pln_GrupoIndicadores"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ImportIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Importa un indicador por código, creando la unidad de medida si no existe.",
+  "tablas_principales": [
+   "gen_medida",
+   "pln_Indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ImportPlanIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Importa el plan de un indicador con sus valores por periodo, validando que la unidad de medida coincida.",
+  "tablas_principales": [
+   "gen_medida",
+   "pln_Indicador",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ImportRealIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Importa el real de un indicador para ejercicio/unidad/periodo, validando la unidad de medida.",
+  "tablas_principales": [
+   "gen_medida",
+   "gen_periodo",
+   "pln_Indicador",
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo",
+   "pln_RealIndicadorperiodo",
+   "pln_realindicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ImportRealIndicadorCentro",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Importa el real de un indicador desglosado por centro, resolviendo la clave del centro de costo.",
+  "tablas_principales": [
+   "pln_RealIndicador",
+   "pln_RealIndicadorCentro",
+   "pln_RealIndicadorCentroPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ImportaRealIndicadorFecha",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Acumula (inserta o suma) el valor real de un indicador en una fecha.",
+  "tablas_principales": [
+   "pln_RealIndicadorFecha"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_IncisoPorUnidad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de ejecución vs plan por inciso/partida y subelemento de gasto, con conversión de moneda.",
+  "tablas_principales": [
+   "gen_moneda",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubelementos",
+   "pln_Version",
+   "pln_VistaUnidadPresupuesto",
+   "pln_configtasacambio"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Inicializa",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Limpia todos los datos de planificación de una unidad en la versión oficial del ejercicio (balances de captura, desgloses, pases e indicadores).",
+  "tablas_principales": [
+   "pln_DesgloseIndicadorGrupo",
+   "pln_DesgloseIndicadorGrupoPeriodo",
+   "pln_DesgloseIngresos",
+   "pln_DesglosePartidas",
+   "pln_DesgloseServicioPeriodo",
+   "pln_DesgloseServicios",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_FilaBalPeriodo",
+   "pln_FilaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_InicializaRealPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Borra los reales de indicadores de una unidad y periodo (o fecha) para recargarlos.",
+  "tablas_principales": [
+   "pln_RealIndicador",
+   "pln_RealIndicadorCentro",
+   "pln_RealIndicadorCentroPeriodo",
+   "pln_RealIndicadorFecha",
+   "pln_RealIndicadorPeriodo",
+   "pln_RealIndicadorperiodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_LimpiaPresup",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Desconfirma (estado 2→1) los balances de una versión/unidad y devuelve la lista de los que estaban confirmados.",
+  "tablas_principales": [
+   "pln_BalanceCaptura",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubelementos",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorCentro",
+   "pln_PlanIndicadorCentroPeriodo",
+   "pln_PlanIndicadorPeriodo",
+   "pln_Planes",
+   "pln_balance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ListaIndicadorAgregado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Lista los indicadores con modo agregado, de plan o de real.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_ModoAgr"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ListaIndicadorCalculado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Lista los indicadores con modo calculado, de plan o de real.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_ModoCalculado",
+   "pln_indicadorUdad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ListaIndicadorEditado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Lista los grupos e indicadores de captura manual de real con sus valores por periodo o fecha.",
+  "tablas_principales": [
+   "pln_GrupoIndicadores",
+   "pln_Indicador",
+   "pln_RealIndicador",
+   "pln_RealIndicadorFecha",
+   "pln_RealIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ListaIndicadorFuncion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Lista los indicadores con modo función, de plan o de real.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_ModoFuncion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ListaIndicadores",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Lista los indicadores de un grupo con su estimado y real anterior.",
+  "tablas_principales": [
+   "pln_GrupoIndicadores",
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_ModoIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ListaValidaciones",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Lista las validaciones asignadas a una unidad.",
+  "tablas_principales": [
+   "pln_Validacion",
+   "pln_ValidacionUdad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_LlenarSRG",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Carga inicial del nomenclador SRG cubano: sectores, ramas y grupos económicos.",
+  "tablas_principales": [
+   "gen_ent_grupo",
+   "gen_ent_rama",
+   "gen_ent_sector"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Mostrartraspaso",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Muestra el detalle de partidas (cuenta, centro, subelemento, tipo de fila) de los traspasos de un plan.",
+  "tablas_principales": [
+   "gen_area",
+   "gen_periodo",
+   "pln_DesglosePartidas",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_FilaBalance",
+   "pln_Produccion",
+   "pln_actividad",
+   "pln_balance",
+   "pln_balanceactividad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_MuestraFilasTalon",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Lista las filas de los talones con su tipo y el detalle del desglose (servicios, partidas, ingresos, costos).",
+  "tablas_principales": [
+   "pln_FilaCalculada",
+   "pln_FilaIndicador",
+   "pln_FilaTalon",
+   "pln_Filadesglosada",
+   "pln_Indicador",
+   "pln_tipoFila"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprActividad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de actividad económica: código, descripción, cuenta de ingreso y sus cuentas de gasto y centros de costo.",
+  "tablas_principales": [
+   "pln_ActividadCtaGasto",
+   "pln_ActividadCtroCosto",
+   "pln_CodActividad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprAreaPlan",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Mantiene el área de planificación indirecta: cuentas MN/MLC y sus centros asociados.",
+  "tablas_principales": [
+   "pln_AreasIndirectas"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprAsocTalonProd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Asocia o desasocia un talón con una producción.",
+  "tablas_principales": [
+   "pln_AsocTalonProd"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprBalance",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del balance/proforma (cabecera): crea el plan de la unidad/versión si no existe.",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceCaptura",
+   "pln_BalancePendiente",
+   "pln_Balance_historia",
+   "pln_ComentarioFilaBalance",
+   "pln_DesgloseIndicadorGrupo",
+   "pln_DesgloseIndicadorGrupoPeriodo",
+   "pln_DesgloseIngresos",
+   "pln_DesglosePartidas",
+   "pln_DesgloseServicioPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprCargo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de cargos (puestos de trabajo).",
+  "tablas_principales": [
+   "gen_cargo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprClasificacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de clasificaciones de modificaciones.",
+  "tablas_principales": [
+   "pln_ClasificacionModificaciones"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprCompraMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del plan de compras de un material: consumo, existencias inicial/final y necesidad (necesidad = consumo − existencia inicial + existencia final).",
+  "tablas_principales": [
+   "pln_PlanCompras"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprConceptoRest",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de conceptos restringidos (límites presupuestarios).",
+  "tablas_principales": [
+   "pln_ConceptoRest",
+   "pln_ConceptoRestAgr"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprConceptoRestAgr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Define los elementos de agregación de un concepto restringido: grupos, rango SRG, epígrafes, partidas, incisos, cuentas e indicador.",
+  "tablas_principales": [
+   "pln_ConceptoRestAgr"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprConfImpuestEmp",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la configuración de impuestos empresariales por ejercicio, subelemento y porciento (fijo o variable).",
+  "tablas_principales": [
+   "pln_ConfImpuestosEmp"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprConfMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de precios MN/MLC de un material por ejercicio.",
+  "tablas_principales": [
+   "pln_ConfMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprConfTasaCambio",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la tasa de cambio plan por moneda y versión.",
+  "tablas_principales": [
+   "pln_ConfigTasaCambio"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprConfigValidacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Asigna o desasigna validaciones a una unidad o a todas las de un grupo.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_ValidacionUdad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprConsumoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del consumo de material por periodo (otros consumos).",
+  "tablas_principales": [
+   "pln_OtrosConsMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprCostodeducidodeProduccion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del costo deducido de la producción principal por fila de balance.",
+  "tablas_principales": [
+   "pln_FilaBalCostodeducido",
+   "pln_FilaBalCostodeducidoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprCostodeducidodeProduccionPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del volumen por periodo del costo deducido de producción.",
+  "tablas_principales": [
+   "pln_FilaBalCostodeducidoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDeduccionCoProducto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la deducción por coproducto en una fila de balance.",
+  "tablas_principales": [
+   "pln_FilaBalDeduccionCoProd",
+   "pln_FilaBalDeduccionCoProdPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDeduccionCoProductoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del volumen por periodo de la deducción por coproducto.",
+  "tablas_principales": [
+   "pln_FilaBalDeduccionCoProdPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDesgProveedor",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Registra el desglose por proveedor del plan de compras: inserta o acumula el monto por entidad proveedora.",
+  "tablas_principales": [
+   "pln_DesgProveedor"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDesgloseIndicadorGrupo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del desglose de un indicador por centro de costo.",
+  "tablas_principales": [
+   "pln_DesgloseIndicadorGrupo",
+   "pln_DesgloseIndicadorGrupoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDesgloseIndicadorGrupoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del valor por periodo del desglose de indicador por centro.",
+  "tablas_principales": [
+   "pln_DesgloseIndicadorGrupoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDesgloseIngreso",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del desglose de ingresos por cuenta (crea la fila-cuenta si no existe).",
+  "tablas_principales": [
+   "pln_DesgloseIngresos",
+   "pln_FilaBalCta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDesgloseIngresoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD acumulativo del valor por periodo del desglose de ingresos.",
+  "tablas_principales": [
+   "pln_DesgloseIngresos"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDesglosePartida",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del desglose de partidas: cuenta, centro y subelemento por fila de balance.",
+  "tablas_principales": [
+   "pln_DesglosePartidas",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_FilaBalpartida"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDesglosePartidaPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD acumulativo del valor por periodo del desglose de partidas.",
+  "tablas_principales": [
+   "pln_DesglosePartidas"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDesgloseServicio",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del desglose de servicios por fila de balance.",
+  "tablas_principales": [
+   "pln_DesgloseServicioPeriodo",
+   "pln_DesgloseServicios",
+   "pln_FilaBalCta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDesgloseServicioPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del valor por periodo del desglose de servicios.",
+  "tablas_principales": [
+   "pln_DesgloseServicioPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDestinoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del valor por periodo de un destino de traspaso de gastos.",
+  "tablas_principales": [
+   "pln_ConfDestinoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprDestinoTraspasoGasto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de destinos de traspaso de gastos de un área: destino a producción (con centro) o a actividad (con cuentas MN/MLC y centro).",
+  "tablas_principales": [
+   "pln_ConfDestinoActividad",
+   "pln_ConfDestinoProduccion",
+   "pln_ConfDestinoTraspaso",
+   "pln_ConfDestinoperiodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaAgregada",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Define los elementos de agregación de una fila de talón (grupos, SRG, epígrafes, partidas, incisos, cuentas, indicador).",
+  "tablas_principales": [
+   "pln_FilaAgregada",
+   "pln_filaagregada"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaBalDesglosadaProd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la fila de balance desglosada por producción.",
+  "tablas_principales": [
+   "pln_DesglosePartidas",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_FilaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaBalMateriales",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la base de cálculo de la fila de materiales (elimina en cascada normas, consumos y gastos).",
+  "tablas_principales": [
+   "pln_FilaBalMaterial",
+   "pln_FilaBalMaterialCta",
+   "pln_FilaBalanceConfMaterial",
+   "pln_GastoUnitMaterial",
+   "pln_NormaConsMaterial",
+   "pln_OtrosConsMaterial",
+   "pln_OtrosGastosMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaBalPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del valor por periodo de una fila de balance.",
+  "tablas_principales": [
+   "pln_FilaBalPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaBalVentas",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la fila de ventas: surtido, cliente y precio.",
+  "tablas_principales": [
+   "pln_FilaBalVenta",
+   "pln_FilaBalVentaMoneda",
+   "pln_FilaBalVentaParteMLC",
+   "pln_FilaBalVentaPeriodo",
+   "pln_FilaBalVentaPorcientoMLC"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaBalance",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de fila de balance con comentario e indicador asociado.",
+  "tablas_principales": [
+   "pln_FilaBalCta",
+   "pln_FilaBalIndicador",
+   "pln_FilaBalPartida",
+   "pln_FilaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaCalculada",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de fila calculada: expresión, dependencias, fila que ajusta en el periodo siguiente e incidencias (cuenta/centro/subelemento/indicador).",
+  "tablas_principales": [
+   "pln_FilaCalculada",
+   "pln_IncidenciaFila",
+   "pln_IncidenciaFilaCentro",
+   "pln_IncidenciaFilaCuenta",
+   "pln_IncidenciaFilaIndProd",
+   "pln_IncidenciaFilaIndicador",
+   "pln_IncidenciaFilaSubElm"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaDesglosada",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de fila desglosada (servicios/partidas/ingresos/costos) con sus incidencias.",
+  "tablas_principales": [
+   "pln_FilaDesglosada",
+   "pln_IncidenciaFila",
+   "pln_IncidenciaFilaCentro",
+   "pln_IncidenciaFilaCuenta",
+   "pln_IncidenciaFilaSubElm"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaEditada",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de especializaciones de fila editada: no totalizable, atípica en agregación, ajuste de periodo siguiente e incidencias.",
+  "tablas_principales": [
+   "pln_IncidenciaFila",
+   "pln_IncidenciaFilaCentro",
+   "pln_IncidenciaFilaCuenta",
+   "pln_IncidenciaFilaIndProd",
+   "pln_IncidenciaFilaIndicador",
+   "pln_IncidenciaFilaSubElm"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Asocia (inserta, cambia o elimina) un indicador a una fila de talón.",
+  "tablas_principales": [
+   "pln_FilaIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaModeloNotif",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de fila de modelo de notificación: concepto restringido, orden, clasificación de límite y expresión calculada opcional.",
+  "tablas_principales": [
+   "pln_FilaModeloNotif",
+   "pln_FilaModeloNotifCalculada"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaModificacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de fila de modificación de concepto restringido: planificado, variación y valor.",
+  "tablas_principales": [
+   "pln_FilaModificacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaNotificacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del valor de una fila dentro de una notificación oficial.",
+  "tablas_principales": [
+   "pln_FilaNotificacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprFilaTalon",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de fila de talón: número, descripción, tipo, orden, UM en valor y fila padre.",
+  "tablas_principales": [
+   "pln_FilaAgregada",
+   "pln_FilaAjustePeriodo",
+   "pln_FilaAtipicaAgr",
+   "pln_FilaCalculada",
+   "pln_FilaDesglosada",
+   "pln_FilaIndicador",
+   "pln_FilaNoTotalizable",
+   "pln_FilaTalon",
+   "pln_IncidenciaFila",
+   "pln_IncidenciaFilaCentro"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprGastoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del gasto de material por periodo.",
+  "tablas_principales": [
+   "pln_OtrosGastosMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprGastoPeriodoMO",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del gasto de mano de obra por periodo.",
+  "tablas_principales": [
+   "pln_GastosMObra"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprGastoUnitMObra",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del gasto unitario de mano de obra por centro y subelemento; rechaza duplicados.",
+  "tablas_principales": [
+   "pln_FilaBalMObra",
+   "pln_GastoUnitMObra"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprGastoUnitMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del gasto unitario de material por centro y subelemento; rechaza duplicados.",
+  "tablas_principales": [
+   "pln_FilaBalMaterial",
+   "pln_GastoUnitMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprGastosTotMObra",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del gasto total de mano de obra por centro, subelemento y cuenta; rechaza duplicados.",
+  "tablas_principales": [
+   "pln_FilaBalMObra",
+   "pln_filaBalMO_Cta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprImpuestEmp",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de impuestos empresariales de nómina.",
+  "tablas_principales": [
+   "nom_impuestos_empresariales"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprImpuestVar",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del porciento de impuesto variable por impuesto y cargo.",
+  "tablas_principales": [
+   "pln_ConfImpuestoVariable"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprIndicadorValor",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del estimado y real anterior de un indicador por ejercicio y unidad; devuelve los indicadores calculados que dependen de él.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_ModoCalculado",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprIndicadorValorCentro",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del estimado y real anterior de un indicador por centro de costo.",
+  "tablas_principales": [
+   "pln_IndicadorValorCentro"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprInsumoProdPropia",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del insumo de producción propia por fila de balance (producción y centro).",
+  "tablas_principales": [
+   "pln_FilaBalInsumos",
+   "pln_FilaBalInsumosPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprInsumoProdPropiaPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del volumen por periodo del insumo de producción propia.",
+  "tablas_principales": [
+   "pln_FilaBalInsumosPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del nomenclador jerárquico de materiales: código, descripción, UM y subelementos MN/MLC.",
+  "tablas_principales": [
+   "pln_ConfMaterial",
+   "pln_Material",
+   "pln_MaterialNivelClasInventario",
+   "pln_MaterialProducto"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprModeloNotif",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del modelo de notificación oficial con sus filas (elimina en cascada).",
+  "tablas_principales": [
+   "pln_FilaModeloNotif",
+   "pln_FilaModeloNotifCalculada",
+   "pln_ModeloNotif",
+   "pln_filaModeloNotif"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprModificacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la modificación a un concepto restringido: clasificación, consecutivo, fecha, referencia, estado, emisión y alcance (entidad o grupo).",
+  "tablas_principales": [
+   "pln_FilaModificacion",
+   "pln_Modificacion",
+   "pln_ModificacionEntidad",
+   "pln_ModificacionGrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprModoAgregado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Define los elementos de agregación de un modo de indicador (grupos, SRG, epígrafes, partidas, incisos, cuentas).",
+  "tablas_principales": [
+   "pln_ModoAgr"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprModoCalculado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la expresión y dependencias de un modo calculado.",
+  "tablas_principales": [
+   "pln_ModoCalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprModoIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del tipo de modo de indicador; al eliminar propaga al modo agregado.",
+  "tablas_principales": [
+   "pln_ModoIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprModofuncion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del modo función: función asociada y sus parámetros.",
+  "tablas_principales": [
+   "pln_Modofuncion",
+   "pln_parametrovalor"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprNorma",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de norma de gasto con sus parámetros (elimina parámetros en cascada).",
+  "tablas_principales": [
+   "pln_Normas",
+   "pln_ParametrosNorma"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprNormaConsMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la norma de consumo de material por centro; rechaza duplicados.",
+  "tablas_principales": [
+   "pln_FilaBalMaterial",
+   "pln_NormaConsMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprNotificacionOficial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de notificación oficial; impide más de una notificación para la misma unidad/entidad/grupo en el ejercicio.",
+  "tablas_principales": [
+   "pln_FilaNotificacion",
+   "pln_Notificacion",
+   "pln_NotificacionEntidad",
+   "pln_NotificacionGrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprOtrosConsMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de otros consumos de material por centro, material y cuentas MN/MA; rechaza duplicados.",
+  "tablas_principales": [
+   "pln_FilaBalMaterial",
+   "pln_FilaBalMaterialCta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprOtrosGastosMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de otros gastos de material por centro, subelemento y cuenta; rechaza duplicados.",
+  "tablas_principales": [
+   "pln_FilaBalMaterial",
+   "pln_FilaBalMaterialCta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprParametroNorma",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la asociación parámetro↔norma.",
+  "tablas_principales": [
+   "pln_ParametrosNorma"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprPlanIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del total planificado de un indicador en una unidad/versión: crea el plan si no existe y devuelve los indicadores calculados dependientes.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_ModoCalculado",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorPeriodo",
+   "pln_Planes",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprPlanIndicadorPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del valor por periodo del plan de un indicador.",
+  "tablas_principales": [
+   "pln_PlanIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprProduccion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de producción con su configuración contable completa: cuentas de ingreso/proceso/gasto MN/MLC, unidad de costo e indicadores de venta y de costo (mercantil, bruta, predeterminado, plan).",
+  "tablas_principales": [
+   "pln_CodProduccion",
+   "pln_CodSurtido",
+   "pln_ConfProduccion",
+   "pln_ConfSurtido",
+   "pln_ProduccionCtroCosto"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprProduccionParaInsumoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del volumen por periodo de la producción destinada a insumo.",
+  "tablas_principales": [
+   "pln_FilaBalProdParaInsumoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprProduccionParaInsumos",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la producción para insumos: destino y tipo de destino.",
+  "tablas_principales": [
+   "pln_FilaBalProdParaInsumoPeriodo",
+   "pln_FilaBalProdParaInsumos"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprProformaActividad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la proforma (balance) de una actividad.",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceActividad",
+   "pln_BalancePendiente",
+   "pln_Balance_Historia",
+   "pln_FilaBalance",
+   "pln_Planes",
+   "pln_balance",
+   "pln_balanceActividad",
+   "pln_filabalInsumos",
+   "pln_filabalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprProformaArea",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la proforma (balance) de un área de gastos indirectos.",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceArea",
+   "pln_BalancePendiente",
+   "pln_Balance_Historia",
+   "pln_FilaBalance",
+   "pln_Planes",
+   "pln_balance",
+   "pln_balanceArea",
+   "pln_filabalInsumos",
+   "pln_filabalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprProformaProd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la proforma (balance) de una producción.",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalancePendiente",
+   "pln_BalanceProduccion",
+   "pln_Balance_Historia",
+   "pln_FilaBalance",
+   "pln_Planes",
+   "pln_balance",
+   "pln_balanceProduccion",
+   "pln_filabalCostoDeducido",
+   "pln_filabalDeduccionCoProd"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprRealIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del total real de un indicador por ejercicio y unidad; devuelve los indicadores calculados que dependen de él.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_ModoCalculado",
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprRealIndicadorCentro",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del real de un indicador por centro de costo.",
+  "tablas_principales": [
+   "pln_RealIndicadorCentro"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprRealIndicadorCentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del valor y acumulado por periodo y centro del real de un indicador.",
+  "tablas_principales": [
+   "pln_RealIndicadorCentroPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprRealIndicadorFecha",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reemplaza el valor real de un indicador en una fecha (borra e inserta).",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.pln_OprRealIndicadorPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del valor y acumulado por periodo del real de un indicador; actualiza el total del real.",
+  "tablas_principales": [
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo",
+   "pln_RealIndicadorperiodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprRelProducto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Relaciona un material con un producto (hoja) o con un nivel de clasificación de inventario.",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.pln_OprSalCargo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del salario por cargo y ejercicio.",
+  "tablas_principales": [
+   "pln_ConfCargo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprSurtido",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del surtido de una producción con su configuración de cuentas e indicadores de venta MN/MLC.",
+  "tablas_principales": [
+   "pln_CodSurtido",
+   "pln_ConfSurtido"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprTalon",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del talón (plantilla de captura o reporte): descripción, número, tipo y entidad de captura.",
+  "tablas_principales": [
+   "pln_AsocTalonProd",
+   "pln_FilaAgregada",
+   "pln_FilaAjustePeriodo",
+   "pln_FilaAtipicaAgr",
+   "pln_FilaCalculada",
+   "pln_FilaDesglosada",
+   "pln_FilaIndicador",
+   "pln_FilaNoTotalizable",
+   "pln_Filatalon",
+   "pln_IncidenciaFila"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprTiempoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del tiempo de mano de obra por periodo.",
+  "tablas_principales": [
+   "pln_TiemposMObra"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprTiempoTotMObra",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del tiempo total de mano de obra por centro, cargo y cuenta.",
+  "tablas_principales": [
+   "pln_FilaBalMObra",
+   "pln_filaBalMO_Cta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprTraspasoActividad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la configuración de traspaso de una actividad (cuenta destino).",
+  "tablas_principales": [
+   "pln_ConfTraspasoActividad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprTraspasoGasto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la configuración de traspaso de gastos de un área: subelementos MN/MA, base de distribución, subelementos base y porciento a distribuir.",
+  "tablas_principales": [
+   "pln_ConfDestinoActividad",
+   "pln_ConfDestinoPeriodo",
+   "pln_ConfDestinoProduccion",
+   "pln_ConfDestinoTraspaso",
+   "pln_ConfTraspasoAreasPeriodo",
+   "pln_ConfTraspasoAreasdeGastos"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprTraspasoProduccion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la configuración de traspaso de una producción: centro, cuenta y subelemento destino en MN.",
+  "tablas_principales": [
+   "pln_ConfTraspasoProduccion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprValidacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de validaciones: código, descripción, expresión, dependencias y marca de propia; elimina asignaciones en cascada.",
+  "tablas_principales": [
+   "pln_Validacion",
+   "pln_ValidacionUdad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprValorParametroNorma",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del valor de un parámetro de norma por versión y unidad (o nivel empresarial).",
+  "tablas_principales": [
+   "pln_ParametrosNormaValor",
+   "pln_planes",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprVentaPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD acumulativo del volumen de ventas por periodo.",
+  "tablas_principales": [
+   "pln_FilaBalVentaPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprVentasMoneda",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la venta en una moneda: surtido, cliente, precio y moneda.",
+  "tablas_principales": [
+   "pln_FilaBalVenta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprVentasParteMlc",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la parte MLC del precio de venta.",
+  "tablas_principales": [
+   "pln_FilaBalVenta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_OprVentasPorciento",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del porciento MLC del precio de venta.",
+  "tablas_principales": [
+   "pln_FilaBalVenta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Oprparametrovalor",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del valor de un parámetro de una función de modo.",
+  "tablas_principales": [
+   "pln_parametrovalor"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_PasesIndicadorCentroEj",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Aplica un pase de ajuste (positivo o negativo) al plan de un indicador por centro, distribuyendo el total en periodos según la cadena periodo=valor.",
+  "tablas_principales": [
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorCentro",
+   "pln_PlanIndicadorCentroPeriodo",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_PlanIndCentros",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consolida hacia el plan los estimados y reales anteriores de indicadores capturados por centro.",
+  "tablas_principales": [
+   "pln_IndicadorValor",
+   "pln_IndicadorValorCentro",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorCentro",
+   "pln_PlanIndicadorCentroPeriodo",
+   "pln_planes",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_PresupuestoVariasMonedas",
+  "tipo": "function",
+  "modulo": "pln",
+  "descripcion": "Función que indica si alguna unidad activa presupuesta en una moneda distinta a la moneda contable.",
+  "tablas_principales": [
+   "gen_moneda",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RealesIndCentros",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los reales de indicadores por centro y periodo (valor y acumulado).",
+  "tablas_principales": [
+   "pln_RealIndicador",
+   "pln_RealIndicadorCentro",
+   "pln_RealIndicadorCentroPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RecDocPrimario",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reconstruye el documento primario de un balance: toma los saldos del plan (pln_MyCuentas) y los vuelca como filas del balance con sus totales por periodo.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_mascara",
+   "gen_periodo",
+   "gen_unidadcontable",
+   "pln_Cuentas",
+   "pln_FilaBalance",
+   "pln_MyCuentas",
+   "pln_balance",
+   "pln_cuentas",
+   "pln_filaBalCta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ReconstruyePresup",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reconstruye el presupuesto (pases de cuentas, centros e indicadores) a partir de los balances confirmados de una versión y unidad.",
+  "tablas_principales": [
+   "gen_moneda",
+   "pln_BalanceCaptura",
+   "pln_FilaBalIndicador",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubelementos",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorCentro"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepBalanceDesag",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte desagregado por periodo de un balance: filas del talón × periodos.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_FilaBalPeriodo",
+   "pln_Filatalon",
+   "pln_TalonCaptura",
+   "pln_Version",
+   "pln_filaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepCCosto_ElmGasto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de gastos por centro de costo y elemento/inciso/partida, con filtros de columnas, centros, cuentas y rango.",
+  "tablas_principales": [
+   "gen_mascara",
+   "gen_moneda",
+   "gen_unidadagrupada",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Version",
+   "pln_VistaUnidadPresupuesto",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepIndGruposDesag",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del desglose de indicadores por centro y periodo de un balance.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_DesgloseIndicadorGrupo",
+   "pln_DesgloseIndicadorGrupoPeriodo",
+   "pln_Filatalon",
+   "pln_Version",
+   "pln_filaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepIngresosDesag",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del desglose de ingresos por cuenta y periodo de un balance.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_DesgloseIngresos",
+   "pln_Filatalon",
+   "pln_Version",
+   "pln_filaBalCta",
+   "pln_filaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepMaterialesDesag",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de materiales de un balance: material, UM, norma y consumo.",
+  "tablas_principales": [
+   "gen_medida",
+   "pln_ConfMaterial",
+   "pln_NormaConsMaterial",
+   "pln_OtrosConsMaterial",
+   "pln_Version",
+   "pln_balance",
+   "pln_filaBalMaterial",
+   "pln_filaBalance",
+   "pln_material",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepNormaUnit",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de normas unitarias por grupo SRG: nivel de actividad, valor normado y gasto planificado.",
+  "tablas_principales": [
+   "gen_unidadcontable",
+   "pln_AsocGrupoNorma",
+   "pln_AsocGrupoNormaEpig",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Normas",
+   "pln_planIndicador",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepNormaUnitConsolidado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consolidado de normas unitarias por grupos normados, restringido a las unidades del usuario.",
+  "tablas_principales": [
+   "gen_ent_grupo",
+   "pln_AsocGrupoNorma",
+   "pln_AsocGrupoNormaEpig",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Normas",
+   "pln_ParametrosNormaValor",
+   "pln_PlanIndicador",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPITS",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de servicios (PITS): tarifa × nivel de actividad = importe, por servicio de una versión/unidad.",
+  "tablas_principales": [
+   "gen_medida",
+   "pln_DesgloseServicios",
+   "pln_balance",
+   "pln_confServicios",
+   "pln_filabalance",
+   "pln_filabalcta",
+   "pln_filaindicador",
+   "pln_planes",
+   "pln_talon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPartidasDesag",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del desglose de partidas (cuenta/centro/subelemento) por periodo de un balance.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_DesglosePartidas",
+   "pln_Filatalon",
+   "pln_Version",
+   "pln_filaBalCta",
+   "pln_filaBalPartida",
+   "pln_filaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanCtaCentros",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del plan por cuentas y centros a un nivel de cuenta, con conversión de moneda por tasa plan.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_mascara",
+   "gen_moneda",
+   "gen_periodo",
+   "pln_MyCuentas",
+   "pln_Planes",
+   "pln_Version",
+   "pln_VistaUnidadPresupuesto",
+   "pln_configtasacambio",
+   "pln_cuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanCtaEgresos",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de egresos del plan por cuenta y periodo, acumulado o del periodo.",
+  "tablas_principales": [
+   "gen_mascara",
+   "gen_moneda",
+   "gen_periodo",
+   "pln_MyCuentas",
+   "pln_Planes",
+   "pln_Version",
+   "pln_VistaUnidadPresupuesto",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanCtaEjec",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de cuentas del plan con el ejecutado contable (plan vs ejecución).",
+  "tablas_principales": [
+   "gen_mascara",
+   "gen_moneda",
+   "gen_periodo",
+   "nom_config_cuentasFluctuacion",
+   "pln_MyCuentas",
+   "pln_Planes",
+   "pln_Version",
+   "pln_VistaUnidadPresupuesto",
+   "pln_cuentas",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanEjecucionInd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte plan vs ejecución de indicadores: total plan, estimado, real anterior, real del periodo y real acumulado.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_PlanIndicadorPeriodo",
+   "pln_Planes",
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo",
+   "pln_indicador",
+   "pln_planindicador",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanGastos",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del plan de gastos por cuenta y centro a los niveles dados, con tasa de cambio.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_mascara",
+   "gen_moneda",
+   "gen_periodo",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Planes",
+   "pln_Version",
+   "pln_VistaUnidadPresupuesto"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanGastosEjec",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del plan de gastos con el ejecutado contable por periodo (acumulado o no).",
+  "tablas_principales": [
+   "gen_mascara",
+   "gen_moneda",
+   "gen_periodo",
+   "nom_config_cuentasFluctuacion",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Planes",
+   "pln_Version",
+   "pln_VistaUnidadPresupuesto"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanInd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del plan de indicadores por periodo: total, estimado y real anterior, para una unidad o grupo.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_medida",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanIndCentro",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del plan de indicadores por centro de costo y periodo.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_IndicadorValor",
+   "pln_IndicadorValorCentro",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorCentro",
+   "pln_PlanIndicadorCentroPeriodo",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanProd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del plan de producción: ventas, insumos, producción terminada y en proceso (inicial/final).",
+  "tablas_principales": [
+   "gen_medida",
+   "pln_Balance",
+   "pln_BalanceProduccion",
+   "pln_FilaBalance",
+   "pln_Produccion",
+   "pln_filaTalon",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanProdDesag",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte desagregado por periodo del plan de producción: producción, ventas e insumos.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_medida",
+   "gen_periodo",
+   "pln_Balance",
+   "pln_BalanceProduccion",
+   "pln_FilaBalPeriodo",
+   "pln_FilaBalProdParaInsumoPeriodo",
+   "pln_FilaBalProdParaInsumos",
+   "pln_FilaBalVenta",
+   "pln_FilaBalVolVentaPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPlanProdSurtido",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del plan de producción por surtido.",
+  "tablas_principales": [
+   "gen_medida",
+   "pln_produccion",
+   "pln_surtido"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPresupArea",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del presupuesto de un área por cuenta, centro y subelemento, con columnas por periodo.",
+  "tablas_principales": [
+   "gen_area",
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubelementos",
+   "pln_Version",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPresupAreaCta",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del presupuesto de un área por cuenta.",
+  "tablas_principales": [
+   "gen_area",
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Planes",
+   "pln_Version",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPresupAreaCtro",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del presupuesto de un área por cuenta y centro, restringido a los centros del usuario.",
+  "tablas_principales": [
+   "gen_area",
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubelementos",
+   "pln_planes",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepPresupAreaSubElem",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del presupuesto de un área por subelemento.",
+  "tablas_principales": [
+   "gen_area",
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubelementos",
+   "pln_Version",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepRealInd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de reales de indicadores por periodo.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_medida",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo",
+   "pln_grupoindicadores"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepRealIndCentros",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de reales de indicadores por centro y periodo.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_RealIndicador",
+   "pln_RealIndicadorCentro",
+   "pln_RealIndicadorCentroPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepSRG_IncEpig",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del plan por estructura SRG (sector/rama/grupo) cruzado con incisos, epígrafes o partidas.",
+  "tablas_principales": [
+   "gen_ent_grupo",
+   "gen_ent_rama",
+   "gen_ent_sector",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepServiciosDesag",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del desglose de servicios por periodo de un balance.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_DesgloseServicioPeriodo",
+   "pln_DesgloseServicios",
+   "pln_Filatalon",
+   "pln_Version",
+   "pln_confservicios",
+   "pln_filaBalCta",
+   "pln_filaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepUnidad_CCosto_IncEpig",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del plan por unidad y centro de costo cruzado con incisos, epígrafes o partidas.",
+  "tablas_principales": [
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepUnidad_SRG_IncEpig",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte del plan por unidad y estructura SRG cruzado con incisos, epígrafes o partidas.",
+  "tablas_principales": [
+   "gen_ent_grupo",
+   "gen_ent_rama",
+   "gen_ent_sector",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepUtilidad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de utilidad (ingresos menos costos y gastos) por nivel de cuenta, unidad o grupo, para un periodo o rango de fechas.",
+  "tablas_principales": [
+   "gen_grupounidad",
+   "gen_mascara",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Balance",
+   "pln_DesgloseIngresos",
+   "pln_DesglosePartidas",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RepUtilidadProd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de utilidad por producción: ingresos MN/MLC, costo y utilidad.",
+  "tablas_principales": [
+   "gen_medida",
+   "pln_FilaBalCta",
+   "pln_FilaBalance",
+   "pln_FilaTalon",
+   "pln_Produccion",
+   "pln_balance",
+   "pln_balanceproduccion",
+   "pln_desgloseIngresos",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ResPlanGrupoInd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Resumen del plan de un grupo de indicadores con conversión a moneda de presupuesto.",
+  "tablas_principales": [
+   "gen_medida",
+   "gen_moneda",
+   "gen_unidadagrupada",
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_Planes",
+   "pln_VistaUnidadPresupuesto",
+   "pln_configuracion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ResPlanIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Resumen del plan de un indicador: total, estimado y real anterior, con tasa de cambio.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_moneda",
+   "gen_periodo",
+   "pln_IndicadorValor",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorPeriodo",
+   "pln_Planes",
+   "pln_VistaUnidadPresupuesto",
+   "pln_configuracion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ResRealAgrInd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Agrega los reales de indicadores capturados en contabilidad para un grupo de unidades (tabla temporal global).",
+  "tablas_principales": [
+   "gen_grupounidad",
+   "gen_medida",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo",
+   "pln_grupoindicadores",
+   "pln_realindicadorfecha"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ResRealCentrosAgrInd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Agrega los reales de indicadores por centro para un grupo de unidades.",
+  "tablas_principales": [
+   "gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_RealIndicador",
+   "pln_RealIndicadorCentro",
+   "pln_RealIndicadorCentroPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ResRealGrupoInd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Resumen de reales de un grupo de indicadores (prepara la tabla temporal para visualización).",
+  "tablas_principales": [
+   "gen_medida",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ResRealIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Detalle por periodo del real de un indicador: valor del periodo y acumulado.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RestriccionesVigentes",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Calcula las restricciones (límites) vigentes combinando modificaciones y notificaciones, para una unidad, un grupo o una entidad.",
+  "tablas_principales": [
+   "gen_moneda",
+   "pln_ClasificacionLimite",
+   "pln_ConceptoRest",
+   "pln_VistaUnidadPresupuesto",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RestriccionesVigentesEjec",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Igual que pln_RestriccionesVigentes pero añadiendo el ejecutado del periodo (control plan vs ejecución de límites).",
+  "tablas_principales": [
+   "pln_ClasificacionLimite",
+   "pln_ConceptoRest"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ResultadoIndicador",
+  "tipo": "function",
+  "modulo": "pln",
+  "descripcion": "Función que devuelve el valor de un indicador (suma del plan) o su expresión, según el tipo de modo (directo vs calculado).",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_ModoCalculado",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_RpteUnidadesRestricciones",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Reporte de unidades con sus restricciones incumplidas.",
+  "tablas_principales": [
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SalvarEntidad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Guarda (inserta o actualiza) una entidad asociada: REUP, nombre, tipo y unidad.",
+  "tablas_principales": [
+   "pln_EntidadAsoc"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SalvarParametro",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Guarda (inserta o actualiza) un parámetro de norma.",
+  "tablas_principales": [
+   "pln_Parametro"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SePuedeDesactivarIndicador",
+  "tipo": "function",
+  "modulo": "pln",
+  "descripcion": "Función que verifica si un indicador puede desactivarse: no debe estar referenciado en fórmulas, validaciones, filas de talón ni tener datos.",
+  "tablas_principales": [
+   "pln_filaBalIndicador",
+   "pln_filaIndicador",
+   "pln_indicador",
+   "pln_modocalculado",
+   "pln_planIndicador",
+   "pln_realIndicador",
+   "pln_validacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelActividad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta actividades: lista o detalle con sus cuentas y centros.",
+  "tablas_principales": [
+   "pln_ActividadCtaGasto",
+   "pln_ActividadCtroCosto",
+   "pln_CodActividad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelAreaPlan",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta áreas de planificación indirecta y sus centros asociados.",
+  "tablas_principales": [
+   "gen_area",
+   "pln_AreasIndirectas"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelBalance",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta balances/proformas: lista por versión o detalle de uno.",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceCaptura",
+   "pln_EntidadAsoc",
+   "pln_balance",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelCalculoNorma",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las asociaciones de grupos normados (grupo, inciso, epígrafe, indicador) para el cálculo de normas.",
+  "tablas_principales": [
+   "pln_AsocGrupoNorma",
+   "pln_AsocGrupoNormaEpig",
+   "pln_ParametrosNormaValor",
+   "pln_planIndicador",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelCompraMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el plan de compras de materiales por unidad, versión o material.",
+  "tablas_principales": [
+   "pln_PlanCompras"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelConceptoRest",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta conceptos restringidos (lista o uno).",
+  "tablas_principales": [
+   "pln_ConceptoRest"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelConceptoRestAgr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los elementos de agregación definidos para un concepto restringido.",
+  "tablas_principales": [
+   "pln_ConceptoRestAgr"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelConfMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los precios MN/MLC de un material por ejercicio.",
+  "tablas_principales": [
+   "pln_ConfMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelConfTasaCambio",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la tasa plan de una moneda en una versión.",
+  "tablas_principales": [
+   "pln_ConfigTasaCambio"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelConsumoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los consumos de material por periodo de una fila.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_OtrosConsMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelCostodeducidodeProduccion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los costos deducidos de producción de una fila de balance.",
+  "tablas_principales": [
+   "pln_FilaBalCostodeducido"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelCostodeducidodeProduccionPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los volúmenes por periodo del costo deducido.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_FilaBalCostodeducidoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDeduccionCoProducto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las deducciones por coproducto de una fila de balance.",
+  "tablas_principales": [
+   "pln_FilaBalDeduccionCoProd"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDeduccionCoProductoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los volúmenes por periodo de la deducción por coproducto.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_FilaBalDeduccionCoProdPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDesgProveedor",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el desglose por proveedor del plan de compras.",
+  "tablas_principales": [
+   "pln_DesgProveedor"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDesgloseIndicadorGrupo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los desgloses de indicador por centro de una fila de balance.",
+  "tablas_principales": [
+   "pln_DesgloseIndicadorGrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDesgloseIndicadorGrupoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores por periodo de un desglose de indicador.",
+  "tablas_principales": [
+   "pln_DesgloseIndicadorGrupoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDesgloseIngreso",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los desgloses de ingreso (filas-cuenta) de una fila de balance.",
+  "tablas_principales": [
+   "pln_FilaBalCta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDesgloseIngresoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores por periodo del desglose de ingresos.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_DesgloseIngresos"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDesglosePartida",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los desgloses de partida de una fila de balance, con filtro opcional de moneda.",
+  "tablas_principales": [
+   "pln_FilaBalCTa",
+   "pln_FilaBalPartida"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDesglosePartidaPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores por periodo del desglose de partidas.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_DesglosePartidas"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDesgloseServicio",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los desgloses de servicio con su tarifa e indicador asociado.",
+  "tablas_principales": [
+   "pln_ConfServicios",
+   "pln_DesgloseServicios",
+   "pln_FilaBalCta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDesgloseServicioPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores por periodo del desglose de servicios.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_DesgloseServicioPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDestinoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores por periodo de los destinos de traspaso.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_ConfDestinoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelDestinoTraspasoGasto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los destinos de traspaso de gastos configurados para un área.",
+  "tablas_principales": [
+   "pln_ConfDestinoActividad",
+   "pln_ConfDestinoProduccion",
+   "pln_ConfDestinoTraspaso",
+   "pln_Produccion",
+   "pln_actividad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaAgregada",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los elementos de agregación definidos para una fila de talón.",
+  "tablas_principales": [
+   "pln_filaagregada"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaBalDesglosadaProd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la fila de balance desglosada con su tipo de fila.",
+  "tablas_principales": [
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_FilaBalance",
+   "pln_filaTalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaBalManoObra",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la base de cálculo de mano de obra de una fila de balance.",
+  "tablas_principales": [
+   "pln_BaseCalculoManoObra"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaBalMateriales",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la configuración (base de cálculo) de la fila de materiales.",
+  "tablas_principales": [
+   "pln_FilaBalanceConfMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaBalPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores por periodo de una fila de balance.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_FilaBalPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaBalVentas",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las filas de venta de un balance.",
+  "tablas_principales": [
+   "pln_filaBalVenta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaBalance",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las filas de un balance: lista o detalle con tipo de fila, incidencias y comentarios.",
+  "tablas_principales": [
+   "pln_ComentarioFilaBalance",
+   "pln_FilaBalCta",
+   "pln_FilaBalIndicador",
+   "pln_FilaBalPartida",
+   "pln_FilaBalance",
+   "pln_FilaDesglosada",
+   "pln_IncidenciaFila",
+   "pln_filaTalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaCalculada",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la definición de una fila calculada: expresión, dependencias e incidencias.",
+  "tablas_principales": [
+   "pln_FilaAjustePeriodo",
+   "pln_FilaCalculada",
+   "pln_IncidenciaFilaCentro",
+   "pln_IncidenciaFilaCuenta",
+   "pln_IncidenciaFilaIndProd",
+   "pln_IncidenciaFilaIndicador",
+   "pln_IncidenciaFilaSubElm"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaDesglosada",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la definición de una fila desglosada y sus incidencias.",
+  "tablas_principales": [
+   "pln_FilaDesglosada"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaEditada",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la definición completa de una fila editada: especializaciones e incidencias.",
+  "tablas_principales": [
+   "pln_FilaAjustePeriodo",
+   "pln_FilaAtipicaAgr",
+   "pln_FilaNoTotalizable",
+   "pln_Filatalon",
+   "pln_IncidenciaFilaCentro",
+   "pln_IncidenciaFilaCuenta",
+   "pln_IncidenciaFilaIndProd",
+   "pln_IncidenciaFilaIndicador",
+   "pln_IncidenciaFilaSubElm"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el indicador asociado a una fila de talón.",
+  "tablas_principales": [
+   "pln_FilaIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaModeloNotif",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las filas de un modelo de notificación con su clasificación de límite y expresión.",
+  "tablas_principales": [
+   "pln_ClasificacionLimite",
+   "pln_FilaModeloNotif",
+   "pln_FilaModeloNotifCalculada"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaModificacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las filas de una modificación de concepto restringido.",
+  "tablas_principales": [
+   "pln_ClasificacionLimite",
+   "pln_FilaModificacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaNotificacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores de las filas de una notificación oficial.",
+  "tablas_principales": [
+   "pln_FilaNotificacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelFilaTalon",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las filas de un talón (lista ordenada o una fila).",
+  "tablas_principales": [
+   "pln_FilaTalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelGastoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los gastos de material por periodo de una fila.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_OtrosGastosMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelGastoPeriodoMO",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los gastos de mano de obra por periodo de una fila.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_GastosMObra"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelGastoUnitMObra",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los gastos unitarios de mano de obra por centro y cargo.",
+  "tablas_principales": [
+   "pln_FilaBalMObra",
+   "pln_GastoUnitMObra"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelGastoUnitMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los gastos unitarios de material por centro y subelemento.",
+  "tablas_principales": [
+   "pln_FilaBalMaterial",
+   "pln_GastoUnitMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelGastosTotMObra",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los gastos totales de mano de obra por centro, subelemento y cuenta.",
+  "tablas_principales": [
+   "pln_FilaBalMObra",
+   "pln_GastosMObra",
+   "pln_filaBalMO_Cta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelImpuestos",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los impuestos de un ejercicio: porcientos variables por cargo más los fijos.",
+  "tablas_principales": [
+   "pln_ConfImpuestoVariable",
+   "pln_ConfImpuestosEmp"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelImpuestosFijo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los impuestos fijos de un ejercicio.",
+  "tablas_principales": [
+   "pln_ConfImpuestosEmp"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta indicadores activos: lista o detalle con grupo, UM y tipos de modo.",
+  "tablas_principales": [
+   "gen_medida",
+   "pln_GrupoIndicadores",
+   "pln_ModoIndicador",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelIndicadorValor",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los estimados y reales anteriores de indicadores por ejercicio y unidad.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_ModoIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelIndicadorValorCentro",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los estimados y reales anteriores de un indicador por centro.",
+  "tablas_principales": [
+   "pln_IndicadorValorCentro"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelInsumoProdPropia",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los insumos de producción propia de una fila de balance.",
+  "tablas_principales": [
+   "pln_FilaBalInsumos"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelInsumoProdPropiaPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los volúmenes por periodo de un insumo de producción propia.",
+  "tablas_principales": [
+   "pln_FilaBalInsumosPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el nomenclador de materiales (lista o uno).",
+  "tablas_principales": [
+   "pln_Material"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelModeloNotif",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los modelos de notificación de un ejercicio.",
+  "tablas_principales": [
+   "pln_ModeloNotif"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelModificacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta modificaciones: lista por ejercicio o detalle con entidad/grupo.",
+  "tablas_principales": [
+   "pln_EntidadAsoc",
+   "pln_Modificacion",
+   "pln_ModificacionEntidad",
+   "pln_ModificacionGrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelModoAgregado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los elementos de agregación de un modo de indicador.",
+  "tablas_principales": [
+   "pln_ModoAgr"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelModoCalculado",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la expresión y dependencias de un modo calculado.",
+  "tablas_principales": [
+   "pln_ModoCalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelModoIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta un modo de indicador.",
+  "tablas_principales": [
+   "pln_ModoIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelModofuncion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el modo función (función asociada).",
+  "tablas_principales": [
+   "pln_Modofuncion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelNorma",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las normas de gasto (lista o una).",
+  "tablas_principales": [
+   "pln_Normas"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelNormaConsMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las normas de consumo de material por centro.",
+  "tablas_principales": [
+   "pln_FilaBalMaterial",
+   "pln_NormaConsMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelNormaTiempoUnitMObra",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las normas de tiempo de mano de obra por centro y cargo.",
+  "tablas_principales": [
+   "pln_FilaBalMObra",
+   "pln_NormaTiempoMObra"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelNotificacionOficial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta notificaciones oficiales: lista por ejercicio o detalle.",
+  "tablas_principales": [
+   "pln_EntidadAsoc",
+   "pln_Notificacion",
+   "pln_NotificacionEntidad",
+   "pln_NotificacionGrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelOtrosConsMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta otros consumos de material por centro y material.",
+  "tablas_principales": [
+   "pln_FilaBalMaterial",
+   "pln_FilaBalMaterialCta",
+   "pln_OtrosConsMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelOtrosGastosMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta otros gastos de material por centro, subelemento y cuenta.",
+  "tablas_principales": [
+   "pln_FilaBalMaterial",
+   "pln_FilaBalMaterialCta",
+   "pln_OtrosGastosMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelParametroNorma",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los parámetros asociados a una norma.",
+  "tablas_principales": [
+   "pln_ParametrosNorma",
+   "pln_parametro"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelPlanIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el plan de indicadores de una unidad y versión.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_indicador",
+   "pln_planes",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelPlanIndicadorAgr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el plan de un indicador agregado por grupo de unidades.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_Planes",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelPlanIndicadorPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores por periodo del plan de un indicador, con acumulado si el indicador totaliza.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_PlanIndicadorPeriodo",
+   "pln_indicador",
+   "pln_planindicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelPlanIndicadorPeriodoAgr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Agrega por periodo el plan de un indicador no calculado entre las unidades de un grupo.",
+  "tablas_principales": [
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorPeriodo",
+   "pln_Planes",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelPlanOficialIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el plan oficial de un indicador con su estimado y real anterior.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_Planes",
+   "pln_planes",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelProduccion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta producciones con su configuración contable completa.",
+  "tablas_principales": [
+   "pln_CodProduccion",
+   "pln_ConfProduccion",
+   "pln_ProduccionCtroCosto"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelProduccionParaInsumoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los volúmenes por periodo de la producción para insumo.",
+  "tablas_principales": [
+   "pln_FilaBalProdParaInsumoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelProduccionParaInsumos",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las producciones destinadas a insumo de una fila de balance.",
+  "tablas_principales": [
+   "pln_FilaBalProdParaInsumos"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelProformaActividad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta proformas de actividad (lista o una).",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceActividad",
+   "pln_balance",
+   "pln_balanceActividad",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelProformaArea",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta proformas de área (lista o una).",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceArea",
+   "pln_balance",
+   "pln_balanceArea",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelProformaProd",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta proformas de producción (lista o una).",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceProduccion",
+   "pln_balance",
+   "pln_balanceProduccion",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelProformatraspaso",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Lista los balances con traspasos pendientes por tipo: coproducto, áreas de gastos indirectos, insumos de áreas/actividades/producciones.",
+  "tablas_principales": [
+   "pln_ConfTraspasoAreasdeGastos",
+   "pln_FilaBalCostoDeducido",
+   "pln_FilaBalInsumos",
+   "pln_FilaBalProdParaInsumos",
+   "pln_balance",
+   "pln_balanceactividad",
+   "pln_balancearea",
+   "pln_balanceproduccion",
+   "pln_filabalance",
+   "pln_filabalinsumos"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelRealIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el real de un indicador con conversión opcional a moneda de presupuesto.",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_VistaUnidadPresupuesto",
+   "pln_configuracion",
+   "pln_indicador",
+   "pln_realindicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelRealIndicadorAgr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Agrega el real de un indicador por grupo de unidades, con conversión de moneda.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_VistaUnidadPresupuesto",
+   "pln_configuracion",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelRealIndicadorCentro",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los reales de un indicador por centro.",
+  "tablas_principales": [
+   "pln_RealIndicadorCentro"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelRealIndicadorCentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores por periodo y centro del real de un indicador.",
+  "tablas_principales": [
+   "pln_RealIndicadorCentroPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelRealIndicadorFecha",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el real de un indicador a una fecha, con conversión de moneda.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_RealIndicadorFecha",
+   "pln_RealIndicadorPeriodo",
+   "pln_VistaUnidadPresupuesto",
+   "pln_configuracion",
+   "pln_indicador",
+   "pln_realindicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelRealIndicadorFechaAgr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Agrega por fecha el real de un indicador entre las unidades de un grupo.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_RealIndicadorFecha",
+   "pln_VistaUnidadPresupuesto",
+   "pln_configuracion",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelRealIndicadorPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores por periodo del real de un indicador.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_RealIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelRealIndicadorPeriodoAgr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Agrega por periodo el real de un indicador no calculado entre unidades.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo",
+   "pln_VistaUnidadPresupuesto"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelRelProducto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las relaciones de un material con productos o niveles de clasificación de inventario.",
+  "tablas_principales": [
+   "gen_nivelclasprod",
+   "gen_producto",
+   "pln_MaterialNivelClasInventario",
+   "pln_MaterialProducto"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelSurtido",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los surtidos de una producción (lista o uno con configuración).",
+  "tablas_principales": [
+   "pln_CodSurtido",
+   "pln_confSurtido"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelTalon",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los talones activos (lista o uno).",
+  "tablas_principales": [
+   "pln_Talon",
+   "pln_taloncaptura"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelTiempoPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los tiempos de mano de obra por periodo de una fila.",
+  "tablas_principales": [
+   "pln_TiemposMObra"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelTiempoTotMObra",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los tiempos totales de mano de obra por centro y cargo.",
+  "tablas_principales": [
+   "pln_FilaBalMObra",
+   "pln_TiemposMObra",
+   "pln_filaBalMO_Cta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelTraspasoActividad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la configuración de traspaso de una actividad.",
+  "tablas_principales": [
+   "pln_ConfTraspasoActividad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelTraspasoGasto",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la configuración de traspaso de gastos de un área.",
+  "tablas_principales": [
+   "pln_ConfTraspasoAreasdeGastos"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelTraspasoProduccion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la configuración de traspaso de una producción.",
+  "tablas_principales": [
+   "pln_ConfTraspasoProduccion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelValidacion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta validaciones: todas, propias o del sistema.",
+  "tablas_principales": [
+   "pln_Validacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelValorParametroNorma",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores de parámetros de norma por asociación, versión y unidad.",
+  "tablas_principales": [
+   "pln_Parametro",
+   "pln_ParametrosNorma",
+   "pln_ParametrosNormaValor",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelValoresMediosParametros",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Calcula los valores medios de parámetros de norma ponderados por el total del plan de indicadores.",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "pln_AsocGrupoNorma",
+   "pln_Normas",
+   "pln_ParametrosNormaValor",
+   "pln_PlanIndicador",
+   "pln_parametro",
+   "pln_parametrosNorma",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelVentasMoneda",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta las ventas por moneda de una fila de balance.",
+  "tablas_principales": [
+   "pln_FilaBalVentaMoneda",
+   "pln_filaBalVenta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelVentasParteMLC",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la parte MLC del precio en las ventas de una fila.",
+  "tablas_principales": [
+   "pln_FilaBalVentaParteMLC",
+   "pln_filaBalVenta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelVentasPeriodo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los volúmenes de venta por periodo.",
+  "tablas_principales": [
+   "pln_FilaBalVentaPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SelVentasPorciento",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta el porciento MLC del precio en las ventas de una fila.",
+  "tablas_principales": [
+   "pln_FilaBalVentaPorcientoMLC",
+   "pln_filaBalVenta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Sel_Cargo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta cargos (lista o uno).",
+  "tablas_principales": [
+   "gen_cargo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Sel_ConfImpuestEmp",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la configuración de impuestos empresariales de un impuesto.",
+  "tablas_principales": [
+   "pln_ConfImpuestosEmp"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Sel_ConfImpuestVar",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los impuestos variables por impuesto y cargo.",
+  "tablas_principales": [
+   "pln_ConfImpuestoVariable"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Sel_ConfSalario",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta la configuración salarial de un ejercicio.",
+  "tablas_principales": [
+   "pln_ConfSalario"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Sel_ImpuestEmp",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta impuestos empresariales de nómina (lista o uno).",
+  "tablas_principales": [
+   "nom_impuestos_empresariales"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Sel_SalCargo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los salarios por cargo (todos los ejercicios o uno).",
+  "tablas_principales": [
+   "pln_ConfCargo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Selparametrovalor",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta los valores de parámetros de funciones de modo.",
+  "tablas_principales": [
+   "pln_parametrovalor"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Selplan",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta planes: todos, por versión o uno.",
+  "tablas_principales": [
+   "gen_unidadcontable",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_Selversion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consulta versiones del presupuesto con su ejercicio y etapa.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "pln_Etapa",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_SubelemtsSalnoVac",
+  "tipo": "function",
+  "modulo": "pln",
+  "descripcion": "Función que indica si un subelemento es salarial y distinto al subelemento de vacaciones.",
+  "tablas_principales": [
+   "pln_ConfSalario"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_TotalPlanIndicador",
+  "tipo": "function",
+  "modulo": "pln",
+  "descripcion": "Función que devuelve el total planificado de un indicador (nulo si el indicador es calculado).",
+  "tablas_principales": [
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_TraspasoInsumos",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Ejecuta el traspaso contable de insumos entre producciones: rebaja el costo (volumen × costo plan) en la producción insumida y lo carga en la producción que insume, por periodo; crea las filas tipo 17 si no existen.",
+  "tablas_principales": [
+   "gen_periodo",
+   "pln_BalanceProduccion",
+   "pln_ConfProduccion",
+   "pln_ConfTraspasoProduccion",
+   "pln_DesglosePartidas",
+   "pln_FilaBalIndicador",
+   "pln_FilaBalInsumos",
+   "pln_FilaBalInsumosPeriodo",
+   "pln_FilaBalPeriodo",
+   "pln_FilaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_UnidadIncluida",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Verifica si una unidad está incluida en un grupo dado (por código de grupo o lista explícita).",
+  "tablas_principales": [
+   "gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ValidaFuncion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Anula funciones no permitidas en expresiones (pone a cero los IDs de la lista negra).",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.pln_ValidaNivelCta",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Detecta cuentas de distintos niveles mezcladas en una selección (claves contenidas entre sí).",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.pln_ValidaNivelCtro",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Detecta centros de costo de distintos niveles mezclados en una selección.",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.pln_ValidaNiveles",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Valida que los saldos por cuenta del plan cuadren con la suma de sus centros.",
+  "tablas_principales": [
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ValidarNormas",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Valida las normas de gasto contra el plan: compara el valor normado × nivel de actividad contra el presupuesto por grupo normado.",
+  "tablas_principales": [
+   "pln_AsocGrupoNorma",
+   "pln_AsocGrupoNormaEpig",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubelementos",
+   "pln_Normas",
+   "pln_ParametrosNormaValor",
+   "pln_PlanIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ValidarPlan",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Valida un plan completo: cuentas activas y planificables, niveles de cuenta/centro/subelemento; devuelve la lista de errores.",
+  "tablas_principales": [
+   "gen_mascara",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_MySubelementos",
+   "pln_Planes",
+   "pln_cuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ValorPlanIndicadorTotal",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Calcula el total del plan de indicadores asociado a un grupo normado.",
+  "tablas_principales": [
+   "pln_AsocGrupoNorma",
+   "pln_AsocGrupoNormaEpig",
+   "pln_ParametrosNormaValor"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ValorRealGrupo",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Suma el saldo real (pases confirmados) de un grupo, inciso o epígrafe.",
+  "tablas_principales": [
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubelementos",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ValoresPlanIndicador",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Devuelve el total y los valores por periodo del plan de un indicador, con filtro SRG opcional.",
+  "tablas_principales": [
+   "gen_ent_grupo",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorCentro",
+   "pln_PlanIndicadorCentroPeriodo",
+   "pln_PlanIndicadorPeriodo",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ValuarVersion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Revaloriza una versión: multiplica por una tasa todos los valores en $ de proformas, desgloses y precios de materiales.",
+  "tablas_principales": [
+   "pln_ConfMaterial",
+   "pln_DesgloseIngresos",
+   "pln_DesglosePartidas",
+   "pln_DesgloseServicioPeriodo",
+   "pln_DesgloseServicios",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_balance",
+   "pln_filaBalPeriodo",
+   "pln_filaBalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_VerificaConfiguracion",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide que exista más de una fila en la tabla de configuración del módulo.",
+  "tablas_principales": [
+   "pln_configuracion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_VistaFilasBalance",
+  "tipo": "view",
+  "modulo": "pln",
+  "descripcion": "Vista de filas de balance con totales, unidad, ejercicio y tasa de presupuesto.",
+  "tablas_principales": [
+   "pln_FilaBalance",
+   "pln_FilaTalon",
+   "pln_Talon",
+   "pln_VistaUnidadPresupuesto",
+   "pln_balance",
+   "pln_planes",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_VistaGrupoIndicadores",
+  "tipo": "view",
+  "modulo": "pln",
+  "descripcion": "Vista de grupos de indicadores con su asociación a indicador de producción.",
+  "tablas_principales": [
+   "pln_AsocGrupoIndicadorprod",
+   "pln_GrupoIndicadores"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_balanceActividadduplicado",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide registrar más de una proforma de la misma actividad en el mismo plan.",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceActividad"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_balanceAreaduplicado",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide registrar más de una proforma de la misma área en el mismo plan.",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceArea"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_balanceEntidadduplicado",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide registrar más de una proforma de la misma entidad y talón en el mismo plan.",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceCaptura"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_balanceProduccionduplicado",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide registrar más de una proforma de la misma producción en el mismo plan.",
+  "tablas_principales": [
+   "pln_Balance",
+   "pln_BalanceProduccion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_centroPadreNivelempresarial",
+  "tipo": "function",
+  "modulo": "pln",
+  "descripcion": "Función que devuelve el centro padre a nivel empresarial según la jerarquía de claves.",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.pln_claveMaterialagr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Resuelve la clave agregadora de un material a partir de una clave de entrada.",
+  "tablas_principales": [
+   "pln_Material"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_claveProdagr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Resuelve la clave agregadora de una producción a partir de una clave de entrada.",
+  "tablas_principales": [
+   "pln_CodProduccion",
+   "pln_Produccion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_claveactividadagr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Resuelve la clave agregadora de una actividad a partir de una clave de entrada.",
+  "tablas_principales": [
+   "pln_CodActividad",
+   "pln_configuracion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_copyConfImpMObra",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Copia la configuración de impuestos de mano de obra de un ejercicio al siguiente.",
+  "tablas_principales": [
+   "pln_ConfImpuestoVariable",
+   "pln_ConfImpuestosEmp"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_copyConfMaterial",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Copia los precios de materiales de un ejercicio al siguiente.",
+  "tablas_principales": [
+   "pln_ConfMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_copyConfSalario",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Copia la configuración salarial de un ejercicio al siguiente.",
+  "tablas_principales": [
+   "pln_ConfSalario"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_copySalario",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Copia los salarios por cargo de un ejercicio al siguiente.",
+  "tablas_principales": [
+   "pln_ConfCargo",
+   "pln_confCargo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ctaagr",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Resuelve la clave de cuenta agregadora que contiene una clave de entrada.",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.pln_cuentaPadreNivelempresarial",
+  "tipo": "function",
+  "modulo": "pln",
+  "descripcion": "Función que devuelve la cuenta padre a nivel empresarial según la jerarquía de claves.",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.pln_elim_Cuenta",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide eliminar una cuenta contable usada en talones de planificación.",
+  "tablas_principales": [
+   "pln_incidenciafilaCuenta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_elim_IncidenciaFila",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide eliminar una incidencia de fila usada en proformas.",
+  "tablas_principales": [
+   "pln_filabalance",
+   "pln_filabalcta",
+   "pln_filabalindicador",
+   "pln_filatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_elim_IncidenciaFilaCentro",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide modificar el centro de una incidencia de fila usada en balances.",
+  "tablas_principales": [
+   "pln_filabalance",
+   "pln_filatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_elim_IncidenciaFilaSubElm",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide eliminar una incidencia de subelemento usada en balances.",
+  "tablas_principales": [
+   "pln_filabalance",
+   "pln_filabalcta",
+   "pln_filabalpartida",
+   "pln_filatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_elim_Indicador",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide eliminar un indicador referenciado en expresiones de calculados o en validaciones.",
+  "tablas_principales": [
+   "pln_modocalculado",
+   "pln_validacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_elim_filaModeloNotif",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide eliminar una fila de modelo de notificación usada en notificaciones.",
+  "tablas_principales": [
+   "pln_filaNotificacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_elim_filatalon",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide eliminar una fila de talón usada en balances.",
+  "tablas_principales": [
+   "pln_filabalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_elim_mod_FilaIndicador",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide modificar o eliminar el indicador de una fila usada en balances.",
+  "tablas_principales": [
+   "pln_filaIndicador",
+   "pln_filabalance"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_eliminarPlanCtaEj",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Elimina del plan todos los pases (subelementos, centros y cuentas) de una cuenta dada.",
+  "tablas_principales": [
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_filaindicadorduplicada",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide asignar el mismo indicador a varias filas de un talón.",
+  "tablas_principales": [
+   "pln_FilaIndicador",
+   "pln_FilaTalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_imptalon",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Importa la definición de talones desde una lista de IDs: cabecera, filas, tipos y modos.",
+  "tablas_principales": [
+   "pln_FilaCalculada",
+   "pln_FilaIndicador",
+   "pln_Filadesglosada",
+   "pln_Indicador",
+   "pln_filatalon",
+   "pln_talon",
+   "pln_taloncaptura",
+   "pln_tipoentidad",
+   "pln_tipofila"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ins_pasecentro",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide usar en comprobantes contables centros de uso exclusivo de planificación.",
+  "tablas_principales": [
+   "pln_CCsoloPlan"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_ins_pasesubelemento",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide usar en comprobantes contables subelementos de uso exclusivo de planificación.",
+  "tablas_principales": [
+   "pln_SubEsoloPlan"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_insmod_FilaAjustePeriodo",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide que una fila sea ajustada por más de una fila dentro del mismo talón.",
+  "tablas_principales": [
+   "pln_FilaAjustePeriodo",
+   "pln_FilaTalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_insmod_Talon",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide duplicar el número o el tipo de un talón.",
+  "tablas_principales": [
+   "pln_Talon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_mod_ConfProduccion",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que propaga a las proformas el cambio de subcuenta de gastos en la configuración de una producción.",
+  "tablas_principales": [
+   "pln_balanceproduccion",
+   "pln_filabalIndicador",
+   "pln_filabalance",
+   "pln_filabalcta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_mod_IncidenciaFilaCentro",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide modificar el centro de una incidencia usada en un balance.",
+  "tablas_principales": [
+   "pln_filabalance",
+   "pln_filatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_mod_IncidenciaFilaCuenta",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide modificar la cuenta de una incidencia usada en una proforma.",
+  "tablas_principales": [
+   "pln_filabalance",
+   "pln_filatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_mod_IncidenciaFilaSubElm",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide modificar el subelemento de una incidencia usada en un balance.",
+  "tablas_principales": [
+   "pln_filabalance",
+   "pln_filatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_mod_Indicador",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que impide cambiar el código de un indicador referenciado en fórmulas de calculados o en validaciones.",
+  "tablas_principales": [
+   "pln_modocalculado",
+   "pln_validacion"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_mod_version",
+  "tipo": "trigger",
+  "modulo": "pln",
+  "descripcion": "Trigger que al marcar una versión como oficial desmarca las demás del ejercicio, e impide más de una versión en ejecución.",
+  "tablas_principales": [
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_oprConfSalario",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la configuración salarial del ejercicio: subelementos de salario y vacaciones, porciento de vacaciones y fondos de horas/días.",
+  "tablas_principales": [
+   "pln_ConfSalario"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_oprFilaBalMO",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la base de cálculo de mano de obra de una fila (al eliminar borra también sus filas de mano de obra).",
+  "tablas_principales": [
+   "pln_BaseCalculoManoObra",
+   "pln_FilaBalMObra"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_oprNormaTiempoUnitMObra",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de la norma de tiempo unitaria de mano de obra por centro y cargo; rechaza duplicados.",
+  "tablas_principales": [
+   "pln_FilaBalMObra",
+   "pln_NormaTiempoMObra"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_oprPlan",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD del plan: asociación unidad↔versión.",
+  "tablas_principales": [
+   "pln_Planes",
+   "pln_planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_oprVersion",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "CRUD de versiones del presupuesto; al crear una versión prefija las tasas plan constantes por moneda del ejercicio.",
+  "tablas_principales": [
+   "gen_tasacambio",
+   "pln_BalanceActividad",
+   "pln_BalanceArea",
+   "pln_BalanceProduccion",
+   "pln_BaseCalculoManoObra",
+   "pln_ComentarioFilaBalance",
+   "pln_ConfigTasaCambio",
+   "pln_DesgProveedor",
+   "pln_DesgloseIndicadorGrupo",
+   "pln_DesgloseIndicadorGrupoPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_origentraspasoarea",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Calcula el origen del traspaso de gastos de un área: cuentas, subelementos y periodos configurados.",
+  "tablas_principales": [
+   "pln_Areasindirectas",
+   "pln_ConfTraspasoAreasPeriodo",
+   "pln_ConfTraspasoAreasdeGastos",
+   "pln_DesglosePartidas",
+   "pln_FilaBalPartida",
+   "pln_filabalance",
+   "pln_filabalcta"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_paseMyCentros",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Inserta o acumula un pase de centro en el plan, creando el subelemento si no existe.",
+  "tablas_principales": [
+   "pln_MyCentros",
+   "pln_MySubelementos"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_paseMyCuentas",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Inserta o acumula un pase de cuenta en el plan (usado en la importación del plan).",
+  "tablas_principales": [
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_paseMySubElementos",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Inserta el subelemento de un pase de centro.",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.pln_pasesCentroEj",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Aplica pases de ejecución por cuenta/centro/subelemento distribuidos en periodos a partir de la cadena 'periodo=importe'.",
+  "tablas_principales": [
+   "pln_MyCuentas",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_pasesCuentaEj",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Aplica pases de ejecución por cuenta con centro y subelemento; marca el plan y la versión como no validados.",
+  "tablas_principales": [
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Planes",
+   "pln_Version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_planCtasEntidad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consolida por cuenta los balances de captura confirmados de una entidad.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_Balance",
+   "pln_BalanceCaptura",
+   "pln_FilaBalCta",
+   "pln_FilaBalPeriodo",
+   "pln_FilaBalance",
+   "pln_Planes",
+   "pln_Version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_planCuentas",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consolida el plan por cuentas: totales de ingresos, gastos imputables, gastos no imputables y costos.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_mascara",
+   "gen_moneda",
+   "gen_periodo",
+   "pln_MyCuentas",
+   "pln_Planes",
+   "pln_Version",
+   "pln_VistaUnidadPresupuesto",
+   "pln_cuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_planGastos",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consolida el plan de gastos por cuenta, centro y subelemento.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos",
+   "pln_Planes",
+   "pln_Version",
+   "pln_VistaUnidadPresupuesto"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_planGastosEntidad",
+  "tipo": "procedure",
+  "modulo": "pln",
+  "descripcion": "Consolida los gastos de los balances de captura confirmados de una entidad.",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "pln_Balance",
+   "pln_BalanceCaptura",
+   "pln_DesglosePartidas",
+   "pln_FilaBalCta",
+   "pln_FilaBalPartida",
+   "pln_FilaBalance",
+   "pln_Planes",
+   "pln_Version"
+  ]
+ },
+ {
+  "nombre": "dbo.pln_vistaUnidadPresupuesto",
+  "tipo": "view",
+  "modulo": "pln",
+  "descripcion": "Vista de unidades presupuestadas con su moneda de presupuesto y la tasa vigente de la versión oficial.",
+  "tablas_principales": [
+   "gen_moneda",
+   "gen_unidadcontable",
+   "pln_ConfigTasaCambio",
+   "pln_version"
+  ]
+ }
+]

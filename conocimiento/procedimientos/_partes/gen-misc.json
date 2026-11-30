@@ -1,0 +1,7511 @@
+[
+ {
+  "nombre": "dbo.BorrarCriterioInv",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que impide borrar criterios de inventario referenciados",
+  "tablas_principales": [
+   "cp",
+   "inv_conceppred"
+  ]
+ },
+ {
+  "nombre": "dbo.CtaBancoEmpresa",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Función que devuelve la cuenta bancaria de la empresa",
+  "tablas_principales": [
+   "GEN_MONEDA",
+   "fac_CodCtaBanco",
+   "fac_factura",
+   "gen_sucursalbanco"
+  ]
+ },
+ {
+  "nombre": "dbo.CtaBancoEntidad",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Función que devuelve la cuenta bancaria de la entidad",
+  "tablas_principales": [
+   "gen_ctabancoentidad",
+   "gen_moneda",
+   "gen_sucursalbanco"
+  ]
+ },
+ {
+  "nombre": "dbo.DeleteAjustesVac",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que impide eliminar ajustes de vacaciones",
+  "tablas_principales": [
+   "nom_documento_detalle_subvacaciones"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Accroles",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Verifica los roles de acceso del usuario para facturación",
+  "tablas_principales": [
+   "gen_nivelacceso",
+   "gen_usuario",
+   "gen_usuariopermiso"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_AlmacenAdressFactura",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato de almacén AdressFactura para la factura",
+  "tablas_principales": [
+   "Fac_DetalleBSI",
+   "Gen_almacen",
+   "fac_detallebs"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_AlmacenDescFactura",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato de almacén DescFactura para la factura",
+  "tablas_principales": [
+   "Fac_DetalleBSI",
+   "Gen_almacen",
+   "fac_detallebs"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_AlmacenFactura",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato de almacén Factura para la factura",
+  "tablas_principales": [
+   "Fac_DetalleBSI",
+   "Gen_almacen",
+   "fac_detallebs"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_CBancoIdioma",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la etiqueta en el idioma activo: CBanco",
+  "tablas_principales": [
+   "Fac_Codctabanco",
+   "Fac_CodctabancoIdioma",
+   "gen_idioma"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_CalidadValor",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el valor de la propiedad de calidad del producto facturado",
+  "tablas_principales": [
+   "Fac_DetalleBS",
+   "Fac_MonedaFac",
+   "fac_ConfigGeneral",
+   "fac_Valorexpresion",
+   "fac_detallebs",
+   "fac_factura",
+   "fac_indicador",
+   "fac_indicadorvalor"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_CodBancoCorresponsal",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato bancario CodBancoCorresponsal para el impreso de la factura",
+  "tablas_principales": [
+   "fac_CodBcoCorresponsal",
+   "fac_facturabcocorr"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_CodBancoMC",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato bancario CodBancoMC para el impreso de la factura",
+  "tablas_principales": [
+   "fac_CodctaBanco",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_CodBancoMO",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato bancario CodBancoMO para el impreso de la factura",
+  "tablas_principales": [
+   "fac_CodctaBanco",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_CodigoDetalle",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el código de detalle de la factura",
+  "tablas_principales": [
+   "fac_codservicios",
+   "gen_producto",
+   "mb_Activo"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ComerNameIdioma",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la etiqueta en el idioma activo: ComerName",
+  "tablas_principales": [
+   "Fac_comercial",
+   "Fac_comercialIdioma",
+   "gen_idioma"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ComportamientoFactura",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Calcula el comportamiento de la factura (estados/flujo)",
+  "tablas_principales": [
+   "Fac_DetalleBS",
+   "fac_Factura",
+   "fac_monedafac",
+   "fac_obligacion",
+   "fac_talon",
+   "fac_talonregistro",
+   "fin_obligmlc",
+   "fin_obligmn"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ComportamientoPlan",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Calcula el comportamiento del plan de facturación",
+  "tablas_principales": [
+   "Fac_ContratoFactura",
+   "Fac_MonedaFac",
+   "Fac_detalleBS",
+   "fac_factura",
+   "gen_entidad",
+   "gen_moneda",
+   "gen_periodo",
+   "pln_balance"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ConfirmarDescuento",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Confirma el descuento aplicado a la factura",
+  "tablas_principales": [
+   "Fac_CtoIngresos",
+   "Fac_DetalleBS",
+   "Fac_MonedaCtaIngreso",
+   "fac_CtaDescuento",
+   "fac_Factura",
+   "fac_MonedaFac",
+   "fac_descuentos_Factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Consdocumentos_f",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Consolida documentos de facturación",
+  "tablas_principales": [
+   "Fac_Factura",
+   "Fac_tipoFactura",
+   "fac_estadodoc",
+   "gen_entidad",
+   "gen_usuario"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ContratoCodigoDetalle",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato del contrato: CodigoDetalle",
+  "tablas_principales": [
+   "Fac_GrupoProduccion",
+   "Fac_GrupoServicio",
+   "fac_codservicios",
+   "gen_producto"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ContratoDescDetalle",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato del contrato: DescDetalle",
+  "tablas_principales": [
+   "Fac_GrupoProduccion",
+   "Fac_GrupoServicio",
+   "fac_codservicios",
+   "gen_producto"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_CtaBancoMC",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato bancario CtaBancoMC para el impreso de la factura",
+  "tablas_principales": [
+   "fac_CodctaBanco",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_CtaBancoMO",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato bancario CtaBancoMO para el impreso de la factura",
+  "tablas_principales": [
+   "fac_CodctaBanco",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_CtoArancel_Add",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger al agregar arancel al contrato",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.Fac_CtoContrapAddCto",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger al agregar contraparte al contrato",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.Fac_CtoContrap_DelCto",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger al eliminar contraparte del contrato",
+  "tablas_principales": [
+   "fac_detallebs"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_DesBancoCorresponsal",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato bancario DesBancoCorresponsal para el impreso de la factura",
+  "tablas_principales": [
+   "fac_CodBcoCorresponsal",
+   "fac_facturabcocorr"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_DescDetalle",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la descripción de Detalle para el impreso de la factura",
+  "tablas_principales": [
+   "Inv_lote",
+   "fac_codservicios",
+   "gen_producto",
+   "inv_lotefechafabric",
+   "inv_lotefechavenc",
+   "mb_Activo"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_DescripcionCadena",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la descripción de Cadena para el impreso de la factura",
+  "tablas_principales": [
+   "gen_Clasificadorprod",
+   "gen_producto"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_DescripcionContrato",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la descripción de Contrato para el impreso de la factura",
+  "tablas_principales": [
+   "fac_contrato",
+   "fac_contratofactura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_DescripcionImpuesto",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la descripción de Impuesto para el impreso de la factura",
+  "tablas_principales": [
+   "Fac_claimpuesto"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_DescuentoValor",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el valor del descuento/retención aplicado",
+  "tablas_principales": [
+   "Fac_Descuentos_Factura",
+   "Fac_Retencion"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_DifVentasInsumo",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Calcula diferencias entre ventas e insumos",
+  "tablas_principales": [
+   "Fac_Factura",
+   "Fac_monedaFac",
+   "fac_documentoinv",
+   "fac_factura",
+   "gen_moneda",
+   "inv_congifgeneral",
+   "inv_movimiento",
+   "inv_movimientomlc"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_DiferenciaVtaInsumo",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Calcula la diferencia venta-insumo (variante)",
+  "tablas_principales": [
+   "Fac_DetalleBSI",
+   "Fac_Factura",
+   "Fac_monedaFac",
+   "fac_detallebs",
+   "fac_documentoinv",
+   "gen_moneda",
+   "inv_concepto",
+   "inv_configgeneral"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Disponibilidad",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Calcula la disponibilidad de productos para facturar",
+  "tablas_principales": [
+   "Fac_DetalleBSI",
+   "fac_detalleBs",
+   "fac_factura",
+   "inv_existencia",
+   "inv_existenciaalm",
+   "inv_existenciareserva"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_DocDiferencias",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Documento de diferencias de facturación",
+  "tablas_principales": [
+   "fac_documentoinv",
+   "fac_factura",
+   "fac_facturaAlm",
+   "fac_facturaalm",
+   "inv_documento",
+   "inv_movimiento",
+   "inv_movimientomlc"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Docaft",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Documento AFT de facturación",
+  "tablas_principales": [
+   "Fac_Factura",
+   "Fac_factura",
+   "Fac_monedaFac",
+   "fac_ctoaft",
+   "fac_ctocontrap",
+   "fac_detallebs",
+   "fac_detallebsa",
+   "fac_documentosaf"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_EliminarRegistros",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que elimina registros asociados a la factura",
+  "tablas_principales": [
+   "fac_talonnumeracion"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ExistenciaProd",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la existencia del producto en inventario para la factura",
+  "tablas_principales": [
+   "fac_documentoinv",
+   "inv_documentoalm",
+   "inv_movimiento"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_FacturaTotalImporteMC",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Calcula el total del importe de la factura (en cifras o en letras)",
+  "tablas_principales": [
+   "fac_detallebs"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_FacturaTotalImporteMO",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Calcula el total del importe de la factura (en cifras o en letras)",
+  "tablas_principales": [
+   "fac_detallebs"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_FormPagoIdioma",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la etiqueta en el idioma activo: FormPago",
+  "tablas_principales": [
+   "Fac_formapago",
+   "Fac_formapagoidioma",
+   "gen_idioma"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ImpuestoTotalMC",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el impuesto oTotalMC calculado para la factura",
+  "tablas_principales": [
+   "Fac_Detalleimpuesto",
+   "fac_detallebs",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ImpuestoTotalOM",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el impuesto oTotalOM calculado para la factura",
+  "tablas_principales": [
+   "Fac_Detalleimpuesto",
+   "fac_detallebs",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ImpuestoValorMC",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el impuesto oValorMC calculado para la factura",
+  "tablas_principales": [
+   "Fac_Detalleimpuesto",
+   "Fac_claimpuesto",
+   "fac_detallebs",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ImpuestoValorOM",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el impuesto oValorOM calculado para la factura",
+  "tablas_principales": [
+   "Fac_Detalleimpuesto",
+   "Fac_claimpuesto",
+   "fac_detallebs",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_IniciarProc",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Inicia el proceso de facturación del período",
+  "tablas_principales": [
+   "con_periodo",
+   "fac_periodo",
+   "gen_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_InsertProducion",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que inserta producción asociada a la factura",
+  "tablas_principales": [
+   "fac_CodProduccion",
+   "fac_codProduccion",
+   "gen_producto"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_NumeroContrato",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el número y la fecha del contrato de la factura",
+  "tablas_principales": [
+   "fac_contrato",
+   "fac_contratofactura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ObservacionContrato",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la observación del contrato de la factura",
+  "tablas_principales": [
+   "fac_contrato",
+   "fac_contratofactura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_OperacionIdioma",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la etiqueta en el idioma activo: Operacion",
+  "tablas_principales": [
+   "Fac_CodOperacion",
+   "Fac_CodOperacionIdioma",
+   "gen_idioma"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_PEAporte",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Aporte del plan de la economía (facturación)",
+  "tablas_principales": [
+   "Fac_detallebs",
+   "Prod_cursor",
+   "Serv_cursor",
+   "fac_CodServicios",
+   "fac_codproduccion",
+   "fac_codservicios",
+   "fac_detallebsi",
+   "fac_detallebss"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_PECompensacion",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Compensación del plan de la economía (facturación)",
+  "tablas_principales": [
+   "Fac_detallebs",
+   "Prod_cursor",
+   "Serv_cursor",
+   "fac_CodServicios",
+   "fac_codproduccion",
+   "fac_codservicios",
+   "fac_detallebsi",
+   "fac_detallebss"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_PrecioProm",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Calcula el precio promedio para facturación",
+  "tablas_principales": [
+   "fac_ConfigGeneral",
+   "gen_almacen",
+   "inv_concepto",
+   "inv_documento",
+   "inv_documentoalm",
+   "inv_existencia",
+   "inv_existenciaalm",
+   "inv_movimiento"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_PropAdicionalIdioma",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la propiedad adicional lIdioma de la factura",
+  "tablas_principales": [
+   "Fac_Codpropiedadadicional",
+   "Fac_codpropiedadadicionalIdioma",
+   "gen_idioma"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_PropAdicionalValor",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la propiedad adicional lValor de la factura",
+  "tablas_principales": [
+   "Fac_DetallePropiedad",
+   "Fac_codPropiedadAdicional"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_PropRepCons",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Propuesta de reporte consolidado de facturación",
+  "tablas_principales": [
+   "Fac_ReportColCons"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_PropReport",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Propuesta de reporte de facturación",
+  "tablas_principales": [
+   "Fac_reportHeader",
+   "Fac_reportcolumnfact"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Reporte1",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Reporte de facturación 1",
+  "tablas_principales": [
+   "Fac_DetalleBS",
+   "Fac_Factura",
+   "Fac_detallebsi",
+   "Fac_detallebss",
+   "Fac_detallecosto",
+   "Fac_grupoProduccion",
+   "Fac_grupoServicio",
+   "Gen_grupoentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Reporte2",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Reporte de facturación 2",
+  "tablas_principales": [
+   "Fac_DetalleBS",
+   "Fac_Factura",
+   "Fac_detallecosto",
+   "Gen_Entidad",
+   "Gen_grupoentidad",
+   "gen_entidadgrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Reporte3",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Reporte de facturación 3",
+  "tablas_principales": [
+   "Fac_DetalleBS",
+   "Fac_Factura",
+   "Fac_detallebsi",
+   "Fac_detallebss",
+   "Fac_detallecosto",
+   "Gen_Clasificadorprod",
+   "Gen_Medida",
+   "Gen_grupoentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Reporte4",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Reporte de facturación 4",
+  "tablas_principales": [
+   "Fac_DetalleBS",
+   "Fac_Factura",
+   "Fac_detallebsi",
+   "Fac_detallebss",
+   "Fac_detallecosto",
+   "Fac_grupoProduccion",
+   "Fac_grupoServicio",
+   "Gen_grupoentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Reporte5",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Reporte de facturación 5",
+  "tablas_principales": [
+   "Fac_DetalleBS",
+   "Fac_Factura",
+   "Fac_detallebsi",
+   "Fac_detallebss",
+   "Fac_detallecosto",
+   "Fac_grupoProduccion",
+   "Fac_grupoServicio",
+   "fac_Serviciogrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Reporte6",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Reporte de facturación 6",
+  "tablas_principales": [
+   "Fac_CodServicios",
+   "Fac_DetalleBS",
+   "Fac_Factura",
+   "Fac_detallebsi",
+   "Fac_detallebss",
+   "Fac_detallecosto",
+   "Fac_grupoProduccion",
+   "Fac_grupoServicio"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Reporte7",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Reporte de facturación 7",
+  "tablas_principales": [
+   "Fac_DetalleBS",
+   "Fac_Factura",
+   "Fac_detallecosto",
+   "Gen_grupoentidad",
+   "gen_entidadgrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Reporte8",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Reporte de facturación 8",
+  "tablas_principales": [
+   "Fac_DetalleBS",
+   "Fac_Factura",
+   "Fac_detallebsi",
+   "Fac_detallebss",
+   "Fac_detallecosto",
+   "Fac_grupoProduccion",
+   "Fac_grupoServicio",
+   "fac_Serviciogrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ReporteGpoPlay",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Reporte de facturación por grupo",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.Fac_ResEntRenglon",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Resumen de entrega por renglón",
+  "tablas_principales": [
+   "Fac_Codifbs",
+   "Gen_entidad",
+   "fac_detalleservicios",
+   "fac_factura",
+   "gen_medida"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_Reservaproductos",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que reserva productos al facturar",
+  "tablas_principales": [
+   "fac_prefactura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ResumenCta",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Resumen de cuenta de facturación",
+  "tablas_principales": [
+   "Fac_CodifBS",
+   "con_cuenta",
+   "con_cuentadescrip",
+   "fac_concepto",
+   "fac_detalleservicios",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ResumenCtaFact",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Resumen de cuenta facturada",
+  "tablas_principales": [
+   "Fac_CodifBS",
+   "con_cuenta",
+   "con_cuentadescrip",
+   "fac_concepto",
+   "fac_detalleservicios",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ServCuenta",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Servicios por cuenta",
+  "tablas_principales": [
+   "Fac_CtoIngresos",
+   "Fac_DetalleBS",
+   "Fac_RelacionServicioCuentas",
+   "Fac_detalleBSS"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_ServicioIdioma",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve la etiqueta en el idioma activo: Servicio",
+  "tablas_principales": [
+   "Fac_codServicios",
+   "fac_idma_Servicios",
+   "gen_idioma"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_SucursalCtaBancoMC",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato bancario SucursalCtaBancoMC para el impreso de la factura",
+  "tablas_principales": [
+   "fac_CodctaBanco",
+   "fac_factura",
+   "gen_clasifbanco",
+   "gen_sucursalbanco"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_SucursalCtaBancoMO",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Devuelve el dato bancario SucursalCtaBancoMO para el impreso de la factura",
+  "tablas_principales": [
+   "fac_CodctaBanco",
+   "fac_factura",
+   "gen_clasifbanco",
+   "gen_sucursalbanco"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_TotalImporteLetraMC",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Calcula el total del importe de la factura (en cifras o en letras)",
+  "tablas_principales": [
+   "fac_detallebs",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_TotalImporteLetraMO",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Calcula el total del importe de la factura (en cifras o en letras)",
+  "tablas_principales": [
+   "fac_detallebs",
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_TotalImporteServicioMC",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Calcula el total del importe de la factura (en cifras o en letras)",
+  "tablas_principales": [
+   "Fac_Detallebss",
+   "fac_detallebs"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_TotalImporteServicioMO",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Calcula el total del importe de la factura (en cifras o en letras)",
+  "tablas_principales": [
+   "Fac_Detallebss",
+   "fac_detallebs"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_TotalImporteSurtidoMC",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Calcula el total del importe de la factura (en cifras o en letras)",
+  "tablas_principales": [
+   "Fac_Detallebsi",
+   "fac_detallebs"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_TotalImporteSurtidoMO",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Calcula el total del importe de la factura (en cifras o en letras)",
+  "tablas_principales": [
+   "Fac_Detallebsi",
+   "fac_detallebs"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_isroles",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Verifica si el usuario tiene roles de facturación",
+  "tablas_principales": [
+   "dbo.sysmembers",
+   "dbo.sysusers"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_obtdocumentos_f",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Obtiene documentos de facturación",
+  "tablas_principales": [
+   "Fac_Arancel",
+   "Fac_DetalleBS",
+   "Fac_Estadodoc",
+   "Fac_MonedaFac",
+   "Fac_Talon",
+   "Fac_tipoFactura",
+   "Factura",
+   "arancel"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_obtdocumentos_pf",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Obtiene predocumentos de facturación",
+  "tablas_principales": [
+   "Fac_PreFactura",
+   "Fac_tipoFactura",
+   "gen_entidad",
+   "gen_usuario"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_procfecha",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Fecha del proceso de facturación",
+  "tablas_principales": [
+   "Fac_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.Fac_resumenmoneda",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Resumen de facturación por moneda",
+  "tablas_principales": [
+   "Fac_Arancel",
+   "Fac_DetalleBS",
+   "Fac_MonedaFac",
+   "Factura",
+   "arancel",
+   "fac_factura",
+   "fac_piefactura",
+   "factura"
+  ]
+ },
+ {
+  "nombre": "dbo.Fin_DesgloseEjecucion",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Reporte de desglose de ejecución financiera",
+  "tablas_principales": [
+   "con_MonedaEjercicioUnidad",
+   "fin_asiento",
+   "fin_asientofinanciamiento",
+   "fin_criterio",
+   "fin_operacion",
+   "gen_ejercicio",
+   "gen_grupounidad",
+   "gen_moneda"
+  ]
+ },
+ {
+  "nombre": "dbo.Fin_EstCtaOper",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Estado de cuenta de operaciones financieras",
+  "tablas_principales": [
+   "fin_EstadoCta",
+   "fin_EstadoCtaOper"
+  ]
+ },
+ {
+  "nombre": "dbo.Fin_LetraLiq",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Letra de liquidación financiera",
+  "tablas_principales": [
+   "fin_DocEntidad",
+   "fin_docletra",
+   "fin_documento",
+   "fin_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.Fin_ObligLiq",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Obligaciones por liquidar (finanzas)",
+  "tablas_principales": [
+   "fin_DocEntidad",
+   "fin_documento",
+   "fin_obligacion",
+   "fin_obligmlc",
+   "fin_obligmn",
+   "fin_operacion",
+   "fin_operaciondoc",
+   "fin_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.FormateaAreaERP",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Formatea un código de área con la máscara del ERP",
+  "tablas_principales": [
+   "gen_clasificadorarea",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.FormateaCta",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Formatea una clave de cuenta contable insertando separadores según la máscara del clasificador",
+  "tablas_principales": [
+   "con_clasificador",
+   "gen_formato",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.FormateaCtaERP",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Formatea una clave de cuenta contable con la máscara del ERP (sin separadores redundantes)",
+  "tablas_principales": [
+   "con_clasificador",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.FormateaCtaSpace",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Formatea una clave de cuenta contable rellenando con espacios según la máscara",
+  "tablas_principales": [
+   "con_clasificador",
+   "gen_formato",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.FormateaCtro",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Formatea un código de centro de costo insertando separadores según su máscara",
+  "tablas_principales": [
+   "cos_clasificador",
+   "gen_formato",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.FormateaCtroERP",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Formatea un código de centro de costo con la máscara del ERP",
+  "tablas_principales": [
+   "cos_clasificador",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.FormateaCtroSpace",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Formatea un código de centro de costo rellenando con espacios según la máscara",
+  "tablas_principales": [
+   "cos_clasificador",
+   "gen_formato",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.FormateaProd",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Formatea un código de producto según la máscara de clasificación de productos",
+  "tablas_principales": [
+   "gen_clasificadorprod",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.Gen_HextoString",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Convierte un valor varbinary (p. ej. contraseña cifrada) a cadena hexadecimal",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.GetDireccionIP",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Devuelve la dirección IP de la estación que ejecuta el procedimiento",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.GetDocsRecCode",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Genera el próximo código de documento de recepción (consecutivo)",
+  "tablas_principales": [
+   "nom_configuracion_unidad",
+   "nom_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.Get_HashBytes",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Calcula el hash de un valor (integridad/CRC de trazas)",
+  "tablas_principales": [
+   "hashbytes_val"
+  ]
+ },
+ {
+  "nombre": "dbo.Inv_MonedaConTasa",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Devuelve la moneda con su tasa de cambio para inventarios",
+  "tablas_principales": [
+   "gen_moneda",
+   "inv_documentocomp",
+   "inv_documentocompmlc",
+   "inv_documentoentidad",
+   "inv_documentoserv"
+  ]
+ },
+ {
+  "nombre": "dbo.Inv_TiposDoc",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Lista los tipos de documento de inventario",
+  "tablas_principales": [
+   "inv_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.Log_Consecutivo",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Función que devuelve el próximo consecutivo de un documento (numeración centralizada)",
+  "tablas_principales": [
+   "log_ModoExpedicion",
+   "log_configgeneral",
+   "log_departamento",
+   "log_proyectos",
+   "log_tiposolicitud"
+  ]
+ },
+ {
+  "nombre": "dbo.Nom_GetAdjustDocsCode",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Genera el próximo código de documento de ajuste de nómina (consecutivo)",
+  "tablas_principales": [
+   "nom_configuracion_unidad",
+   "nom_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.Nom_GetDocsCode",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Genera el próximo código de documento de nómina (consecutivo)",
+  "tablas_principales": [
+   "nom_configuracion_unidad",
+   "nom_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.Nom_GetPreDocsCode",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Genera el próximo código de predocumento de nómina (consecutivo)",
+  "tablas_principales": [
+   "nom_configuracion_unidad",
+   "nom_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.OPT_elim_con_pase",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que elimina el pase contable asociado al optimizar",
+  "tablas_principales": [
+   "cenOK",
+   "cuenOk",
+   "opt_centro_sub_periodoOk",
+   "opt_centro_sub_periodoOkMO",
+   "opt_cuenta_periodoOK",
+   "opt_cuenta_periodoOKMO"
+  ]
+ },
+ {
+  "nombre": "dbo.OPT_elim_cos_pasecentro",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que elimina el pase de centro de costo al optimizar",
+  "tablas_principales": [
+   "opt_centro_sub_periodoOk",
+   "opt_centro_sub_periodoOkMO"
+  ]
+ },
+ {
+  "nombre": "dbo.OPT_ins_con_pase",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que inserta el pase contable al optimizar",
+  "tablas_principales": [
+   "con_comprobante",
+   "con_comprobanteMO",
+   "con_comprobanteoperacion",
+   "con_cuenta",
+   "opt_cuenta_periodook",
+   "opt_cuenta_periodookMO"
+  ]
+ },
+ {
+  "nombre": "dbo.OPT_ins_cos_pasecentro",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que inserta el pase de centro de costo al optimizar",
+  "tablas_principales": [
+   "con_comprobanteMO",
+   "con_comprobanteoperacion",
+   "con_pase",
+   "con_registroanexo",
+   "cos_centro",
+   "cos_registrogasto",
+   "opt_centro_sub_periodook",
+   "opt_centro_sub_periodookMO"
+  ]
+ },
+ {
+  "nombre": "dbo.OPT_ins_cos_pasesubelemento",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que inserta el pase de subelemento al optimizar",
+  "tablas_principales": [
+   "opt_centro_sub_periodook",
+   "opt_centro_sub_periodookMO"
+  ]
+ },
+ {
+  "nombre": "dbo.OPT_mod_con_pase",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que actualiza el pase contable al optimizar",
+  "tablas_principales": [
+   "con_cuenta",
+   "opt",
+   "opt_cuenta_periodook",
+   "opt_cuenta_periodookMO"
+  ]
+ },
+ {
+  "nombre": "dbo.OPT_mod_cos_pasecentro",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que actualiza el pase de centro de costo al optimizar",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_pasesubelemento",
+   "opt",
+   "opt_centro_sub_periodook",
+   "opt_centro_sub_periodookMO"
+  ]
+ },
+ {
+  "nombre": "dbo.OPT_mod_cos_pasesub",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que actualiza el pase de subelemento al optimizar",
+  "tablas_principales": [
+   "opt",
+   "opt_centro_sub_periodook",
+   "opt_centro_sub_periodookMO"
+  ]
+ },
+ {
+  "nombre": "dbo.SubelementoERP",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Formatea un código de subelemento de gasto con la máscara del ERP",
+  "tablas_principales": [
+   "cos_elementogasto",
+   "cos_partida",
+   "cos_subelementogasto"
+  ]
+ },
+ {
+  "nombre": "dbo.TRG_Upd_mb_grupo",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que valida/propaga cambios al actualizar un grupo de medios básicos",
+  "tablas_principales": [
+   "CrActivo",
+   "CrUnid",
+   "gen_periodo",
+   "mb_activo",
+   "mb_depreciacion_ejercicio",
+   "mb_documento",
+   "mb_estadoActivo"
+  ]
+ },
+ {
+  "nombre": "dbo.del_ElemGastMat",
+  "tipo": "trigger",
+  "modulo": "del",
+  "descripcion": "Elimina el elemento de gasto de materiales",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "pln_FilaBalMaterial",
+   "pln_Material"
+  ]
+ },
+ {
+  "nombre": "dbo.del_concepto_ajuste_criterio",
+  "tipo": "trigger",
+  "modulo": "del",
+  "descripcion": "Elimina el concepto de ajuste por criterio",
+  "tablas_principales": [
+   "con_criterio"
+  ]
+ },
+ {
+  "nombre": "dbo.deletecriterio",
+  "tipo": "trigger",
+  "modulo": "del",
+  "descripcion": "Elimina tecriterio",
+  "tablas_principales": [
+   "con_criterio"
+  ]
+ },
+ {
+  "nombre": "dbo.drep_balancecomprob",
+  "tipo": "procedure",
+  "modulo": "drep",
+  "descripcion": "Balance de comprobación por unidades y rango de fechas con niveles de cuenta",
+  "tablas_principales": [
+   "con_apertura",
+   "con_comprobante",
+   "con_comprobanteoperacion",
+   "con_cuenta",
+   "con_cuentadescrip",
+   "con_cuentanatur",
+   "con_pase",
+   "con_saldo"
+  ]
+ },
+ {
+  "nombre": "dbo.drep_buscarvalor",
+  "tipo": "procedure",
+  "modulo": "drep",
+  "descripcion": "Busca un valor en los reportes del diseñador",
+  "tablas_principales": [
+   "drep_",
+   "drep_celda",
+   "drep_columna",
+   "drep_fila",
+   "drep_reporte",
+   "drep_resultado",
+   "drep_seccion",
+   "drep_valor"
+  ]
+ },
+ {
+  "nombre": "dbo.drep_gastosubelem",
+  "tipo": "procedure",
+  "modulo": "drep",
+  "descripcion": "Reporte de gastos por subelemento",
+  "tablas_principales": [
+   "con_comprobante",
+   "con_comprobanteoperacion",
+   "con_cuenta",
+   "con_pase",
+   "con_registroanexo",
+   "cos_apertura",
+   "cos_centro",
+   "cos_pasecentro"
+  ]
+ },
+ {
+  "nombre": "dbo.elim0_inv_existencia",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Elimina existencias de inventario (rutina de mantenimiento)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gct_IniciarProc",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Inicia el proceso de gestión comercial creando el período de la unidad",
+  "tablas_principales": [
+   "con_periodo",
+   "gct_periodo",
+   "gen_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selcategoria",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona categoria para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "Fac_TalonRegistro",
+   "gct_Categoria"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selcomprador",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona comprador para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "gct_comprador",
+   "gen_trabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selcontenedor",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona contenedor para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "gct_Contenedor"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selembarque",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona embarque para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "gct_Embarque"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selfacturas",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona facturas para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "Fac_Estadodoc",
+   "fac_factura",
+   "gct_Facturas",
+   "gen_entidad"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selproveedor",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona proveedor para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "gct_proveedor",
+   "gct_tipoproveedor",
+   "gen_entidad"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selrecepcion",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona recepcion para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "gct_Embarque",
+   "gct_Regimen",
+   "gct_categoria",
+   "gct_estado",
+   "gct_recepcion",
+   "gct_remision",
+   "gen_moneda",
+   "gen_tasacambio"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selrecepproveedor",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona recepproveedor para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "gct_RecepProveedor",
+   "gen_entidad"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selregimen",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona regimen para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "gct_Regimen"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selremision",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona remision para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "gct_Regimen",
+   "gct_remision"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_selservicios",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona servicios para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "Fac_CodServicios",
+   "gct_Servicios",
+   "gen_entidad",
+   "gen_medida"
+  ]
+ },
+ {
+  "nombre": "dbo.gct_seltipoproveedor",
+  "tipo": "procedure",
+  "modulo": "gct",
+  "descripcion": "Selecciona tipoproveedor para la gestión comercial (selector de la UI)",
+  "tablas_principales": [
+   "gct_tipoproveedor"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_ActivarCnxExterna",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Activa o desactiva una conexión externa registrada (linked server) en gen_cnxexterna",
+  "tablas_principales": [
+   "gen_cnxexterna"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_BucarCnxExterna",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Busca conexiones externas por campo con SQL dinámico (concatena el campo sin parametrizar)",
+  "tablas_principales": [
+   "gen_cnxexterna"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_ListaPaquetes",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Lista paquetes de intercambio de datos por estado (por procesar, confirmar, denegar, etc.)",
+  "tablas_principales": [
+   "gen_PaqueteRecibido",
+   "gen_PaqueteTipo",
+   "gen_nivelacceso",
+   "gen_paquete",
+   "gen_subsistema",
+   "gen_unidadcontable",
+   "gen_usuariopermiso"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_OprPaquete",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Crea/actualiza/elimina un paquete de intercambio de datos entre unidades (numeración automática)",
+  "tablas_principales": [
+   "gen_Paquete",
+   "gen_PaqueteRecibido",
+   "gen_PaqueteTipo",
+   "gen_paquete"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_OprPaqueteRecibido",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Registra/actualiza/elimina el acuse de un paquete recibido de otra unidad",
+  "tablas_principales": [
+   "gen_PaqueteRecibido"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_PaqueteAnterior",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Devuelve el número del paquete anterior del mismo tipo y unidad (control de secuencia)",
+  "tablas_principales": [
+   "gen_PaqueteTipo",
+   "gen_paquete"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_PaquetesnoConfirmados",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Lista los paquetes pendientes de confirmación por la unidad receptora",
+  "tablas_principales": [
+   "gen_PaqueteTipo",
+   "gen_paquete"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_SelPaquete",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Selecciona el contenido de un paquete generado para su envío",
+  "tablas_principales": [
+   "gen_Paquete",
+   "gen_PaqueteRecibido",
+   "gen_PaqueteTipo"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_SelPaqueteRecibido",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Selecciona los paquetes recibidos de otras unidades pendientes de procesar",
+  "tablas_principales": [
+   "gen_Paquete",
+   "gen_PaqueteRecibido",
+   "gen_PaqueteTipo"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_SelTipoPaquete",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Lista los tipos de paquete de intercambio definidos",
+  "tablas_principales": [
+   "gen_PaqueteTipo"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_SelUnidad",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Lista las unidades destino disponibles para el envío de paquetes",
+  "tablas_principales": [
+   "gen_PaqueteRecibido",
+   "gen_PaqueteTipo",
+   "gen_grupounidad",
+   "gen_paquete",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_Sel_NAE",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Lista el nomenclador NAE (actividades económicas) abierto para la unidad",
+  "tablas_principales": [
+   "gen_aperturanae",
+   "gen_aperturasubnae",
+   "gen_clasificadornae",
+   "gen_mascara",
+   "gen_nae",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_Sel_REEUP",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Lista el registro REEUP (empresas y unidades presupuestadas) abierto",
+  "tablas_principales": [
+   "gen_REUP",
+   "gen_aperturaREUP",
+   "gen_aperturasubREUP",
+   "gen_aperturasubreup",
+   "gen_clasificadorreup",
+   "gen_mascara",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_Sel_dpa",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Lista la división político-administrativa (DPA) abierta",
+  "tablas_principales": [
+   "gen_aperturadpa",
+   "gen_aperturasubdpa",
+   "gen_clasificadordpa",
+   "gen_dpa",
+   "gen_mascara",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_acc_system_Delete",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Trigger que impide eliminar o modificar los accesos al sistema (gen_acceso)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_add_tipomoneda",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo tipo de moneda",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_almacen_Direccion_idioma",
+  "tipo": "function",
+  "modulo": "gen",
+  "descripcion": "Devuelve la dirección del almacén en el idioma activo",
+  "tablas_principales": [
+   "gen_almacen",
+   "gen_almacenIdioma",
+   "gen_idioma"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_almacen_mod",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Modifica los datos del almacén",
+  "tablas_principales": [
+   "gen_almacen",
+   "inv_existencia",
+   "inv_existenciaalm"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_almacen_nombre_idioma",
+  "tipo": "function",
+  "modulo": "gen",
+  "descripcion": "Devuelve el nombre del almacén en el idioma activo",
+  "tablas_principales": [
+   "gen_almacen",
+   "gen_almacenIdioma",
+   "gen_idioma"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_areacambiarclave",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Cambia la clave de un área y la propaga a sus subáreas",
+  "tablas_principales": [
+   "gen_area"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_areacuentacentro",
+  "tipo": "view",
+  "modulo": "gen",
+  "descripcion": "Vista que cruza cada área con su cuenta de gasto y centro de costo asociados",
+  "tablas_principales": [
+   "cos_areacentro",
+   "cos_cuentaAreasasociadas",
+   "gen_area"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_asignanivelacceso",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Asigna niveles de acceso a un usuario por unidad y subsistema",
+  "tablas_principales": [
+   "gen_unidadcontable",
+   "gen_usuariopermiso"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_cdc_update",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Reactiva los triggers de auditoría CDC deshabilitados y registra el evento en sysSecurity",
+  "tablas_principales": [
+   "cur_tgr",
+   "sys.dm_exec_sessions",
+   "sys.triggers",
+   "sysSecurity"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_changecoldecimal",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Cambia la precisión y escala de una columna numérica con ALTER TABLE dinámico",
+  "tablas_principales": [
+   "INFORMATION_SCHEMA.COLUMNS",
+   "sysconstraints"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_chequear_nivel_acceso",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Sincroniza gen_nivelacceso con los roles reales de la base de datos",
+  "tablas_principales": [
+   "gen_nivelacceso"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_chequear_usuarios",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Compara usuarios de la BD contra logins del servidor (detección de huérfanos)",
+  "tablas_principales": [
+   "gen_usuario"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_clasificadorarea_del",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina el clasificador de áreas",
+  "tablas_principales": [
+   "gen_formato"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_compactarindexes",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Reorganiza o reconstruye índices con fragmentación mayor al 30%",
+  "tablas_principales": [
+   "partitions",
+   "sys.dm_db_index_physical_stats",
+   "sys.indexes",
+   "sys.objects",
+   "sys.partitions",
+   "sys.schemas"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_compilacion",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Devuelve el número de compilación del sistema ('251028')",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_countdecimales",
+  "tipo": "function",
+  "modulo": "gen",
+  "descripcion": "Función que cuenta los decimales significativos de un número",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_custodio_mod",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Modifica los datos del custodio",
+  "tablas_principales": [
+   "gen_custodio",
+   "inv_existencia",
+   "inv_existenciacust"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elim_aperturasubarea",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina la apertura de subárea",
+  "tablas_principales": [
+   "gen_aperturaarea"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elim_aperturasubprod",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina la apertura de subproducto",
+  "tablas_principales": [
+   "gen_aperturaprod"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elim_area",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina un área y su apertura",
+  "tablas_principales": [
+   "gen_aperturasubarea",
+   "gen_area"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elim_dpa",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina un registro DPA y su apertura",
+  "tablas_principales": [
+   "gen_aperturadpa",
+   "gen_aperturasubdpa",
+   "gen_dpa"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elim_mascara",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina una máscara de formato de clasificadores",
+  "tablas_principales": [
+   "con_apertura",
+   "cos_apertura",
+   "gen_aperturaarea",
+   "gen_aperturaprod",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elim_nae",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina un registro NAE y su apertura",
+  "tablas_principales": [
+   "gen_aperturanae",
+   "gen_aperturasubnae",
+   "gen_nae"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elim_nivelclasprod",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina un nivel de clasificación de productos",
+  "tablas_principales": [
+   "gen_aperturasubprod",
+   "gen_nivelclasprod"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elim_nomtrabajador",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina un trabajador del nomenclador",
+  "tablas_principales": [
+   "nom_trabajadores"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elim_reeup",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina un registro REEUP y su apertura",
+  "tablas_principales": [
+   "gen_aperturareup",
+   "gen_aperturasubreup",
+   "gen_reup"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elim_tipomoneda",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina un tipo de moneda",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_elimalmacen",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina un almacén (y su histórico)",
+  "tablas_principales": [
+   "con_elementoalmacen",
+   "gen_histalmacen"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elimcustodio",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina un custodio (y su histórico)",
+  "tablas_principales": [
+   "con_elementocustodio",
+   "gen_histcustodio"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elimentidad",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina una entidad (y su histórico)",
+  "tablas_principales": [
+   "con_elementoentidad",
+   "gen_histentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_eliminaUsuarioUnidad",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Quita todos los permisos de un usuario en una unidad",
+  "tablas_principales": [
+   "gen_usuariopermiso"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_eliminaejercicio",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Elimina un ejercicio contable y sus períodos",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_eliminaformato",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Elimina un formato y su máscara asociada",
+  "tablas_principales": [
+   "gen_formato",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_eliminamoneda",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Elimina una moneda y sus tasas de cambio",
+  "tablas_principales": [
+   "gen_moneda",
+   "gen_tasacambio"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_eliminaunidad",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Elimina una unidad contable y sus permisos",
+  "tablas_principales": [
+   "gen_unidadcontable",
+   "gen_usuariopermiso"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_eliminausuario",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Elimina un usuario del sistema y sus permisos",
+  "tablas_principales": [
+   "gen_usuario",
+   "gen_usuariopermiso"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_elimtrabajador",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Elimina un trabajador (y su histórico)",
+  "tablas_principales": [
+   "con_elementotrabajador",
+   "gen_histtrabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_entidad_Direccion_idioma",
+  "tipo": "function",
+  "modulo": "gen",
+  "descripcion": "Devuelve la dirección de la entidad en el idioma activo",
+  "tablas_principales": [
+   "gen_entidad",
+   "gen_entidadIdioma",
+   "gen_idioma"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_entidad_nombre_idioma",
+  "tipo": "function",
+  "modulo": "gen",
+  "descripcion": "Devuelve el nombre de la entidad en el idioma activo",
+  "tablas_principales": [
+   "gen_entidad",
+   "gen_entidadIdioma",
+   "gen_idioma"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_enumroles",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Enumera los roles de base de datos del login indicado",
+  "tablas_principales": [
+   "dbo.sysmembers",
+   "dbo.sysusers"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_estableceridioma",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Cambia el idioma de la sesión SQL",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_estadounificacion",
+  "tipo": "view",
+  "modulo": "gen",
+  "descripcion": "Vista del estado de la unificación monetaria (día cero, período, avance)",
+  "tablas_principales": [
+   "gen_cfgunificamoneda",
+   "gen_moneda_alternativa_antes",
+   "gen_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_formatodpa",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Aplica la máscara de formato a un código DPA",
+  "tablas_principales": [
+   "gen_aperturadpa",
+   "gen_clasificadordpa",
+   "gen_formato"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_formatonae",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Aplica la máscara de formato a un código NAE",
+  "tablas_principales": [
+   "gen_aperturanae",
+   "gen_clasificadornae",
+   "gen_formato"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_formatoreeup",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Aplica la máscara de formato a un código REEUP",
+  "tablas_principales": [
+   "gen_aperturareup",
+   "gen_clasificadorreup",
+   "gen_formato"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_generapsw",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Genera una contraseña aleatoria con mayúsculas, minúsculas, números y especiales",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_indexdb",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Reindexa todas las tablas de la base de datos (DBCC DBREINDEX)",
+  "tablas_principales": [
+   "INFORMATION_SCHEMA.TABLES",
+   "Tablas_cursor"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_ins_aperturaarea",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro en el clasificador aperturaarea",
+  "tablas_principales": [
+   "gen_clasificadorarea",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_ins_aperturaprod",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro en el clasificador aperturaprod",
+  "tablas_principales": [
+   "gen_clasificadorprod",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_ins_aperturasubarea",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro en el clasificador aperturasubarea",
+  "tablas_principales": [
+   "gen_aperturaarea",
+   "gen_area",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_ins_aperturasubprod",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro en el clasificador aperturasubprod",
+  "tablas_principales": [
+   "gen_aperturaprod",
+   "gen_mascara",
+   "gen_nivelclasprod"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_ins_clasificadorarea",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro en el clasificador clasificadorarea",
+  "tablas_principales": [
+   "gen_aperturaarea",
+   "gen_aperturasubarea",
+   "gen_clasificadorarea",
+   "gen_formato",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_ins_clasificadorprod",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro en el clasificador clasificadorprod",
+  "tablas_principales": [
+   "gen_aperturaprod",
+   "gen_aperturasubprod",
+   "gen_clasificadorprod",
+   "gen_formato",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_ins_empresa",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro en el clasificador empresa",
+  "tablas_principales": [
+   "gen_empresa"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_ins_mascara",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro en el clasificador mascara",
+  "tablas_principales": [
+   "con_apertura",
+   "cos_apertura",
+   "gen_aperturaarea",
+   "gen_aperturaprod",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_insalmacen",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro: almacen",
+  "tablas_principales": [
+   "con_analisis",
+   "con_elementoalmacen",
+   "con_elementoanalisis",
+   "tmp_cur"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_inscustodio",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro: custodio",
+  "tablas_principales": [
+   "con_analisis",
+   "con_elementoanalisis",
+   "con_elementocustodio",
+   "tmp_cur"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_insentidad",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro: entidad",
+  "tablas_principales": [
+   "con_analisis",
+   "con_elementoanalisis",
+   "con_elementoentidad",
+   "tmp_cur"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_instrabajador",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Crea un nuevo registro: trabajador",
+  "tablas_principales": [
+   "con_analisis",
+   "con_elementoanalisis",
+   "con_elementotrabajador",
+   "tmp_cur"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_listadoaccesos",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Reporte de accesos/sesiones de usuarios al sistema (inicio, fin, ejecución normal o abortada)",
+  "tablas_principales": [
+   "gen_acceso",
+   "gen_accesofallido",
+   "gen_subsistema",
+   "gen_usuario"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_listadopermisos",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Reporte de permisos asignados a usuarios por unidad y subsistema",
+  "tablas_principales": [
+   "gen_nivelacceso",
+   "gen_subsistema",
+   "gen_unidadcontable",
+   "gen_usuario",
+   "gen_usuariopermiso",
+   "tmpcur"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_mod_ConfCorreo",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Actualiza la configuración del correo del sistema",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_mod_aperturaarea",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Modifica la apertura de área",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_mod_aperturaprod",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Modifica la apertura de producto",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_mod_aperturasubarea",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Modifica la apertura de subárea",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_mod_aperturasubprod",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Modifica la apertura de subproducto",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_mod_codigoproducto",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Modifica el código de un producto",
+  "tablas_principales": [
+   "gen_usuario"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_mod_mascara",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Modifica una máscara de formato de clasificadores",
+  "tablas_principales": [
+   "con_analisis",
+   "con_apertura",
+   "con_aperturaelemanalisis",
+   "con_cuenta",
+   "con_cuentanat",
+   "cos_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_mod_moneda",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Modifica una moneda",
+  "tablas_principales": [
+   "gen_moneda"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_mod_tipomoneda",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Modifica un tipo de moneda",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_nivelprodcambiarclave",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Cambia la clave de un nivel de clasificación de productos y la propaga a los productos",
+  "tablas_principales": [
+   "gen_nivelclasprod",
+   "gen_producto",
+   "niv",
+   "prod"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_okUserOrphan",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Repara usuarios huérfanos: recrea logins y esquemas faltantes en el servidor",
+  "tablas_principales": [
+   "gen_usuario",
+   "sys.schemas",
+   "sys.server_principals"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_oprMasterKey",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Opera la llave maestra de SQL Server (crear, respaldar, restaurar, cambiar, eliminar)",
+  "tablas_principales": [
+   "FILE"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_oprdpa",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Crea/actualiza/elimina registros DPA respetando la máscara y la jerarquía",
+  "tablas_principales": [
+   "gen_aperturadpa",
+   "gen_aperturasubdpa",
+   "gen_clasificadordpa",
+   "gen_dpa",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_oprnae",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Crea/actualiza/elimina registros NAE respetando la máscara y la jerarquía",
+  "tablas_principales": [
+   "gen_aperturanae",
+   "gen_aperturasubnae",
+   "gen_clasificadornae",
+   "gen_mascara",
+   "gen_nae"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_oprreeup",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Crea/actualiza/elimina registros REEUP respetando la máscara y la jerarquía",
+  "tablas_principales": [
+   "gen_aperturareup",
+   "gen_aperturasubreup",
+   "gen_clasificadorreup",
+   "gen_mascara",
+   "gen_reup"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_oprtraza",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Inserta una traza de auditoría en gen_trazas",
+  "tablas_principales": [
+   "gen_trazas"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_rebuildindex",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Reconstruye los índices de la base de datos",
+  "tablas_principales": [
+   "micursor"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_registrobackup",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Consulta el historial de copias de seguridad (msdb) de la base de datos",
+  "tablas_principales": [
+   "msdb..backupfile",
+   "msdb..backupmediafamily",
+   "msdb..backupmediaset",
+   "msdb..backupset"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_registrorestore",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Consulta el historial de restauraciones de la base de datos",
+  "tablas_principales": [
+   "msdb..backupfile",
+   "msdb..backupmediafamily",
+   "msdb..backupmediaset",
+   "msdb..backupset",
+   "msdb..restorehistory"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_restoreCuentaControlada",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Restaura las cuentas controladas por subsistema (activos fijos y otros)",
+  "tablas_principales": [
+   "con_aperturasubordinada",
+   "con_cuenta",
+   "con_subsistemacta",
+   "fin_concepto",
+   "fin_conceptocontrap",
+   "fin_configcuentaletra",
+   "fin_configoblig"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_restoretriggerrelation",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Reactiva los triggers de comprobantes y restaura las FK de nómina faltantes",
+  "tablas_principales": [
+   "CASCADE",
+   "NO",
+   "sysobjects"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_selCnxExterna",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Lista las conexiones externas registradas (con contraseña descifrada para mostrar)",
+  "tablas_principales": [
+   "gen_cnxexterna"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_selnivelformato",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Selecciona el nivel de formato/máscara de un clasificador de productos",
+  "tablas_principales": [
+   "gen_clasificadorprod",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_selrolsubsistema",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Selecciona los roles de un subsistema y sus usuarios",
+  "tablas_principales": [
+   "gen_nivelacceso",
+   "gen_usuariopermiso"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_seltraza",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Selecciona las trazas de auditoría por subsistema, unidad y fechas",
+  "tablas_principales": [
+   "gen_subsistema",
+   "gen_trazas",
+   "gen_unidadcontable",
+   "gen_usuario"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_sp_hexadecimal",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Convierte un valor a su representación hexadecimal como cadena",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_sp_hexadecimal_bin",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Convierte un valor binario a su representación hexadecimal como cadena",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_tasaactual",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Devuelve la tasa de cambio vigente de una moneda",
+  "tablas_principales": [
+   "gen_tasacambio"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_traceSecurity",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Consulta las trazas de seguridad del sistema (tabla temporal syssecurity) por rango de fechas",
+  "tablas_principales": [
+   "syssecurity"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_updalmacen",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Actualiza el registro: almacen",
+  "tablas_principales": [
+   "con_analisis",
+   "con_apertura",
+   "con_clasificador",
+   "con_cuenta",
+   "con_cuentaanal",
+   "con_elementoalmacen"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_updcustodio",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Actualiza el registro: custodio",
+  "tablas_principales": [
+   "con_analisis",
+   "con_apertura",
+   "con_clasificador",
+   "con_cuenta",
+   "con_cuentaanal",
+   "con_elementocustodio"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_updejercicio",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Actualiza el registro: ejercicio",
+  "tablas_principales": [
+   "gen_ejercicio"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_updentidad",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Actualiza el registro: entidad",
+  "tablas_principales": [
+   "con_analisis",
+   "con_apertura",
+   "con_clasificador",
+   "con_cuenta",
+   "con_cuentaanal",
+   "con_elementoentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_updtrabajador",
+  "tipo": "trigger",
+  "modulo": "gen",
+  "descripcion": "Actualiza el registro: trabajador",
+  "tablas_principales": [
+   "con_analisis",
+   "con_apertura",
+   "con_clasificador",
+   "con_cuenta",
+   "con_cuentaanal",
+   "con_elementotrabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.gen_variante",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Devuelve la variante del sistema ('220815')",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_version",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Devuelve la versión del sistema ('2.10.0.0')",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.gen_vincularsvr",
+  "tipo": "procedure",
+  "modulo": "gen",
+  "descripcion": "Registra un servidor vinculado (linked server) para conexiones externas",
+  "tablas_principales": [
+   "cur_Usu",
+   "gen_nivelacceso",
+   "gen_usuario",
+   "gen_usuariopermiso",
+   "sys.servers"
+  ]
+ },
+ {
+  "nombre": "dbo.ins0_gen_producto",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Inserta el producto base en el catálogo general (rutina de inicialización)",
+  "tablas_principales": [
+   "gen_clasificadorprod",
+   "gen_formato",
+   "gen_mascara"
+  ]
+ },
+ {
+  "nombre": "dbo.ins0_inv_existenciaalm",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Inserta existencias iniciales de almacén (rutina de inicialización)",
+  "tablas_principales": [
+   "con_cuenta",
+   "gen_almacen",
+   "inv_cuentasalm",
+   "inv_existencia",
+   "inv_existenciacust"
+  ]
+ },
+ {
+  "nombre": "dbo.ins0_inv_existenciaconsig",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Inserta existencias iniciales en consignación (rutina de inicialización)",
+  "tablas_principales": [
+   "inv_cuentasalm",
+   "inv_cuentasconsig",
+   "inv_existencia",
+   "inv_existenciaalm"
+  ]
+ },
+ {
+  "nombre": "dbo.ins0_inv_existenciacust",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Inserta existencias iniciales en custodia (rutina de inicialización)",
+  "tablas_principales": [
+   "inv_cuentascust",
+   "inv_existencia",
+   "inv_existenciaalm",
+   "inv_existenciaconsig"
+  ]
+ },
+ {
+  "nombre": "dbo.ins_fac_factura",
+  "tipo": "trigger",
+  "modulo": "ins",
+  "descripcion": "Inserta datos de configuración inicial de fac factura (instalación/carga inicial)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.ins_inv_cuentadesgaste",
+  "tipo": "trigger",
+  "modulo": "ins",
+  "descripcion": "Inserta datos de configuración inicial de inv cuentadesgaste (instalación/carga inicial)",
+  "tablas_principales": [
+   "con_apertura",
+   "con_aperturasubordinada",
+   "con_subsistemacta",
+   "cos_etapa",
+   "gen_almacen",
+   "gen_custodio",
+   "gen_subsistema"
+  ]
+ },
+ {
+  "nombre": "dbo.ins_inv_cuentasalm",
+  "tipo": "trigger",
+  "modulo": "ins",
+  "descripcion": "Inserta datos de configuración inicial de inv cuentasalm (instalación/carga inicial)",
+  "tablas_principales": [
+   "con_apertura",
+   "con_aperturasubordinada",
+   "con_subsistemacta",
+   "cos_etapa",
+   "gen_almacen",
+   "gen_custodio",
+   "gen_subsistema"
+  ]
+ },
+ {
+  "nombre": "dbo.ins_inv_cuentascust",
+  "tipo": "trigger",
+  "modulo": "ins",
+  "descripcion": "Inserta datos de configuración inicial de inv cuentascust (instalación/carga inicial)",
+  "tablas_principales": [
+   "con_apertura",
+   "con_aperturasubordinada",
+   "con_subsistemacta",
+   "cos_etapa",
+   "gen_almacen",
+   "gen_custodio",
+   "gen_subsistema"
+  ]
+ },
+ {
+  "nombre": "dbo.ins_inv_documentotransfrec",
+  "tipo": "trigger",
+  "modulo": "ins",
+  "descripcion": "Inserta datos de configuración inicial de inv documentotransfrec (instalación/carga inicial)",
+  "tablas_principales": [
+   "inv_documento",
+   "inv_documentomlc"
+  ]
+ },
+ {
+  "nombre": "dbo.ins_inv_existenciadesgaste",
+  "tipo": "trigger",
+  "modulo": "ins",
+  "descripcion": "Inserta datos de configuración inicial de inv existenciadesgaste (instalación/carga inicial)",
+  "tablas_principales": [
+   "inv_cuentadesgaste",
+   "inv_existencia",
+   "inv_existenciacust",
+   "inv_existenciadesgaste"
+  ]
+ },
+ {
+  "nombre": "dbo.log_ins_numero_solicitud",
+  "tipo": "trigger",
+  "modulo": "log",
+  "descripcion": "Selecciona _numero_solicitud del módulo de logística (selector de la UI)",
+  "tablas_principales": [
+   "lo",
+   "log_configgeneral",
+   "log_solicitud"
+  ]
+ },
+ {
+  "nombre": "dbo.log_selClasificacion",
+  "tipo": "procedure",
+  "modulo": "log",
+  "descripcion": "Selecciona clasificacion del módulo de logística (selector de la UI)",
+  "tablas_principales": [
+   "log_clasificacion"
+  ]
+ },
+ {
+  "nombre": "dbo.log_selembalaje",
+  "tipo": "procedure",
+  "modulo": "log",
+  "descripcion": "Selecciona embalaje del módulo de logística (selector de la UI)",
+  "tablas_principales": [
+   "log_embalaje"
+  ]
+ },
+ {
+  "nombre": "dbo.log_selproduccion",
+  "tipo": "procedure",
+  "modulo": "log",
+  "descripcion": "Selecciona produccion del módulo de logística (selector de la UI)",
+  "tablas_principales": [
+   "gen_unidadcontable",
+   "log_produccion",
+   "log_tipoproduccion"
+  ]
+ },
+ {
+  "nombre": "dbo.log_selsecciones",
+  "tipo": "procedure",
+  "modulo": "log",
+  "descripcion": "Selecciona secciones del módulo de logística (selector de la UI)",
+  "tablas_principales": [
+   "log_secciones"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ActDocumento",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Actualiza la fecha y el período de un documento de medios básicos",
+  "tablas_principales": [
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_CCAdd_Faltan",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Agrega los centros de costo patrimoniales faltantes a la configuración (mb_Centros_Add)",
+  "tablas_principales": [
+   "cos_centro",
+   "mb_Centros_Add",
+   "mb_Ctas_Add",
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Concepto_Consecut",
+  "tipo": "view",
+  "modulo": "mb",
+  "descripcion": "Vista de conceptos de movimiento con su consecutivo por grupo y tipo",
+  "tablas_principales": [
+   "dbo.mb_GrupTM_TipM",
+   "dbo.mb_Grup_TipMov",
+   "dbo.mb_concepto",
+   "dbo.mb_tiposMov"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ConciliarCtasCUC",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Concilia las cuentas CUC de inventario y reposición de los grupos de activos",
+  "tablas_principales": [
+   "con_cuenta",
+   "con_cuentadescrip",
+   "con_cuentanatur",
+   "con_saldo",
+   "mb_activo",
+   "mb_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Confirma_Amort",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Confirma la amortización de medios básicos",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "gen_area",
+   "mb_Concepto",
+   "mb_EstadoActivo",
+   "mb_activo",
+   "mb_categoria"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Conteo_areas",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Cuenta registros de areas para validar si se puede eliminar",
+  "tablas_principales": [
+   "Gen_area",
+   "mb_activo",
+   "mb_concepto",
+   "mb_doc_trasladoArea",
+   "mb_documento",
+   "mb_mov_entrada"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Conteo_ccostos",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Cuenta registros de ccostos para validar si se puede eliminar",
+  "tablas_principales": [
+   "Cos_Centro",
+   "mb_activo",
+   "mb_concepto",
+   "mb_doc_trasladoccosto",
+   "mb_documento",
+   "mb_mov_entrada"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Conteo_grupos",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Cuenta registros de grupos para validar si se puede eliminar",
+  "tablas_principales": [
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento",
+   "mb_grupo",
+   "mb_mov_CambioGrupo",
+   "mb_mov_entrada"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_CreaEjercicioNuevo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Crea el ejercicio nuevo de medios básicos (ciclos de depreciación por unidad y centro de costo)",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "mb_activo",
+   "mb_ciclos"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Document",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Lista los documentos de medios básicos del período",
+  "tablas_principales": [
+   "gen_moneda",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "mb_concepto",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EjerPerIgualContab",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Verifica si el ejercicio/período de medios básicos coincide con el de contabilidad",
+  "tablas_principales": [
+   "con_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarConcepto",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el clasificador concepto de medios básicos",
+  "tablas_principales": [
+   "con_criterio",
+   "con_grupocriterios",
+   "mb_concepto"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocAmort",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode amortización de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_documento",
+   "mb_mov_amortizacion",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocCGpo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode cambio de grupo de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_Grupo",
+   "mb_documento",
+   "mb_mov_cGrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocCambio",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode cambio de características de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_documento",
+   "mb_mov_cambio"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocCambioGrupo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode cambio de grupo de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_cont",
+   "mb_documento",
+   "mb_mov_cambiogrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocCambioRepos",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode cambio por reposición de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_cont",
+   "mb_documento",
+   "mb_mov_cambiorepos"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocCambioValor",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode cambio de valor de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_cont",
+   "mb_documento",
+   "mb_mov_cambiovalor"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocCarga",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode carga inicial de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_documento",
+   "mb_mov_entrada"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocCompra",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode compra de activos de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_compra",
+   "mb_doc_cont",
+   "mb_documento",
+   "mb_mov_entrada"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocEntrada",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode entrada de activos de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_cont",
+   "mb_documento",
+   "mb_mov_entrada"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocInventario",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode inventario físico de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_SalInv",
+   "mb_documento",
+   "mb_mov_inv"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocReajuste",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode reajuste de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_detalles_reajuste",
+   "mb_documento",
+   "mb_mov_cambio"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocSalida",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode salida/baja de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_cont",
+   "mb_documento",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocSalidaFaltante",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode salida por faltante de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_cont",
+   "mb_doc_salInv",
+   "mb_documento",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocTrasladoArea",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode traslado de área de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_TrasladoArea",
+   "mb_documento",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocTrasladoCCosto",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode traslado de centro de costo de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_TrasladoCCosto",
+   "mb_documento",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocTrasladoCCyArea",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode traslado de centro de costo y área de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_TrasladoCCyArea",
+   "mb_documento",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarDocVenta",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el documentode venta de activos de medios básicos (cabecera y movimientos asociados)",
+  "tablas_principales": [
+   "mb_doc_cont",
+   "mb_doc_venta",
+   "mb_documento",
+   "mb_mov_salida",
+   "mb_mov_venta"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarGrupo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el clasificador grupo de medios básicos",
+  "tablas_principales": [
+   "mb_grupo",
+   "mb_propiedades"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarPatron",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el clasificador patron de medios básicos",
+  "tablas_principales": [
+   "mb_patroncont",
+   "mb_patrondetalles"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EliminarTipoPropiedad",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Elimina el clasificador tipopropiedad de medios básicos",
+  "tablas_principales": [
+   "mb_propiedad_valor",
+   "mb_propiedades"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EsPosibleCerrarPer",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Valida si es posible cerrar el período de medios básicos",
+  "tablas_principales": [
+   "con_criterio",
+   "con_periodo",
+   "mb_documento",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EsPosibleCerrarPeriodo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Valida si es posible cerrar el período de medios básicos",
+  "tablas_principales": [
+   "con_periodo",
+   "mb_documento",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_EsPosibleIniciarProc",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Valida si es posible iniciar el proceso de medios básicos",
+  "tablas_principales": [
+   "mb_concepto",
+   "mb_documento",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Exists_Activ",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Verifica si ya existe un activo con ese número de inventario (evita duplicados)",
+  "tablas_principales": [
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_GetUnid",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene nid asociado (selector para la UI)",
+  "tablas_principales": [
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Get_Activ",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene activ asociado (selector para la UI)",
+  "tablas_principales": [
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Get_Cuenta",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene cuenta asociado (selector para la UI)",
+  "tablas_principales": [
+   "con_cuenta"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Get_Ent",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene ent asociado (selector para la UI)",
+  "tablas_principales": [
+   "gen_entidad"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Get_Grupo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene grupo asociado (selector para la UI)",
+  "tablas_principales": [
+   "mb_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_HistAsiento",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Histórico del asiento contable de un documento de medios básicos",
+  "tablas_principales": [
+   "CON_CUENTA",
+   "mb_asiento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ImoCpmCambioGpo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Impacta (contabiliza) el comprobante del cambio de grupo de activos",
+  "tablas_principales": [
+   "con_cuenta",
+   "gen_area",
+   "mb_grupo",
+   "mb_mov_cambioGrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_IniciarProc",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inicia el proceso de medios básicos: proc",
+  "tablas_principales": [
+   "con_cuenta",
+   "con_periodo",
+   "con_subsistemacta",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_subsistema",
+   "mb_documento",
+   "mb_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Iniciar_PctoAmort",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inicia el proceso de medios básicos: _pctoamort",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "mb_activo",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_InsUpdHistDoc",
+  "tipo": "trigger",
+  "modulo": "mb",
+  "descripcion": "Trigger que registra el historial de estados de los documentos (mb_historia)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.mb_InsertActiv_Entradas",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: activ_entradas",
+  "tablas_principales": [
+   "mb_mov_entrada"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Insert_Amort",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: _amort",
+  "tablas_principales": [
+   "mb_mov_Amortizacion"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Insert_Camb",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: _camb",
+  "tablas_principales": [
+   "mb_mov_cambio"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Insert_Camb_CGrp",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: _camb_cgrp",
+  "tablas_principales": [
+   "Mb_Mov_CGrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Insert_Camb_Val",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: _camb_val",
+  "tablas_principales": [
+   "mb_mov_cambiovalor"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Insert_Camb_repo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: _camb_repo",
+  "tablas_principales": [
+   "mb_mov_cambioRepos"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Insert_Doc_cont",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: _doc_cont",
+  "tablas_principales": [
+   "mb_doc_Cont"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Insert_Vent",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: _vent",
+  "tablas_principales": [
+   "mb_mov_salida",
+   "mb_mov_venta"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Insert_salidas",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: _salidas",
+  "tablas_principales": [
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Inserta_DepAnual_1Activo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: a_depanual_1activo",
+  "tablas_principales": [
+   "con_periodo",
+   "gen_periodo",
+   "mb_activo",
+   "mb_depreciacion_ejercicio",
+   "mb_estadoActivo",
+   "mb_grupo",
+   "mb_metodoAmort"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Inserta_DepAnual_1Activo_Cambio_Val",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: a_depanual_1activo_cambio_val",
+  "tablas_principales": [
+   "con_periodo",
+   "gen_periodo",
+   "mb_activo",
+   "mb_depreciacion_ejercicio",
+   "mb_documento",
+   "mb_estadoActivo",
+   "mb_grupo",
+   "mb_metodoAmort"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Inserta_DepAnual_1Activo_Modulo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: a_depanual_1activo_modulo",
+  "tablas_principales": [
+   "gen_periodo",
+   "mb_activo",
+   "mb_depreciacion_ejercicio",
+   "mb_documento",
+   "mb_estadoActivo",
+   "mb_grupo",
+   "mb_metodoAmort",
+   "mb_mov_Amortizacion"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Inserta_Submayor1Activo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: a_submayor1activo",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "gen_area",
+   "mb_EstadoActivo",
+   "mb_activo",
+   "mb_categoria",
+   "mb_concepto",
+   "mb_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ObtEjercicioActual",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene el ejercicioactual vigente del proceso de medios básicos",
+  "tablas_principales": [
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ObtEjercicioContab",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene el ejerciciocontab vigente del proceso de medios básicos",
+  "tablas_principales": [
+   "con_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ObtPeriodoActual",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene el periodoactual vigente del proceso de medios básicos",
+  "tablas_principales": [
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ObtPeriodoContab",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene el periodocontab vigente del proceso de medios básicos",
+  "tablas_principales": [
+   "con_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_PronosDepAFT",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Pronóstico de depreciación de activos fijos por aft",
+  "tablas_principales": [
+   "cos_centro",
+   "gen_area",
+   "gen_periodo",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_PronosDepArea",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Pronóstico de depreciación de activos fijos por area",
+  "tablas_principales": [
+   "gen_area",
+   "gen_periodo",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento",
+   "mb_estadoActivo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_PronosDepCC",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Pronóstico de depreciación de activos fijos por cc",
+  "tablas_principales": [
+   "cos_centro",
+   "gen_area",
+   "gen_periodo",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_PronosDepGpo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Pronóstico de depreciación de activos fijos por gpo",
+  "tablas_principales": [
+   "MB_Grupo",
+   "gen_area",
+   "gen_periodo",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_PropActv",
+  "tipo": "function",
+  "modulo": "mb",
+  "descripcion": "Función que concatena las propiedades y valores de un activo",
+  "tablas_principales": [
+   "mb_propiedad_valor",
+   "mb_propiedades"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_RepClasifAreas",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte del clasificador de áreas de medios básicos con posición de máscara",
+  "tablas_principales": [
+   "gen_mascara",
+   "mb_apertura",
+   "mb_area"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ResumenArea",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte resumen de medios básicos por area",
+  "tablas_principales": [
+   "Gen_area",
+   "mb_activo",
+   "mb_concepto",
+   "mb_doc_trasladoArea",
+   "mb_documento",
+   "mb_mov_Amortizacion"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ResumenAreaGrupo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte resumen de medios básicos por areagrupo",
+  "tablas_principales": [
+   "Gen_area",
+   "mb_activo",
+   "mb_concepto",
+   "mb_doc_trasladoArea",
+   "mb_documento",
+   "mb_mov_Amortizacion"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ResumenConceptos",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte resumen de medios básicos por conceptos",
+  "tablas_principales": [
+   "mb_concepto",
+   "mb_documento",
+   "mb_mov_amortizacion",
+   "mb_mov_cambio",
+   "mb_mov_cambioGrupo",
+   "mb_mov_cambiovalor",
+   "mb_mov_entrada",
+   "mb_mov_inv"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ResumenGrupo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte resumen de medios básicos por grupo",
+  "tablas_principales": [
+   "gen_area",
+   "gen_periodo",
+   "gr",
+   "mb_activo",
+   "mb_concepto",
+   "mb_doc_trasladoarea",
+   "mb_documento",
+   "mb_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ResumenMGrupo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte resumen de medios básicos por mgrupo",
+  "tablas_principales": [
+   "gen_area",
+   "gen_periodo",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto",
+   "mb_doc_trasladoarea",
+   "mb_doc_trasladoccyarea"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ResumenMov",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Resumen de movimientos de activos fijos (general)",
+  "tablas_principales": [
+   "gen_area",
+   "gen_periodo",
+   "mb_activo",
+   "mb_documento",
+   "mb_mov_entrada",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ResumenValorAreas",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte resumen de medios básicos por valorareas",
+  "tablas_principales": [
+   "Ar",
+   "gen_area",
+   "gen_periodo",
+   "mb_concepto",
+   "mb_doc_trasladoarea",
+   "mb_documento",
+   "mb_mov_cambiovalor"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Resumengrupos",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte resumen de medios básicos por grupos",
+  "tablas_principales": [
+   "Gen_area",
+   "gen_Area",
+   "gen_area",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_RevConfirma_Amort",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Revierte la amortización de medios básicos",
+  "tablas_principales": [
+   "mb_activo",
+   "mb_mov_amortizacion",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Revconfirmacambios",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Revierte los cambios de medios básicos",
+  "tablas_principales": [
+   "mb_activo",
+   "mb_categoria",
+   "mb_cnmb",
+   "mb_estadoactivo",
+   "mb_metodoAmort",
+   "mb_mov_cambio"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Revierte_DepAnual_1Activo_Modulo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Revierte los cambios de medios básicos",
+  "tablas_principales": [
+   "mb_activo",
+   "mb_depreciacion_ejercicio",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarCNMB",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro cnmb de medios básicos",
+  "tablas_principales": [
+   "mb_cnmb"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarCiclos",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro ciclos de medios básicos",
+  "tablas_principales": [
+   "mb_ciclos"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarDocCompra",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el documento de compra de activos fijos",
+  "tablas_principales": [
+   "mb_doc_compra",
+   "mb_doc_cont",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarDocCont",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el documento contable de medios básicos",
+  "tablas_principales": [
+   "mb_doc_cont",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarDocTrasladoArea",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el documento de traslado de área",
+  "tablas_principales": [
+   "mb_doc_trasladoArea",
+   "mb_doc_trasladoarea",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarDocTrasladoCCosto",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el documento de traslado de centro de costo",
+  "tablas_principales": [
+   "mb_doc_trasladoCCosto",
+   "mb_doc_trasladoccosto",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarDocTrasladoCCyArea",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el documento de traslado de centro de costo y área",
+  "tablas_principales": [
+   "mb_doc_trasladoCCyArea",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarDocVenta",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el documento de venta de activos fijos",
+  "tablas_principales": [
+   "mb_doc_cont",
+   "mb_doc_venta",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarDocumento",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el documento de medios básicos (cabecera)",
+  "tablas_principales": [
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarPatron",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro patron de medios básicos",
+  "tablas_principales": [
+   "mb_PatronCont",
+   "mb_patronCont"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarTipoComprobante",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro tipocomprobante de medios básicos",
+  "tablas_principales": [
+   "mb_TipoComprobante"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarTipoProp",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro tipoprop de medios básicos",
+  "tablas_principales": [
+   "mb_propiedades"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SalvarValorProp",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro valorprop de medios básicos",
+  "tablas_principales": [
+   "mb_propiedad_valor"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Salvargrupo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro grupo de medios básicos",
+  "tablas_principales": [
+   "mb_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_SubElemAdd_Faltan",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Agrega los subelementos patrimoniales faltantes a la configuración",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "mb_Configuracion",
+   "mb_Ctas_Add",
+   "mb_SubElem_Add"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Traslados_Act",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de traslados de activos (origen/destino)",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "gen_area",
+   "mb_concepto",
+   "mb_doc_trasladoArea",
+   "mb_doc_trasladoCCosto",
+   "mb_doc_trasladoCCyArea",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_UnidadConEjerPerIgualContab",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Verifica si la unidad tiene el ejercicio/período igual al de contabilidad",
+  "tablas_principales": [
+   "con_periodo",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Upd_CtaGastoMLC",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Actualiza la cuenta de gasto MLC de los activos que no la tienen",
+  "tablas_principales": [
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ValorOblig",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de obligaciones de pago de activos (importes en MN y MLC)",
+  "tablas_principales": [
+   "fin_concepto",
+   "fin_documento",
+   "fin_obligacion",
+   "fin_obligmlc",
+   "fin_obligmn",
+   "fin_obligpenddocum",
+   "fin_obligpenddocummlc",
+   "fin_obligpenddocummn"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_Activo_contab",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte del valor contable de los activos por grupo (MN y MLC)",
+  "tablas_principales": [
+   "an",
+   "con_comprobante",
+   "con_comprobanteoperacion",
+   "con_cuenta",
+   "con_cuentadescrip",
+   "con_cuentanatur"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_Categoria",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por categoría entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "gen_area",
+   "mb_activo",
+   "mb_categoria"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_Estados",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por estados entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "gen_area",
+   "mb_EstadoActivo",
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_EstadosF",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por estados (formato alternativo) entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "gen_area",
+   "mb_EstadoActivo",
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_areas",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por área entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "Gen_area",
+   "gen_area",
+   "mb_activo",
+   "mb_concepto",
+   "mb_doc_trasladoArea",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_areasF",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por área (formato alternativo) entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "Gen_area",
+   "gen_area",
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_ccostos",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por centro de costo entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "Cos_Centro",
+   "gen_area",
+   "mb_activo",
+   "mb_concepto",
+   "mb_doc_trasladoccosto",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_ccostosf",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por centro de costo (formato alternativo) entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "Cos_Centro",
+   "gen_area",
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_ctainv",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por cuenta de inventario entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "Con_cuenta",
+   "con_cuenta",
+   "con_cuentadescrip",
+   "gen_area",
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_ctarep",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por cuenta de reposición entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "Con_cuenta",
+   "con_cuenta",
+   "con_cuentadescrip",
+   "gen_area",
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_ctarepF",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por cuenta de reposición (formato alternativo) entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "Con_cuenta",
+   "con_cuenta",
+   "con_cuentadescrip",
+   "gen_area",
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_grupos",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por grupo entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "gen_area",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento",
+   "mb_grupo",
+   "mb_mov_Amortizacion"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_Valor_repos_gruposF",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte de valor de reposición de activos por grupo (formato alternativo) entre fecha de puesta y de valoración",
+  "tablas_principales": [
+   "gen_area",
+   "mb_activo",
+   "mb_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_activos_Doc",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Listado de activos fijos: activos_doc",
+  "tablas_principales": [
+   "Mb_Mov_CGrupo",
+   "con_cuenta",
+   "cos_centro",
+   "gen_area",
+   "gen_entidad",
+   "gen_unidadcontable",
+   "mb_activo",
+   "mb_doc_Venta"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_activos_Totalarea",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Listado de activos fijos: activos_totalarea",
+  "tablas_principales": [
+   "gen_area",
+   "mb_actividad",
+   "mb_activo",
+   "mb_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_activos_clavearea",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Listado de activos fijos: activos_clavearea",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "gen_area",
+   "mb_actividad",
+   "mb_activo",
+   "mb_categoria",
+   "mb_cnmb",
+   "mb_concepto"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_activosenproceso",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Listado de activos fijos: activosenproceso",
+  "tablas_principales": [
+   "Mb_Mov_CGrupo",
+   "mb_documento",
+   "mb_mov_Amortizacion",
+   "mb_mov_CambioGrupo",
+   "mb_mov_cambio",
+   "mb_mov_cambioRepos",
+   "mb_mov_cambiovalor",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_activovisual",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Ficha visual del activo (grupo, área, estado, valor, tasas de reposición/reparación)",
+  "tablas_principales": [
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_areacambiarclave",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Cambia la clave de un área de medios básicos",
+  "tablas_principales": [
+   "gen_area"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_areareport",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Lista las áreas para reportes de medios básicos",
+  "tablas_principales": [
+   "gen_area"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_calc_Dep_Anual_Activos_Unidad",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Cálculo de depreciación/amortización: calc_dep_anual_activos_unidad",
+  "tablas_principales": [
+   "mb_activo",
+   "mb_depreciacion_ejercicio",
+   "mb_estadoActivo",
+   "mb_grupo",
+   "mb_metodoAmort"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_calcula_TotDepreciado_Eje_1Act_Doc",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Cálculo de depreciación/amortización: calcula_totdepreciado_eje_1act_doc",
+  "tablas_principales": [
+   "gen_periodo",
+   "mb_depreciacion_ejercicio",
+   "mb_documento",
+   "mb_mov_Amortizacion",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_calculo_Amort_Dec",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Cálculo de depreciación/amortización: calculo_amort_dec",
+  "tablas_principales": [
+   "gen_periodo",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento",
+   "mb_estadoActivo",
+   "mb_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_calculo_Amort_Nuevo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Cálculo de depreciación/amortización: calculo_amort_nuevo",
+  "tablas_principales": [
+   "gen_periodo",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_ciclos",
+   "mb_concepto",
+   "mb_depreciacion_ejercicio",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_cambios_activo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Historial de cambios de propiedades de un activo (valor anterior vs actual)",
+  "tablas_principales": [
+   "mb_concepto",
+   "mb_documento",
+   "mb_mov_cambio",
+   "mb_mov_cambiogrupo",
+   "mb_mov_cambiorepos",
+   "mb_mov_cambiovalor",
+   "mb_movcambioprop",
+   "mb_propiedades"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_cargainicialconfirmada",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene la carga inicial confirmada de la unidad",
+  "tablas_principales": [
+   "mb_concepto",
+   "mb_documento",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_centroshojas",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Lista los centros de costo hoja asociados a una subcuenta",
+  "tablas_principales": [
+   "cos_cuentasasociadas",
+   "tmphojas"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_cerrarPeriodo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Cierra el período de medios básicos",
+  "tablas_principales": [
+   "Mb_PeriodoProcesado",
+   "con_periodo",
+   "gen_periodo",
+   "mb_Periodo",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_chequeo_inv",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Chequea el inventario físico contra la ubicación real de los activos",
+  "tablas_principales": [
+   "mb_activo",
+   "mb_mov_inv"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_confirma_doc_inv",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Confirma los cambios de medios básicos",
+  "tablas_principales": [
+   "mb_documento",
+   "mb_mov_inv"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_confirmacambios",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Confirma los cambios de medios básicos",
+  "tablas_principales": [
+   "CrEstado",
+   "Crtasa",
+   "mb_EstadoActivo",
+   "mb_activo",
+   "mb_categoria",
+   "mb_cnmb",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_confirmar_reajuste",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Confirma los cambios de medios básicos",
+  "tablas_principales": [
+   "mb_EstadoActivo",
+   "mb_activo",
+   "mb_detalles_Reajuste",
+   "mb_grupo",
+   "mb_mov_cambio"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_del_numero_documento",
+  "tipo": "trigger",
+  "modulo": "mb",
+  "descripcion": "Trigger que renumera los documentos al eliminar uno (mantiene la secuencia)",
+  "tablas_principales": [
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_desgloseDepreciacion",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Desglose de la depreciación de un documento por subelemento",
+  "tablas_principales": [
+   "DepMC",
+   "con_cuenta",
+   "cos_centro",
+   "cos_subelementogasto",
+   "mb_Configuracion",
+   "mb_documento",
+   "mb_mov_Amortizacion"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_docReadOnly",
+  "tipo": "function",
+  "modulo": "mb",
+  "descripcion": "Función que indica si un documento es de solo lectura",
+  "tablas_principales": [
+   "mb_readOnly"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_doc_Concep",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene el concepto de un documento por su clase",
+  "tablas_principales": [
+   "mb_concepto",
+   "mb_tiposMov"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_generar_doc_inv",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Genera el documento de inventario físico de activos del período",
+  "tablas_principales": [
+   "dbo.gen_periodo",
+   "dbo.mb_documento",
+   "gen_periodo",
+   "mb_actividad",
+   "mb_activo",
+   "mb_concepto",
+   "mb_confcta",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_get_CC",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene cc asociado (selector para la UI)",
+  "tablas_principales": [
+   "cos_centro"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_get_area",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene area asociado (selector para la UI)",
+  "tablas_principales": [
+   "gen_aperturasubarea",
+   "gen_area"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_grupoUnid",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Lista los grupos de unidades contables (gen_grupounidad)",
+  "tablas_principales": [
+   "dbo].[gen_grupounidad"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_impcmpamort",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Impacta (contabiliza) el comprobante de amortización de medios básicos",
+  "tablas_principales": [
+   "Mb_grupo",
+   "con_cuenta",
+   "cos_centro",
+   "cos_subelementogasto",
+   "gen_area",
+   "mb_confcta",
+   "mb_configuracion"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_impcmpamortAdd",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Impacta (contabiliza) el comprobante de amortización de medios básicos",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "cos_subelementogasto",
+   "gen_area",
+   "mb_Centros_Add",
+   "mb_Ctas_Add",
+   "mb_SubElem_Add"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_ins_numero_documento",
+  "tipo": "trigger",
+  "modulo": "mb",
+  "descripcion": "Trigger que asigna el número consecutivo al insertar un documento",
+  "tablas_principales": [
+   "co",
+   "gen_periodo",
+   "mb_confcta",
+   "mb_documento",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_insert_doc_add",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Inserta registros de medios básicos: _doc_add",
+  "tablas_principales": [
+   "mb_doc_Venta",
+   "mb_doc_grupo",
+   "mb_doc_trasladoArea",
+   "mb_doc_trasladoCCosto",
+   "mb_doc_trasladoCCyArea"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_inventarios_activo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Lista los documentos de inventario de activos",
+  "tablas_principales": [
+   "con_criterio",
+   "mb_concepto",
+   "mb_documento",
+   "mb_mov_inv"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_mov_inventario",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Movimientos/inventario de activos fijos: mov_inventario",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "gen_area",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_documento",
+   "mb_grupo",
+   "mb_mov_inv"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_movimientos_activo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Movimientos/inventario de activos fijos: movimientos_activo",
+  "tablas_principales": [
+   "mb_concepto",
+   "mb_documento",
+   "mb_mov_entrada",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_movimientos_activo1",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Movimientos/inventario de activos fijos: movimientos_activo1",
+  "tablas_principales": [
+   "con_criterio",
+   "mb_concepto",
+   "mb_documento",
+   "mb_mov_entrada",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_movimientos_activo2",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Movimientos/inventario de activos fijos: movimientos_activo2",
+  "tablas_principales": [
+   "con_criterio",
+   "mb_concepto",
+   "mb_documento",
+   "mb_mov_entrada",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_nuevo_nroDoc_Modif",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Calcula el nuevo número de documento al modificar (consecutivo por ejercicio/período)",
+  "tablas_principales": [
+   "dbo.gen_periodo",
+   "dbo.mb_documento",
+   "mb_confcta",
+   "mb_documento",
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_obtdocumento",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene el documento vigente del proceso de medios básicos",
+  "tablas_principales": [
+   "con_comprobanteoperacion",
+   "gen_unidadcontable",
+   "gen_usuario",
+   "mb_concepto",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_obtdocumentos_per",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Obtiene el documentos_per vigente del proceso de medios básicos",
+  "tablas_principales": [
+   "con_comprobanteoperacion",
+   "gen_unidadcontable",
+   "gen_usuario",
+   "mb_concepto",
+   "mb_docpendiente",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_procfecha",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Devuelve la fecha del proceso de medios básicos de la unidad",
+  "tablas_principales": [
+   "mb_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_registrodepre",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Registro detallado de depreciación de un documento",
+  "tablas_principales": [
+   "Activos",
+   "DepMes",
+   "bajas",
+   "con_cuenta",
+   "cos_centro",
+   "mb_activo",
+   "mb_documento",
+   "mb_mov_amortizacion"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_registrodepresum",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Registro resumido de depreciación de un documento",
+  "tablas_principales": [
+   "Activos",
+   "DepMes",
+   "bajas",
+   "con_cuenta",
+   "cos_centro",
+   "mb_activo",
+   "mb_documento",
+   "mb_mov_amortizacion"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_resumenMovAFT",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Resumen de movimientos de activos fijos (aft)",
+  "tablas_principales": [
+   "Mb_Mov_CGrupo",
+   "cos_centro",
+   "gen_area",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento",
+   "mb_mov_Amortizacion",
+   "mb_mov_CambioGrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_resumenMovCta",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Resumen de movimientos de activos fijos (cta)",
+  "tablas_principales": [
+   "con_cuenta",
+   "con_cuentanat",
+   "gen_Area",
+   "gen_area",
+   "mb_concepto",
+   "mb_doc_trasladoArea",
+   "mb_doc_trasladoCCyArea"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_resumenMovDoc",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Resumen de movimientos de activos fijos (doc)",
+  "tablas_principales": [
+   "Mb_Mov_CGrupo",
+   "gen_area",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento",
+   "mb_mov_Amortizacion",
+   "mb_mov_CambioGrupo",
+   "mb_mov_CambioValor"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_resumen_docs",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Reporte resumen de medios básicos por _docs",
+  "tablas_principales": [
+   "con_criterio",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento",
+   "mb_mov_entrada",
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarActivo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro activo de medios básicos",
+  "tablas_principales": [
+   "mb_activo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarDetalleReajuste",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro detallereajuste de medios básicos",
+  "tablas_principales": [
+   "mb_Detalles_Reajuste"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarDocCambioGrupo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el documento de medios básicos: CambioGrupo",
+  "tablas_principales": [
+   "mb_doc_cont",
+   "mb_documento",
+   "mb_mov_cambiogrupo"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarMovCambio",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el movimiento de cambio de un activo fijo",
+  "tablas_principales": [
+   "mb_mov_cambio"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarMovCambioProp",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el movimiento de cambio de propiedades de un activo fijo",
+  "tablas_principales": [
+   "mb_movcambioProp"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarMovCambioRepos",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el movimiento de cambio por reposición de un activo fijo",
+  "tablas_principales": [
+   "mb_mov_cambiorepos"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarMovCambioValor",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el movimiento de cambio de valor de un activo fijo",
+  "tablas_principales": [
+   "mb_mov_cambiovalor"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarMovEntrada",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el movimiento de entrada de un activo fijo",
+  "tablas_principales": [
+   "mb_mov_entrada"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarMovSalida",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el movimiento de salida/baja de un activo fijo",
+  "tablas_principales": [
+   "mb_mov_salida"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarMovVenta",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el movimiento de venta de un activo fijo",
+  "tablas_principales": [
+   "mb_mov_salida",
+   "mb_mov_venta"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarapertura",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro apertura de medios básicos",
+  "tablas_principales": [
+   "mb_apertura",
+   "mb_aperturasub"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvarclasificador",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro clasificador de medios básicos",
+  "tablas_principales": [
+   "mb_clasificador"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_salvardetallePatron",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Guarda el clasificador/registro detallepatron de medios básicos",
+  "tablas_principales": [
+   "mb_PatronDetalles"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_submayor_activo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Submayor de activos fijos (submayor_activo)",
+  "tablas_principales": [
+   "mb_Concepto",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento",
+   "mb_mov_amortizacion",
+   "mb_mov_cambio",
+   "mb_mov_cambioRepos"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_submayor_completo",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Submayor de activos fijos (submayor_completo)",
+  "tablas_principales": [
+   "activos",
+   "con_cuenta",
+   "cos_centro",
+   "gen_area",
+   "mb_Concepto",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_todaslashojas",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Expande recursivamente los centros de costo hoja bajo un centro padre",
+  "tablas_principales": [
+   "cos_aperturasub",
+   "cos_centro",
+   "tmpcentro"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_todosCentrosHojas",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Lista todos los centros de costo hoja de la unidad",
+  "tablas_principales": [
+   "cos_apertura",
+   "cos_aperturasub",
+   "cos_centro"
+  ]
+ },
+ {
+  "nombre": "dbo.mb_usuarioSimplificado",
+  "tipo": "procedure",
+  "modulo": "mb",
+  "descripcion": "Lista los usuarios del rol 'mb_simplificado' (acceso simplificado a medios básicos)",
+  "tablas_principales": [
+   "gen_nivelacceso",
+   "gen_subsistema",
+   "gen_usuario",
+   "gen_usuariopermiso"
+  ]
+ },
+ {
+  "nombre": "dbo.mod0_inv_documento",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Modifica el documento de inventario (rutina de mantenimiento)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.mod0_inv_documentoalm",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Modifica el documento de inventario de almacén (rutina de mantenimiento)",
+  "tablas_principales": [
+   "inv_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mod0_inv_documentocust",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Modifica el documento de inventario en custodia (rutina de mantenimiento)",
+  "tablas_principales": [
+   "inv_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.mod0_inv_existencia",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Modifica existencias de inventario (rutina de mantenimiento)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.mod0_inv_existenciaalm",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Modifica existencias de almacén (rutina de mantenimiento)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.mod0_inv_existenciaconsig",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Modifica existencias en consignación (rutina de mantenimiento)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.mod0_inv_existenciacust",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Modifica existencias en custodia (rutina de mantenimiento)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.mod1_inv_documento",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Modifica el documento de inventario, variante 1 (rutina de mantenimiento)",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "gen_periodo",
+   "inv_configempresa",
+   "inv_configgeneral",
+   "inv_documento",
+   "inv_documentoalm",
+   "inv_documentocust"
+  ]
+ },
+ {
+  "nombre": "dbo.mod2_inv_documento",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Modifica el documento de inventario, variante 2 (rutina de mantenimiento)",
+  "tablas_principales": [
+   "inv_documento",
+   "inv_documentoalm",
+   "inv_documentocust"
+  ]
+ },
+ {
+  "nombre": "dbo.mod_fac_factura",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Modifica la factura (rutina de mantenimiento)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.numero_fac_factura",
+  "tipo": "trigger",
+  "modulo": "misc",
+  "descripcion": "Trigger que asigna el número consecutivo a la factura al insertarla",
+  "tablas_principales": [
+   "fac_factura"
+  ]
+ },
+ {
+  "nombre": "dbo.opt_ActualizarOptimizacion",
+  "tipo": "procedure",
+  "modulo": "opt",
+  "descripcion": "Actualiza las tablas de optimización con los comprobantes asentados (agregados precalculados para reportes)",
+  "tablas_principales": [
+   "con_comprobante",
+   "con_comprobanteoperacion",
+   "con_cuenta",
+   "con_pase",
+   "con_registroanexo",
+   "cos_centro",
+   "cos_elementogasto",
+   "cos_partida"
+  ]
+ },
+ {
+  "nombre": "dbo.opt_ActualizarOptimizacionMO",
+  "tipo": "procedure",
+  "modulo": "opt",
+  "descripcion": "Actualiza las tablas de optimización con los comprobantes asentados (agregados precalculados para reportes)",
+  "tablas_principales": [
+   "con_comprobante",
+   "con_comprobanteoperacion",
+   "con_cuenta",
+   "con_pase",
+   "con_registroanexo",
+   "cos_centro",
+   "cos_elementogasto",
+   "cos_partida"
+  ]
+ },
+ {
+  "nombre": "dbo.opt_CargaInicial",
+  "tipo": "procedure",
+  "modulo": "opt",
+  "descripcion": "Carga inicial de las tablas de optimización (agregados de comprobantes por cuenta/centro/período)",
+  "tablas_principales": [
+   "con_comprobante",
+   "con_comprobanteMO",
+   "con_comprobanteoperacion",
+   "con_cuenta",
+   "con_pase",
+   "con_registroanexo",
+   "cos_centro",
+   "cos_elementogasto"
+  ]
+ },
+ {
+  "nombre": "dbo.opt_crearJob",
+  "tipo": "procedure",
+  "modulo": "opt",
+  "descripcion": "Crea el job de SQL Server Agent que refresca las tablas de optimización",
+  "tablas_principales": [
+   "msdb.dbo.syscategories",
+   "msdb.dbo.sysjobs",
+   "msdb.dbo.sysjobservers"
+  ]
+ },
+ {
+  "nombre": "dbo.opt_crearJobMO",
+  "tipo": "procedure",
+  "modulo": "opt",
+  "descripcion": "Crea el job de SQL Server Agent que refresca las tablas de optimización",
+  "tablas_principales": [
+   "msdb.dbo.syscategories",
+   "msdb.dbo.sysjobs",
+   "msdb.dbo.sysjobservers"
+  ]
+ },
+ {
+  "nombre": "dbo.prc_selcatalogo",
+  "tipo": "procedure",
+  "modulo": "prc",
+  "descripcion": "Selecciona el catálogo de productos/servicios con precio",
+  "tablas_principales": [
+   "Catalogo",
+   "Fac_CodProduccion",
+   "Fac_CodServicios",
+   "gen_clasificadorprod",
+   "gen_producto"
+  ]
+ },
+ {
+  "nombre": "dbo.prc_selconfclientes",
+  "tipo": "procedure",
+  "modulo": "prc",
+  "descripcion": "Selecciona la configuración de precios por cliente",
+  "tablas_principales": [
+   "Fac_CodCtaBanco",
+   "Fac_CodOperacion",
+   "Fac_Comercial",
+   "Fac_ConceptoVenta",
+   "Fac_FormaPago",
+   "fac_talonregistro",
+   "gen_entidad",
+   "gen_moneda"
+  ]
+ },
+ {
+  "nombre": "dbo.prc_selconfxalmacen",
+  "tipo": "procedure",
+  "modulo": "prc",
+  "descripcion": "Selecciona la configuración de precios por almacén",
+  "tablas_principales": [
+   "fac_ctocontrap",
+   "gen_almacen",
+   "inv_categoria",
+   "inv_subcategoria",
+   "prc_ConfCliente",
+   "prc_ConfClientexAlmacen"
+  ]
+ },
+ {
+  "nombre": "dbo.prc_selconfxservicio",
+  "tipo": "procedure",
+  "modulo": "prc",
+  "descripcion": "Selecciona la configuración de precios por servicio",
+  "tablas_principales": [
+   "Fac_CodServicios",
+   "fac_ctocontrap",
+   "prc_ConfCliente",
+   "prc_ConfClientexservicio"
+  ]
+ },
+ {
+  "nombre": "dbo.prc_sellistaprecio",
+  "tipo": "procedure",
+  "modulo": "prc",
+  "descripcion": "Selecciona las listas de precios definidas",
+  "tablas_principales": [
+   "prc_listaprecios"
+  ]
+ },
+ {
+  "nombre": "dbo.prc_selprecios",
+  "tipo": "procedure",
+  "modulo": "prc",
+  "descripcion": "Selecciona los precios de un producto o servicio en las listas de precios",
+  "tablas_principales": [
+   "gen_medida",
+   "prc_listaPrecioProducto",
+   "prc_listaPrecioServicio",
+   "prc_listaPrecios"
+  ]
+ },
+ {
+  "nombre": "dbo.precioMaterialEj",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Función que devuelve el precio del material en el ejercicio",
+  "tablas_principales": [
+   "gen_ejercicio",
+   "pln_ConfMaterial"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_AgregarSheetRow",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Agrega una fila calculada a la hoja del reporte (agregación por columna de talón)",
+  "tablas_principales": [
+   "gen_unidadagrupada",
+   "rep_columnatalon",
+   "rep_plnceldaperiodo",
+   "rep_plnceldatalon",
+   "rep_plnfilataloncalculado",
+   "rep_plntaloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_CodigoTrabajadorNumIdent",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Dato auxiliar de nómina para reportes: CodigoTrabajadorNumIdent",
+  "tablas_principales": [
+   "gen_trabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_ComprasGrupoAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de compras (grupoacumuladoperiodo)",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_ComprasGrupoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de compras (grupoperiodo)",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto",
+   "mb_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_ConfProdPrcProdMLC",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de conformidad de producción/venta (ConfProdPrcProdMLC)",
+  "tablas_principales": [
+   "pln_CodProduccion",
+   "pln_ConfProduccion"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_ConfProdPrcProdMN",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de conformidad de producción/venta (ConfProdPrcProdMN)",
+  "tablas_principales": [
+   "pln_CodProduccion",
+   "pln_ConfProduccion"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_ConfProdPrcVtaMLC",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de conformidad de producción/venta (ConfProdPrcVtaMLC)",
+  "tablas_principales": [
+   "pln_CodProduccion",
+   "pln_ConfProduccion"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_ConfProdPrcVtaMN",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de conformidad de producción/venta (ConfProdPrcVtaMN)",
+  "tablas_principales": [
+   "pln_CodProduccion",
+   "pln_ConfProduccion"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_FinanciamientoTasaPlan",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de financiamiento (otasaplan)",
+  "tablas_principales": [
+   "con_MonedaEjercicioUnidad",
+   "dbo.gen_grupounidad",
+   "fin_asiento",
+   "fin_asientofinanciamiento",
+   "fin_criterio",
+   "fin_operacion",
+   "gen_ejercicio",
+   "gen_moneda"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_FinanciamientoTasaRealMC",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de financiamiento (otasarealmc)",
+  "tablas_principales": [
+   "con_MonedaEjercicioUnidad",
+   "dbo.gen_grupounidad",
+   "fin_asiento",
+   "fin_asientofinanciamiento",
+   "fin_criterio",
+   "fin_operacion",
+   "gen_ejercicio",
+   "gen_moneda"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_GetFilasTalon",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_filatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_GruposComprasEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de compras agrupadas (ejercicio)",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "mb_Configuracion",
+   "mb_activo",
+   "mb_concepto"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_MediaCuentaEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Calcula la media (promedio) del saldo de una cuenta en el ejercicio",
+  "tablas_principales": [
+   "con_periodo",
+   "con_periodoProcesado",
+   "con_periodoprocesado",
+   "gen_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_NumIdentTrabajadorCodigo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Dato auxiliar de nómina para reportes: NumIdentTrabajadorCodigo",
+  "tablas_principales": [
+   "gen_trabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OcupacionTrabajador",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Dato auxiliar de nómina para reportes: OcupacionTrabajador",
+  "tablas_principales": [
+   "gen_trabajador",
+   "nom_puestos_trb",
+   "nom_trabajadores"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentaCentroSubelementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentacentrosubelementoperiodo) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK",
+   "opt_centro_sub_periodoOKMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentaCentroSubelementoejercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentacentrosubelementoejercicio) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentaEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentaejercicio) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_cuenta_periodo",
+   "opt_cuenta_periodoMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentaElementoejercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentaelementoejercicio) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentaHastaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentahastaperiodo) para reportes",
+  "tablas_principales": [
+   "gen_ejercicio"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentaPartidaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentapartidaperiodo) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK",
+   "opt_centro_sub_periodoOKMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentaPartidaejercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentapartidaejercicio) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentaSubelementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentasubelementoperiodo) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK",
+   "opt_centro_sub_periodoOKMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentaSubelementoejercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentasubelementoejercicio) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentacentroEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentacentroejercicio) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK",
+   "opt_centro_sub_periodoOKMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentacentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentacentroperiodo) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK",
+   "opt_centro_sub_periodoOKMO",
+   "opt_cuenta_centro_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionCuentaelementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (cuentaelementoperiodo) para reportes",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK",
+   "opt_centro_sub_periodoOKMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionPartidaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (partidaperiodo) para reportes",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_Partida_periodo",
+   "opt_Partida_periodoMO",
+   "opt_centro_sub_periodoOK"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionPartidaejercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (partidaejercicio) para reportes",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_Partida_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionSubelementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (subelementoperiodo) para reportes",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_Subelemento_periodo",
+   "opt_centro_sub_periodoOK",
+   "opt_cuenta_periodoOK"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionSubelementoejercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (subelementoejercicio) para reportes",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacioncentroEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (centroejercicio) para reportes",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_periodo",
+   "opt_centro_periodoMO",
+   "opt_centro_sub_periodoOK"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacioncentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (centroperiodo) para reportes",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_periodo",
+   "opt_centro_periodoMO",
+   "opt_centro_sub_periodoOK",
+   "opt_centro_sub_periodoOKMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OperacionelementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (elementoperiodo) para reportes",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK",
+   "opt_centro_sub_periodoOKMO",
+   "opt_cuenta_periodoOK"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_Operacionelementoejercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Motor de cálculo de operaciones contables acumuladas (elementoejercicio) para reportes",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOKMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprCeldaCalculada",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_celdaCalculada",
+   "rep_celdatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprCeldaFila",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_celdatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprColTalon",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_columnatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprExpresion",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_expresion"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprFilaEncabezado",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_enc_talon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprFilaPlnTalonCalculado",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_plnfilataloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprFilaTalon",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_filatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprFilaTalonCalculado",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_filataloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprFilaValidacion",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_fila_validacion"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprPlnCeldaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_plnceldaperiodo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprPlnCeldaTalon",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_plnceldatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprTalon",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_Talon",
+   "rep_grupo",
+   "rep_talon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprTalonCalculado",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_taloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprTalonPlnCalculado",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_plntaloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprValidacion",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_validacion"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_OprValidacionCalculada",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Opera la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_filavalidacioncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCentroAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por centro (acumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCentroEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por centro (ejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por centro (periodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCentroRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por centro (rangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCentroSubElementoAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por centro (subelementoacumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCentroSubElementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por centro (subelementoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCentroSubElementoRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por centro (subelementorangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCentroSubelementoEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por centro (subelementoejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (acumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCuentas",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaCentroEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (centroejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaCentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (centroperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaCentroRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (centrorangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaCentroSubElementoAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (centrosubelementoacumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaCentroSubElementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (centrosubelementoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaCentroSubElementoRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (centrosubelementorangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaCentroSubelementoEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (centrosubelementoejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (ejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCuentas",
+   "pln_Planes",
+   "pln_VistaUnidadPresupuesto"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaElementoEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (elementoejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaElementosPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (elementosperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (periodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCuentas",
+   "pln_Planes",
+   "pln_VistaUnidadPresupuesto"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (rangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCuentas",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaSubElementoRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (subelementorangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaSubElementosAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (subelementosacumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaSubElementosPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (subelementosperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanCuentaSubelementoEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por cuenta (subelementoejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanElementoAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por elemento (acumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanElementoCentroAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por elemento (centroacumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanElementoCentroEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por elemento (centroejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanElementoCentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por elemento (centroperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanElementoCentroRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por elemento (centrorangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanElementoEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por elemento (ejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanElementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por elemento (periodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanElementoRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por elemento (rangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (acumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorDescripcion",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (descripcion) del módulo de planificación",
+  "tablas_principales": [
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (ejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorEstBase",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (estbase) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_ModoIndicador",
+   "pln_VistaUnidadPresupuesto"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (periodo) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (rangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorRealAA",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (realaa) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_ModoIndicador",
+   "pln_VistaUnidadPresupuesto"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorUM",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (um) del módulo de planificación",
+  "tablas_principales": [
+   "gen_medida",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorcentroEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (centroejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorCentro"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorcentroEstBase",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (centroestbase) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_IndicadorValor",
+   "pln_IndicadorValorCentro"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIndicadorcentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por indicador (centroperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorCentro"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIngresoGastoEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por ingresogasto (ejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "con_cuentasganper"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanIngresoGastoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por ingresogasto (periodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuenta",
+   "con_cuentasganper"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanNormaUnitaria_Epigrafe",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por normaunitaria (_epigrafe) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "gen_unidadcontable",
+   "pln_AsocGrupoNorma",
+   "pln_AsocGrupoNormaEpig",
+   "pln_ParametrosNorma",
+   "pln_ParametrosNormaValor",
+   "pln_normas",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanNormaUnitaria_Inciso",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por normaunitaria (_inciso) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "gen_unidadcontable",
+   "pln_AsocGrupoNorma",
+   "pln_ParametrosNorma",
+   "pln_ParametrosNormaValor",
+   "pln_normas",
+   "pln_version"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanPartidaAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por partida (acumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanPartidaCentroAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por partida (centroacumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanPartidaCentroEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por partida (centroejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanPartidaCentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por partida (centroperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanPartidaCentroRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por partida (centrorangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanPartidaEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por partida (ejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanPartidaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por partida (periodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanPartidaRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por partida (rangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanServicioDescripcion",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por servicio (descripcion) del módulo de planificación",
+  "tablas_principales": [
+   "fac_codservicios",
+   "pln_confservicios"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanServicioNivelActividadEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por servicio (nivelactividadejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "fac_codservicios",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanServicioNivelActividadPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por servicio (nivelactividadperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "fac_codservicios",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_PlanIndicador",
+   "pln_PlanIndicadorPeriodo",
+   "pln_Planes"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanServicioTarifa",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por servicio (tarifa) del módulo de planificación",
+  "tablas_principales": [
+   "fac_codservicios",
+   "pln_confservicios"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanSubElementoAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por subelemento (acumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanSubElementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por subelemento (periodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanSubElementoRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por subelemento (rangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanSubelementoEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por subelemento (ejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_MyCentros",
+   "pln_MyCuentas",
+   "pln_MySubElementos"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlanVentasEntidadEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por ventasentidad (ejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_entidad",
+   "gen_entidadgrupo",
+   "gen_grupoentidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_balance"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlancentroNivelActividadEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por centro (nivelactividadejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "dbo.pln_AsocGrupoNorma",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_PlancentroNivelActividadPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de plan por centro (nivelactividadperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_centro",
+   "dbo.pln_AsocGrupoNorma",
+   "pln_indicador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_RealIndicadorAcumuladoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de real ejecutado de indicadores (indicadoracumuladoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_RealIndicadorEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de real ejecutado de indicadores (indicadorejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_VistaUnidadPresupuesto"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_RealIndicadorPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de real ejecutado de indicadores (indicadorperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador",
+   "pln_RealIndicadorPeriodo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_RealIndicadorRangoPeriodos",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de real ejecutado de indicadores (indicadorrangoperiodos) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "pln_Indicador",
+   "pln_ModoIndicador",
+   "pln_RealIndicador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaCentroEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentacentroejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaCentroSubelementoEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentacentrosubelementoejercicio) del módulo de planificación",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaCentroSubelementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentacentrosubelementoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentaejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_cuenta_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaElementoEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentaelementoejercicio) del módulo de planificación",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaPartidaEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentapartidaejercicio) del módulo de planificación",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaPartidaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentapartidaperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentaperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_cuenta_periodo",
+   "opt_cuenta_periodoMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaSubelementoEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentasubelementoejercicio) del módulo de planificación",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaSubelementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentasubelementoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoCuentaelementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentaelementoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoPartidaEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (partidaejercicio) del módulo de planificación",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.rep_SaldoPartidaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (partidaperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_Partida_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoSubelementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (subelementoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoSubelementoejercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (subelementoejercicio) del módulo de planificación",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.rep_SaldocentroEjercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (centroejercicio) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_periodo",
+   "opt_centro_periodoMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldocentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (centroperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_periodo",
+   "opt_centro_periodoMO",
+   "opt_centro_sub_periodoOK"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldocuentacentroPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (cuentacentroperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "dbo.gen_grupounidad",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK",
+   "opt_centro_sub_periodoOKMO"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SaldoelementoPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (elementoperiodo) del módulo de planificación",
+  "tablas_principales": [
+   "cos_subelementogasto",
+   "dbo.gen_grupounidad",
+   "gen_ejercicio",
+   "gen_periodo",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_centro_sub_periodoOK"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_Saldoelementoejercicio",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de saldos contables (elementoejercicio) del módulo de planificación",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.rep_SelCeldaCalculada",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_celdacalculada"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelCeldaCol",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_celdatalon",
+   "rep_columnatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelCeldaFila",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_celdatalon",
+   "rep_columnatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelColTalon",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_columnatalon",
+   "rep_tipocolumna"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelExpresion",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_expresion"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelFilaTalon",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_FilaTalon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelFilaTalonCalculado",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_filataloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelFilaValidacion",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_fila_validacion"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelPlnCeldaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_plnceldaperiodo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelPlnCeldaTalon",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_plnceldatalon"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelPlnFilaTalonCalculado",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_plnfilataloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelTalon",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_Talon",
+   "rep_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelTalonCalculado",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_taloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelTalonPlnCalculado",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de talones del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_plntaloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelValidacion",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_validacion"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_SelValidacionCalculada",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Consulta la definición de filas/columnas del generador de reportes (report builder)",
+  "tablas_principales": [
+   "rep_filavalidacioncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_Tasa_salarial",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Dato auxiliar de nómina para reportes: Tasa_salarial",
+  "tablas_principales": [
+   "gen_trabajador",
+   "nom_puestos_trb",
+   "nom_trabajadores"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_Vac_Acumuladas_Importe",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de vacaciones (acumuladas_importe) para nómina",
+  "tablas_principales": [
+   "dbo.gen_trabajador",
+   "dbo.nom_documento",
+   "dbo.nom_documento_detalle_pago",
+   "dbo.nom_documento_detalle_subvacaciones",
+   "dbo.nom_trabajadores"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_Vac_Acumuladas_Tiempo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Reporte de vacaciones (acumuladas_tiempo) para nómina",
+  "tablas_principales": [
+   "dbo.gen_trabajador",
+   "dbo.nom_documento",
+   "dbo.nom_documento_detalle_pago",
+   "dbo.nom_documento_detalle_subvacaciones",
+   "dbo.nom_trabajadores"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_get_encabezado",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Arma el encabezado del reporte (unidad, organismo, NAE/DPA/REEUP formateados)",
+  "tablas_principales": [
+   "gen_clasificadordpa",
+   "gen_clasificadornae",
+   "gen_clasificadorreup",
+   "gen_dpa",
+   "gen_empresa",
+   "gen_formato",
+   "gen_nae",
+   "gen_reup"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_getfooterlist",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Arma la lista de pie de página del reporte",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.rep_gettokencount",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Cuenta los tokens de una cadena separada (utilidad de parseo del motor de reportes)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.rep_nombretrabajador",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Dato auxiliar de nómina para reportes: nombretrabajador",
+  "tablas_principales": [
+   "gen_trabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_operacionCuentaPeriodo",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Calcula la operación acumulada de una cuenta en el período (motor de reportes)",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "dbo.gen_grupounidad",
+   "gen_unidadagrupada",
+   "gen_unidadcontable",
+   "opt_cuenta_periodo",
+   "opt_cuenta_periodoMO",
+   "opt_cuenta_periodoOK"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_plnadddynamicCols",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Agrega columnas dinámicas al talón de plan calculado",
+  "tablas_principales": [
+   "plncols",
+   "rep_plnceldatalon",
+   "rep_plnfilataloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_printtalonpln",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Prepara la tabla temporal para imprimir el talón de plan",
+  "tablas_principales": [
+   "gen_periodo",
+   "infoceldapln",
+   "rep_plnceldaperiodo",
+   "rep_plnceldatalon",
+   "rep_plnfilataloncalculado",
+   "rep_plntaloncalculado"
+  ]
+ },
+ {
+  "nombre": "dbo.rep_salario_basico",
+  "tipo": "procedure",
+  "modulo": "rep",
+  "descripcion": "Dato auxiliar de nómina para reportes: salario_basico",
+  "tablas_principales": [
+   "gen_trabajador",
+   "nom_puestos_trb",
+   "nom_trabajadores"
+  ]
+ },
+ {
+  "nombre": "dbo.split_columnas",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Función que divide una cadena en columnas (split) para reportes",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.strIncluyeChar",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Función que indica si una cadena incluye determinado carácter",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.strLastIndex",
+  "tipo": "function",
+  "modulo": "misc",
+  "descripcion": "Función que devuelve la última posición de un carácter en una cadena",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.subroleTieneAcceso",
+  "tipo": "procedure",
+  "modulo": "misc",
+  "descripcion": "Verifica el acceso de un usuario a un rol (devuelve sus unidades); la carga de roles está comentada",
+  "tablas_principales": [
+   "gen_nivelacceso",
+   "gen_usuariopermiso"
+  ]
+ },
+ {
+  "nombre": "dbo.sys_isregeister",
+  "tipo": "procedure",
+  "modulo": "sys",
+  "descripcion": "Verifica si el subsistema está registrado/licenciado (sys_register)",
+  "tablas_principales": [
+   "sysSecurity",
+   "sys_register"
+  ]
+ },
+ {
+  "nombre": "dbo.sys_oprregeister",
+  "tipo": "procedure",
+  "modulo": "sys",
+  "descripcion": "Registra o actualiza la licencia del subsistema (clave en sys_register)",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.sys_oprregisterhist",
+  "tipo": "procedure",
+  "modulo": "sys",
+  "descripcion": "Registra el historial de licenciamiento del sistema",
+  "tablas_principales": [
+   "sys_historyreg"
+  ]
+ },
+ {
+  "nombre": "dbo.sys_versatsystem",
+  "tipo": "procedure",
+  "modulo": "sys",
+  "descripcion": "Desactiva las trazas SQL Server activas del sistema",
+  "tablas_principales": [
+   "sys.traces"
+  ]
+ },
+ {
+  "nombre": "dbo.wdu_syssecurity_Update",
+  "tipo": "trigger",
+  "modulo": "wdu",
+  "descripcion": "Trigger que impide modificar las trazas de seguridad del sistema",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.wdu_syssecurity_delete",
+  "tipo": "trigger",
+  "modulo": "wdu",
+  "descripcion": "Trigger que impide eliminar las trazas de seguridad del sistema",
+  "tablas_principales": []
+ }
+]

@@ -1,0 +1,4101 @@
+[
+ {
+  "nombre": "dbo.fin_Anticipos",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de anticipos entregados a trabajadores/áreas por cuenta, moneda, estado (pendiente/liquidado/reembolsado/cancelado) y rango de fechas.",
+  "tablas_principales": [
+   "fin_configgeneral",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_estado_egresocaja_documento",
+   "fin_monedatasadoc",
+   "fin_docanticipo",
+   "con_cuenta",
+   "fin_dcanticipo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_AperturaBanco",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve la apertura bancaria del depósito: último saldo de estado de cuenta (o saldo de apertura), nro. de cuenta, sucursal y moneda.",
+  "tablas_principales": [
+   "fin_estadocta",
+   "fin_deposito",
+   "fin_depositobanco",
+   "gen_sucursalbanco",
+   "gen_moneda"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_Concepto_Contrapartida_CuentaEjercicioHastafecha",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Consulta analítica de contrapartidas por concepto y cuenta con saldo (hasta una fecha o por rango de fechas), para varias unidades.",
+  "tablas_principales": [
+   "gen_ejercicio"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_Concepto_Contrapartida_Cuentarangofecha",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Consulta analítica de contrapartidas por concepto y cuenta con saldo (hasta una fecha o por rango de fechas), para varias unidades.",
+  "tablas_principales": [
+   "gen_moneda",
+   "gen_unidadcontable",
+   "gen_unidadagrupada",
+   "gen_grupounidad",
+   "con_cuenta",
+   "con_aperturasubordinada",
+   "fin_asiento",
+   "fin_criterio"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_Concepto_Documento_CuentaEjercicioHastafecha",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Consulta analítica de documentos por concepto y cuenta con saldo (hasta una fecha o por rango de fechas), para varias unidades.",
+  "tablas_principales": [
+   "gen_ejercicio"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_Concepto_Documento_Cuentarangofecha",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Consulta analítica de documentos por concepto y cuenta con saldo (hasta una fecha o por rango de fechas), para varias unidades.",
+  "tablas_principales": [
+   "gen_moneda",
+   "gen_unidadcontable",
+   "gen_unidadagrupada",
+   "gen_grupounidad",
+   "fin_concepto",
+   "fin_configconceptoobligacion",
+   "con_cuenta",
+   "con_aperturasubordinada"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_CuentaBancaria",
+  "tipo": "view",
+  "modulo": "fin",
+  "descripcion": "Vista de cuentas bancarias: depósito, nro. de cuenta, nombre, moneda, unidad contable, sucursal y clasificación del banco.",
+  "tablas_principales": [
+   "fin_deposito",
+   "fin_depositobanco",
+   "gen_moneda",
+   "gen_unidadcontable",
+   "gen_sucursalbanco",
+   "gen_clasifbanco"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_FechaEstCtaCorrecta",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Valida que la fecha de un estado de cuenta respete el orden cronológico de los estados del depósito.",
+  "tablas_principales": [
+   "fin_estadocta"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_HistContabDocum",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Historial contable de una lista de documentos: operaciones, tipo, fecha y usuario que los procesó.",
+  "tablas_principales": [
+   "fin_operacion",
+   "fin_operaciondoc",
+   "fin_tipoperacion",
+   "gen_usuario",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_asiento",
+   "con_cuenta"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_OperAnticipadas",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de operaciones anticipadas con sus contrapartidas y estados.",
+  "tablas_principales": [
+   "fin_dcoperant",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_monedatasadoc",
+   "con_cuenta",
+   "fin_regdocum",
+   "fin_actividad",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_OperCtaBanco",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Lista las operaciones de documentos en tránsito de una cuenta bancaria no incluidas aún en un estado de cuenta (insumo de la conciliación).",
+  "tablas_principales": [
+   "fin_operacion",
+   "fin_operaciondoc",
+   "fin_tipoperacion",
+   "fin_asiento",
+   "fin_asientodeposito",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_estadoctaoper"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_OperCtaBancoDocs",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Lista las operaciones de documentos en tránsito de una cuenta bancaria no incluidas aún en un estado de cuenta (insumo de la conciliación).",
+  "tablas_principales": [
+   "fin_operacion",
+   "fin_operaciondoc",
+   "fin_tipoperacion",
+   "fin_asiento",
+   "fin_asientodeposito",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_estadoctaoper"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_OperEstCta",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Lista las operaciones de un estado de cuenta bancaria (detalle de la conciliación).",
+  "tablas_principales": [
+   "fin_estadoctaoper",
+   "fin_estadocta",
+   "fin_operacion",
+   "fin_operaciondoc",
+   "fin_tipoperacion",
+   "fin_asiento",
+   "fin_asientodeposito",
+   "fin_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_OprArqueo",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Operador de arqueos de depósito de caja: inserta/actualiza/elimina el arqueo (cabecera) según @idOp.",
+  "tablas_principales": [
+   "fin_arqueodeposito",
+   "fin_arqueofondootro",
+   "fin_arqueoajustes",
+   "fin_arqueobillete",
+   "fin_arqueodocumento",
+   "fin_arqueofondofijo",
+   "fin_arqueofondodep"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_OprArqueoBillete",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Operador del desglose por billetes/monedas de un arqueo de depósito según @idOp.",
+  "tablas_principales": [
+   "fin_arqueobillete"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_OprArqueoFondoDep",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Operador de arqueos de fondos en depósito según @idOp.",
+  "tablas_principales": [
+   "fin_arqueodocumento",
+   "fin_arqueofondodep",
+   "fin_arqueobillete"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_OprArqueoFondofijo",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Operador de arqueos de fondos fijos de caja según @idOp.",
+  "tablas_principales": [
+   "fin_arqueodocumento",
+   "fin_arqueofondofijo",
+   "fin_arqueobillete"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_SaldoEstCta",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el saldo del último estado de cuenta del depósito (o el saldo de apertura si no hay estados).",
+  "tablas_principales": [
+   "fin_estadocta",
+   "gen_periodo",
+   "con_periodo",
+   "fin_deposito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_SelArqueo",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el cabecero/detalle de un arqueo de caja (o su desglose por billetes).",
+  "tablas_principales": [
+   "fin_arqueodeposito",
+   "fin_arqueofondootro",
+   "fin_arqueoajustes"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_SelArqueoBillete",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el cabecero/detalle de un arqueo de caja (o su desglose por billetes).",
+  "tablas_principales": [
+   "fin_arqueobillete"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_SelArqueoFondoDep",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el cabecero/detalle de un arqueo de caja (o su desglose por billetes).",
+  "tablas_principales": [
+   "fin_arqueodocumento",
+   "fin_arqueofondodep"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_SelArqueoFondofijo",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el cabecero/detalle de un arqueo de caja (o su desglose por billetes).",
+  "tablas_principales": [
+   "fin_arqueodocumento",
+   "fin_arqueofondofijo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_SelDocDeudasValuar",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Selecciona los documentos de deuda en moneda extranjera a revaluar (valuación cambiaria).",
+  "tablas_principales": [
+   "fin_dcoperant",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_monedatasadoc",
+   "fin_contraptasa",
+   "gen_moneda",
+   "gen_tasacambio",
+   "fin_dcanticipo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_abrirmovfondonoremb",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Abre un nuevo movimiento/período de un fondo de caja (reembolsable o no).",
+  "tablas_principales": [
+   "fin_deposito",
+   "fin_movfondocaja",
+   "fin_configgeneral"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_abrirmovfondoremb",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Abre un nuevo movimiento/período de un fondo de caja (reembolsable o no).",
+  "tablas_principales": [
+   "fin_movfondocajarembolso",
+   "fin_movfondocaja"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_act_fin_talonfcfila",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Impide cambiar el número de una fila del plan de flujo de caja si está usada en una expresión de cálculo de otra fila.",
+  "tablas_principales": [
+   "fin_talonfcfila",
+   "fin_fcfilacalculadadependencias"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_actividad_all",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_actividad (rollback con mensaje de no modificación).",
+  "tablas_principales": [
+   "fin_actividad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_actualizartasadoc",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Actualiza la tasa de cambio de un documento en letras, obligaciones MLC, obligaciones pendientes y compra-venta de moneda.",
+  "tablas_principales": [
+   "fin_docletra",
+   "fin_obligmlc",
+   "fin_obligpenddocummlc",
+   "fin_doccompventmon"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_arqueodepositoConfirmar",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Impide confirmar un arqueo de caja si contiene documentos aún en estado de edición.",
+  "tablas_principales": [
+   "fin_arqueodeposito",
+   "fin_arqueodocumento",
+   "fin_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_arqueodepositoinsup",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Impide tener más de un arqueo en edición por fondo y más de un arqueo de cierre por período.",
+  "tablas_principales": [
+   "fin_arqueodeposito",
+   "gen_periodo",
+   "con_periodo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_asiento_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que la unidad contable del asiento coincida con la del comprobante contable al que se enlaza; si no, hace rollback.",
+  "tablas_principales": [
+   "fin_asiento",
+   "con_pase",
+   "con_comprobante"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_asiento_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de asientos contables (coherencia con el comprobante).",
+  "tablas_principales": [
+   "fin_asiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_asientocontabadicional_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de asientos contables adicionales.",
+  "tablas_principales": [
+   "fin_asientocontabadicional",
+   "fin_asiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_asientodeposito_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de asientos de depósito bancario/caja.",
+  "tablas_principales": [
+   "fin_asientodeposito",
+   "fin_asiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_asientodocumento_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de asientos vinculados a documentos.",
+  "tablas_principales": [
+   "fin_asientodocumento",
+   "fin_asiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_asientoentidad_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de asientos por entidad.",
+  "tablas_principales": [
+   "fin_asientoentidad",
+   "fin_asiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_asientofinanciamiento_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de asientos de financiamiento.",
+  "tablas_principales": [
+   "fin_asientofinanciamiento",
+   "fin_asiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_asientogasto_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de asientos de gasto.",
+  "tablas_principales": [
+   "fin_asientogasto",
+   "fin_asiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_asientotrabajador_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de asientos por trabajador.",
+  "tablas_principales": [
+   "fin_asientotrabajador",
+   "fin_asiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_asignacionesdietas",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de asignaciones de dietas (anticipos para viajes) por trabajador/área, cuenta y estado.",
+  "tablas_principales": [
+   "fin_configgeneral",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_estado_egresocaja_documento",
+   "fin_monedatasadoc",
+   "fin_docanticipo",
+   "con_cuenta",
+   "fin_dcanticipo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_caducidadentidad",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Calcula los plazos de caducidad de cobro/pago por entidad según la configuración de la unidad.",
+  "tablas_principales": [
+   "gen_entidad",
+   "t",
+   "fin_configcobroentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_calculofilaagregada",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Calcula una fila agregada del plan de flujo de caja a partir de sus filas componentes.",
+  "tablas_principales": [
+   "fin_asientodeposito",
+   "fin_asiento",
+   "fin_criterio",
+   "fin_operacion",
+   "fin_operaciondoc",
+   "fin_conceptocontrap",
+   "fin_fcfilaagregada",
+   "fin_talonfcfila"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_calculofiladeposito",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Calcula una fila del plan de flujo de caja por depósito bancario/caja.",
+  "tablas_principales": [
+   "fin_fcfiladeposito",
+   "calcdeposito",
+   "fin_asientodeposito",
+   "fin_asiento",
+   "fin_operacion",
+   "fin_deposito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_calculointeres",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Calcula día por día los intereses devengados de las remesas de créditos no amortizadas (tasa/360), considerando prórrogas, vencidas y remesas de respaldo; alimenta la contabilización de intereses (fin_dcinteres).",
+  "tablas_principales": [
+   "fin_configcredunidad",
+   "fin_dcremesa",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_operacion",
+   "fin_operaciondoc",
+   "fin_asiento",
+   "fin_configgeneral"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_calculorealplan",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Compara el flujo de caja real contra el planificado por fila.",
+  "tablas_principales": [
+   "gen_periodo",
+   "cur_periodo",
+   "cur_realplan",
+   "fin_fcplan",
+   "fin_fcplanfila"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_cambioctaanticipo",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reclasifica la cuenta contable de un documento/obligación/letra/anticipo/operación anticipada: genera los asientos de ajuste (reversa + nueva imputación) con variación cambiaria y marca el documento como revalorizado (estado=4).",
+  "tablas_principales": [
+   "fin_dcanticipo",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_docanticipo",
+   "asiento",
+   "fin_contraptasa",
+   "fin_docentidad",
+   "fin_doctrabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_cambioctadoc",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reclasifica la cuenta contable de un documento/obligación/letra/anticipo/operación anticipada: genera los asientos de ajuste (reversa + nueva imputación) con variación cambiaria y marca el documento como revalorizado (estado=4).",
+  "tablas_principales": [
+   "fin_configgeneral",
+   "con_pase",
+   "con_cuentanatur",
+   "con_cuentamoneda",
+   "fin_criterio",
+   "fin_configcambiocta",
+   "cambio",
+   "fin_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_cambioctaletra",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reclasifica la cuenta contable de un documento/obligación/letra/anticipo/operación anticipada: genera los asientos de ajuste (reversa + nueva imputación) con variación cambiaria y marca el documento como revalorizado (estado=4).",
+  "tablas_principales": [
+   "fin_docletra",
+   "fin_docentidad",
+   "fin_doctrabajador",
+   "fin_documento",
+   "fin_idssalida"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_cambioctaoblig",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reclasifica la cuenta contable de un documento/obligación/letra/anticipo/operación anticipada: genera los asientos de ajuste (reversa + nueva imputación) con variación cambiaria y marca el documento como revalorizado (estado=4).",
+  "tablas_principales": [
+   "gen_moneda",
+   "fin_obligmlc",
+   "fin_obligpenddocummlc",
+   "fin_docentidad",
+   "fin_doctrabajador",
+   "fin_obligacion",
+   "fin_obligmn",
+   "fin_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_cambioctaoperant",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reclasifica la cuenta contable de un documento/obligación/letra/anticipo/operación anticipada: genera los asientos de ajuste (reversa + nueva imputación) con variación cambiaria y marca el documento como revalorizado (estado=4).",
+  "tablas_principales": [
+   "fin_dcoperant",
+   "fin_contrapartida",
+   "fin_documento",
+   "asiento",
+   "fin_contraptasa",
+   "fin_docentidad",
+   "fin_doctrabajador",
+   "fin_idssalida"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_cambiocuentacredito",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Cambia la cuenta contable asociada a un crédito bancario.",
+  "tablas_principales": [
+   "fin_remesa",
+   "fin_credito",
+   "fin_opercambioorigendestino"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_cambiocuentadeposito",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Cambia la cuenta contable asociada a un depósito bancario/caja.",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.fin_chequeactacontrolada",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Verifica si una cuenta está configurada como cuenta controlada para cheques y devuelve el tipo de configuración.",
+  "tablas_principales": [
+   "fin_cuentacontrolada",
+   "fin_tipoconfiguracion",
+   "con_subsistemacta",
+   "gen_subsistema"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_chequecertif_cuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la cuenta contable y la moneda del cheque certificado contra la configuración de cuentas.",
+  "tablas_principales": [
+   "fin_chequecertif",
+   "fin_documento",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_comprobacionsaldos",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Compara los saldos del módulo de Finanzas contra los de Contabilidad por cuenta y unidad, reportando diferencias.",
+  "tablas_principales": [
+   "fin_sccuenta",
+   "con_cuenta",
+   "fin_sccontrap",
+   "fin_conceptocontrap",
+   "fin_concepto",
+   "fin_tipocontrapartida",
+   "fin_dcoperant",
+   "fin_contrapartida"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_concepto_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de un concepto si está en uso en contrapartidas o documentos.",
+  "tablas_principales": [
+   "fin_concepto",
+   "fin_conceptopredeterminado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_concepto_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de conceptos financieros.",
+  "tablas_principales": [
+   "fin_concepto",
+   "fin_criterio",
+   "cc",
+   "con_criterio"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_conceptocontrap_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de una asociación concepto-contrapartida si está en uso.",
+  "tablas_principales": [
+   "fin_conceptocontrap",
+   "fin_criterio",
+   "fin_concepto"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_conceptocontrap_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de una asociación concepto-contrapartida.",
+  "tablas_principales": [
+   "fin_conceptocontrap",
+   "gen_subsistema",
+   "fin_concepto",
+   "fin_toperacioncontrap",
+   "fin_tipoperacion",
+   "tmpins",
+   "con_criterio"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_conceptocontrap_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de una asociación concepto-contrapartida.",
+  "tablas_principales": [
+   "fin_conceptocontrap",
+   "fin_contrapartida",
+   "fin_criterio",
+   "cc",
+   "con_criterio"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_conceptocontrap_updatepred",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida el cambio de la asociación concepto-contrapartida predeterminada.",
+  "tablas_principales": [
+   "fin_conceptocontrap",
+   "fin_conceptopredeterminado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_conceptodocum_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de una asociación concepto-documento si está en uso.",
+  "tablas_principales": [
+   "fin_conceptodocum",
+   "fin_criterio",
+   "fin_concepto"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_conceptodocum_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de una asociación concepto-documento.",
+  "tablas_principales": [
+   "fin_conceptodocum",
+   "gen_subsistema",
+   "fin_concepto",
+   "fin_toperaciondocum",
+   "fin_tipoperacion",
+   "tmpins",
+   "con_criterio"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_conceptodocum_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de una asociación concepto-documento.",
+  "tablas_principales": [
+   "fin_conceptodocum",
+   "fin_conceptopredeterminado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_conceptofinanciamiento_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de un concepto de financiamiento.",
+  "tablas_principales": [
+   "fin_conceptofinanciamiento",
+   "fin_configvistafinanciamiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_configcredunidad_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida las fechas de la configuración de créditos por unidad (no pueden retroceder).",
+  "tablas_principales": [
+   "fin_configcredunidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_configgeneral_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la fecha de procesamiento de la configuración general de la unidad.",
+  "tablas_principales": [
+   "fin_configgeneral",
+   "c",
+   "gen_subsistema",
+   "fin_cuentacontrolada",
+   "con_subsistemacta",
+   "fin_doccontrolmovimientos"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_configgeneral_fechaatras",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Impide mover hacia atrás la fecha de procesamiento de la unidad.",
+  "tablas_principales": [
+   "fin_configgeneral",
+   "gen_periodo",
+   "con_periodo",
+   "gen_subsistema",
+   "fin_documento",
+   "fin_obligacion",
+   "fin_obligpenddocum",
+   "pdv_ventasdocsfin"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_configoblig_cuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Exige que las cuentas configuradas para obligaciones sean de último nivel del plan contable.",
+  "tablas_principales": [
+   "fin_configobligcuenta",
+   "fin_configoblig",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_configuracuentasmoneda",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Al crear una moneda nueva, clona las cuentas configuradas de Finanzas y las asocia a la nueva moneda (banco, caja, etc.).",
+  "tablas_principales": [
+   "fin_configcuentabanco",
+   "con_cuenta",
+   "con_aperturasubordinada",
+   "con_apertura",
+   "con_cuentanat",
+   "gen_moneda",
+   "con_cuentamoneda",
+   "fin_configcuentacaja"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_contrapartidaCuentaUnidades_cuentaunidad",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la coherencia cuenta-unidad contable en la configuración de contrapartidas.",
+  "tablas_principales": [
+   "fin_contrapartidacuentaunidades",
+   "fin_contrapartida",
+   "fin_documento",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_contrapartidaCuentaUnidades_cuentaunidadusuaria",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la coherencia cuenta-unidad usuaria en la configuración de contrapartidas.",
+  "tablas_principales": [
+   "fin_contrapartidacuentaunidades",
+   "fin_contrapartida",
+   "fin_documento",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_contrapartida_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe de la contrapartida sea mayor o igual a cero.",
+  "tablas_principales": [
+   "fin_contrapartida"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_contrapartida_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Exige que el concepto de la contrapartida esté asociado a la actividad del documento; si no, rechaza el registro.",
+  "tablas_principales": [
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_actividadconcep",
+   "fin_concepto",
+   "fin_actividad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_contrapartida_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Impide cambiar la referencia al documento o al concepto de una contrapartida ya creada.",
+  "tablas_principales": [
+   "fin_contrapartida"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_contrapartida_update_unidad",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida el cambio de unidad contable en una contrapartida.",
+  "tablas_principales": [
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_contrapfondo",
+   "fin_docpago",
+   "fin_depositofondo",
+   "fin_fondounidadusuaria",
+   "fin_doccompventmon"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_contrapfondo_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de la contrapartida de un fondo de caja.",
+  "tablas_principales": [
+   "fin_contrapfondo",
+   "fin_contrapartida",
+   "fin_docpago",
+   "fin_depositofondo",
+   "fin_fondounidadusuaria",
+   "fin_doccompventmon"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_correccBanco",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Lista las correcciones aplicadas a errores del banco en un estado de cuenta.",
+  "tablas_principales": [
+   "fin_correccionbanco",
+   "fin_estadocta",
+   "fin_errorbanco"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_correccionbanco_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe de la corrección bancaria sea mayor o igual a cero.",
+  "tablas_principales": [
+   "fin_correccionbanco"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_creardocliquidcargainicialoperant",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea el documento de liquidación de la carga inicial de operaciones anticipadas.",
+  "tablas_principales": [
+   "fin_docliquidcargainic",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_monedatasadoc",
+   "fin_docentidad",
+   "fin_doctrabajador",
+   "fin_contrapartida",
+   "fin_dcoperant"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_credito_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida las fechas del crédito bancario (aprobación/amortización coherentes).",
+  "tablas_principales": [
+   "fin_credito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_credito_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que los importes del crédito sean mayor o igual a cero.",
+  "tablas_principales": [
+   "fin_credito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_creditotorgado_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de un crédito otorgado.",
+  "tablas_principales": [
+   "fin_creditotorgado",
+   "fin_credito",
+   "fin_tipocredito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_criterio_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de un criterio de contabilización si está en uso en asientos.",
+  "tablas_principales": [
+   "fin_criterio",
+   "con_grupocriterios",
+   "con_criterio"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcctacont_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcctacont sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcctacont"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcctagasto_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcctagasto sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcctagasto"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcfondocaja_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcfondocaja sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcfondocaja"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcinteres_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcinteres sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcinteres"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcletra_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcletra sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcletra"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcliquidoperant_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcliquidoperant sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcliquidoperant"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcoblig_penddocummlc_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcoblig_penddocummlc sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcoblig_penddocummlc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcoblig_penddocummn_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcoblig_penddocummn sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcoblig_penddocummn"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcobligacion_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcobligacion sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcobligacion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcoperant_cuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la cuenta contable del detalle de operación anticipada (último nivel y coherente).",
+  "tablas_principales": [
+   "fin_dcoperant",
+   "fin_contrapartida",
+   "fin_documento",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcoperant_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcoperant sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcoperant"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_dcremesa_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_dcremesa sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_dcremesa"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_del_cuentacontrolada",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de una cuenta controlada si está en uso en la configuración.",
+  "tablas_principales": [
+   "fin_cuentacontrolada",
+   "con_subsistemacta"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_del_fin_talonfc",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de una fila del plan de flujo de caja si está en uso.",
+  "tablas_principales": [
+   "fin_talonfc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_del_fin_talonfcfila",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de una fila de depósito del plan de flujo de caja si está en uso.",
+  "tablas_principales": [
+   "fin_talonfcfila",
+   "fin_fcfilacalculadadependencias"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_del_tipocredcta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de un tipo de cuenta de crédito si está en uso.",
+  "tablas_principales": [
+   "fin_tipocredcta",
+   "fin_cuentacontrolada"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_delctactrl_configcuentaletra",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida el borrado/actualización de cuentas controladas (fin_configcuentaletra) para no dejar la configuración inconsistente.",
+  "tablas_principales": [
+   "fin_configcuentaletra",
+   "fin_cuentacontrolada"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_delctactrl_configoblig",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida el borrado/actualización de cuentas controladas (fin_configobligcuenta) para no dejar la configuración inconsistente.",
+  "tablas_principales": [
+   "fin_configobligcuenta",
+   "fin_cuentacontrolada",
+   "fin_configoblig"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_delctactrl_dep_fondo",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida el borrado/actualización de cuentas controladas (fin_depositofondo) para no dejar la configuración inconsistente.",
+  "tablas_principales": [
+   "fin_depositofondo",
+   "fin_cuentacontrolada",
+   "fin_deposito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_delctactrl_sccuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida el borrado/actualización de cuentas controladas (fin_sccuenta) para no dejar la configuración inconsistente.",
+  "tablas_principales": [
+   "fin_sccuenta",
+   "fin_cuentacontrolada",
+   "fin_sccontrap"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_deposito_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Normaliza la fecha de apertura del depósito truncando la hora.",
+  "tablas_principales": [
+   "fin_deposito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_deposito_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Impide que una operación deje el saldo del depósito por debajo de cero.",
+  "tablas_principales": [
+   "fin_deposito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_deposito_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización del depósito (saldo no negativo, coherencia de datos).",
+  "tablas_principales": [
+   "fin_deposito",
+   "fin_asientodeposito",
+   "fin_depositobanco",
+   "fin_depositocaja",
+   "fin_depositocajafijo",
+   "t",
+   "fin_depositofondo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_depositobanco_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de un depósito bancario si tiene movimientos o está en uso.",
+  "tablas_principales": [
+   "fin_depositobanco",
+   "fin_deposito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_depositobanco_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de un depósito bancario (nro. de cuenta, sucursal, moneda).",
+  "tablas_principales": [
+   "fin_depositobanco",
+   "fin_depositocaja"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_depositocaja_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de un depósito de caja si tiene movimientos.",
+  "tablas_principales": [
+   "fin_depositocaja",
+   "fin_deposito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_depositocaja_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de un depósito de caja.",
+  "tablas_principales": [
+   "fin_depositocaja",
+   "fin_depositobanco"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_depositocajafijo_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de un depósito de caja de fondo fijo.",
+  "tablas_principales": [
+   "fin_depositocajafijo",
+   "fin_depositocajafijohistoria"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_depositofondo_cuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la cuenta contable del fondo en depósito (último nivel).",
+  "tablas_principales": [
+   "fin_depositofondo",
+   "fin_deposito",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_depositofondo_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de un fondo en depósito si está usado en documentos o su saldo no es cero.",
+  "tablas_principales": [
+   "fin_depositofondo",
+   "fin_docpago",
+   "fin_contrapartida",
+   "fin_contrapfondo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_depositofondo_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de un fondo en depósito.",
+  "tablas_principales": [
+   "fin_depositofondo",
+   "fin_deposito",
+   "t",
+   "d"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapAnticipo",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcanticipo",
+   "con_cuenta",
+   "con_cuentadescrip"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapbanco",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcctabanco",
+   "fin_deposito",
+   "fin_depositobanco",
+   "fin_contrapartida",
+   "fin_depositofondo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapcheqcert",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dccheqcont",
+   "fin_documento",
+   "fin_docpago"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapcheqrec",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dccheqrec",
+   "fin_documento",
+   "fin_docpago"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapcobropago",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dccobropago",
+   "fin_documento",
+   "fin_docpago"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapcreaobligacion",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dccreaobligacion",
+   "fin_documento",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "gen_trabajador",
+   "gen_entidad",
+   "fin_contrapartida",
+   "fin_monedatasadoc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapcredito",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcremesa",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_remesa",
+   "fin_credito",
+   "fin_tipocredito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapcuenta",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcctacont",
+   "cta_cursor",
+   "con_cuenta",
+   "con_cuentadescrip",
+   "gen_moneda",
+   "fin_dcctagasto",
+   "cos_centro",
+   "cos_subelementogasto"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapfcaja",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcfondocaja",
+   "fin_deposito",
+   "fin_depositocaja"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapfinanciamiento",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcctacont",
+   "gen_moneda",
+   "fin_dcfinanciamiento",
+   "con_cuenta",
+   "con_cuentadescrip",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontraphojagasto",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dchojagasto",
+   "fin_dcctacont",
+   "fin_dcctagasto",
+   "con_cuenta",
+   "con_cuentanat",
+   "cos_centro",
+   "cos_subelementogasto"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapinteres",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcinteres",
+   "fin_remesa"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapletra",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcletra",
+   "fin_documento",
+   "fin_docletra"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapliqoperant",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcliquidoperant",
+   "fin_dcoperant"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapoblig",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcobligacion",
+   "fin_contrapartida",
+   "fin_monedatasadoc",
+   "gen_moneda",
+   "fin_documento",
+   "fin_obligmn",
+   "fin_obligmlc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapobligpenddocum",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcoblig_penddocum",
+   "fin_documento",
+   "fin_dcoblig_penddocummn",
+   "fin_dcoblig_penddocummlc",
+   "fin_obligpenddocummn",
+   "fin_obligpenddocummlc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontrapoperant",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcoperant",
+   "con_cuenta",
+   "con_cuentadescrip"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontraprecing",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcrecing",
+   "fin_documento",
+   "fin_docpago"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_detallecontraprembolso",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el detalle tabular (7 columnas) de la contrapartida/contabilización de un documento para su impresión o vista previa.",
+  "tablas_principales": [
+   "fin_dcrembolso",
+   "fin_deposito"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_diferenciabanco",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Lista los errores del banco pendientes de liquidar por cuenta (importe del error menos correcciones aplicadas) para la conciliación bancaria.",
+  "tablas_principales": [
+   "fin_estadocta",
+   "fin_errorbanco",
+   "fin_correccionbanco"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_disponibilidad_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_disponibilidad sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_disponibilidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_doccancelado_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la fecha de un documento cancelado.",
+  "tablas_principales": [
+   "fin_doccancelado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_doccancemision_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la fecha de cancelación de emisión de un documento.",
+  "tablas_principales": [
+   "fin_doccancemision"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_doccontrolmovimiento_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de un movimiento de documento bajo control.",
+  "tablas_principales": [
+   "fin_doccontrolmovimientos"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_docemitidotalon_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la emisión de un documento desde talonario (consecutivo y talonario vigente).",
+  "tablas_principales": [
+   "fin_docemitidotalon",
+   "fin_documento",
+   "fin_talonario"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_docentidad_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la asociación documento-entidad.",
+  "tablas_principales": [
+   "fin_docentidad",
+   "fin_doctrabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_docletra_cuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la cuenta contable de la letra de cambio (último nivel).",
+  "tablas_principales": [
+   "fin_docletra",
+   "fin_documento",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_docletra_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida las fechas de la letra de cambio (emisión, aceptación, vencimiento).",
+  "tablas_principales": [
+   "fin_docletra"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_docletra_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que lo pagado de la letra no sobrepase su importe y que los importes no sean negativos.",
+  "tablas_principales": [
+   "fin_docletra"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_docnomodificable_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Inserción idempotente (instead-of) en la lista de documentos no modificables.",
+  "tablas_principales": [
+   "fin_docnomodificable"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_docpago_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_docpago sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_docpago"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_docpago_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de un documento de pago (depósito, importe, coherencia).",
+  "tablas_principales": [
+   "fin_docpago",
+   "fin_documento",
+   "fin_deposito",
+   "fin_depositofondo",
+   "fin_fondounidadusuaria"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_docpagogastofin_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_docpagogastofin sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_docpagogastofin"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_docrecibido_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la fecha de recepción del documento.",
+  "tablas_principales": [
+   "fin_docrecibido"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_doctrabajador_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la asociación documento-trabajador.",
+  "tablas_principales": [
+   "fin_doctrabajador",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_documento_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Solo permite borrar un documento si está en estado de edición (estado=1).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_configgeneral"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_documento_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la fecha de emisión/procesamiento del documento contra la fecha de la unidad.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_configgeneral"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_documento_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de la cabecera del documento.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_actividaddocum",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_documliquid_cuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la cuenta contable del documento de liquidación (último nivel).",
+  "tablas_principales": [
+   "fin_documliquid",
+   "fin_documento",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_documliquid_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_documliquid sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_documliquid"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_documprocesados",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve los documentos ya procesados/contabilizados en el período.",
+  "tablas_principales": [
+   "fin_asiento",
+   "fin_criterio",
+   "fin_operacion",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_actividad",
+   "fin_operaciondoc",
+   "gen_moneda"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_edit_asociaciondoccontrap",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea cualquier modificación en la asociación documento-contrapartida.",
+  "tablas_principales": [
+   "fin_asociaciondoccontrap"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_edit_conceptopred",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea modificaciones en conceptos predeterminados.",
+  "tablas_principales": [
+   "fin_conceptopredeterminado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_edit_grupocomppredet",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea modificaciones en grupos de comprobantes predeterminados.",
+  "tablas_principales": [
+   "fin_grupocomppredet"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_edit_tipoconfiguracion",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea modificaciones en tipos de configuración.",
+  "tablas_principales": [
+   "fin_tipoconfiguracion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_eliminDocLetraCambio",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_eliminDocPago",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_eliminDocumLiquid",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_eliminEstCta",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.fin_elimindocchequecertif",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_elimindoccompventmon",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doctrabajador",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_elimindocpagoenttrab",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_elimindocpagoenttrabfecharecep",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_elimindocpagoenttrabfin",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_elimindocpagoenttrabotro",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_elimindocpagoenttrabtalon",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_elimindocreciboingreso",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_eliminobligfactura",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_doccontrato",
+   "fin_obligacion_fecha_vencim_parcial",
+   "fin_obligacion_fecha_vencim",
+   "fin_docrecibido",
+   "fin_doctrabajador",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_eliminobligpenddocum",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_obligacion_fecha_vencim_parcial",
+   "fin_obligacion_fecha_vencim",
+   "fin_docrecibido",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_obligpenddocummn"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_eliminobligpresup",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_obligacion_fecha_vencim_parcial",
+   "fin_obligacion_fecha_vencim",
+   "fin_obligmn",
+   "fin_obligmlc",
+   "fin_doccancelado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_eliminobligreclamacion",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Elimina el documento solo si está en estado de edición (estado=1) y no tiene contrapartidas contabilizadas; borra cabecera y detalles asociados.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_contrapartida",
+   "fin_obligacion_fecha_vencim_parcial",
+   "fin_obligacion_fecha_vencim",
+   "fin_docrecibido",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_obligmn"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_errorbanco_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_errorbanco sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_errorbanco"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_estadocta_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la fecha del estado de cuenta bancaria (orden cronológico por depósito).",
+  "tablas_principales": [
+   "fin_estadocta"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_estadooperacion_all",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_estadooperacion (rollback con mensaje de no modificación).",
+  "tablas_principales": [
+   "fin_estadooperacion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_estadooperacionesdocumentos",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el estado de las operaciones asociadas a documentos (para seguimiento).",
+  "tablas_principales": [
+   "fin_documento",
+   "gen_unidadcontable",
+   "fin_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_estadotalonario",
+  "tipo": "view",
+  "modulo": "fin",
+  "descripcion": "Vista del módulo de Finanzas.",
+  "tablas_principales": [
+   "fin_docemitidotalon",
+   "fin_doccancemision",
+   "fin_talonario"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_fccalculados",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Calcula los valores del flujo de caja (plan vs. real) a partir de parámetros de filas.",
+  "tablas_principales": []
+ },
+ {
+  "nombre": "dbo.fin_fcplanlistafilas",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Mantiene el plan de flujo de caja: lista/salva las filas del plan por período.",
+  "tablas_principales": [
+   "gen_periodo",
+   "gen_ejercicio",
+   "fin_talonfc",
+   "fin_talonfcfila",
+   "fin_fcordenfila",
+   "fin_fcnivelrupturafila",
+   "fin_fcplanfila",
+   "fin_fcplan"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_fcplansalvar",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Mantiene el plan de flujo de caja: lista/salva las filas del plan por período.",
+  "tablas_principales": [
+   "fin_fcplan",
+   "fin_fcplanfila",
+   "fin_talonfc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_financiamientoenviado",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Registra/marca financiamientos enviados (al banco o al ministerio) con sus importes.",
+  "tablas_principales": [
+   "gen_periodo",
+   "gen_ejercicio",
+   "planp",
+   "realp",
+   "gen_unidadcontable",
+   "gen_unidadagrupada",
+   "t",
+   "con_monedaejerciciounidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_financiamientoenviadoMF",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Registra/marca financiamientos enviados (al banco o al ministerio) con sus importes.",
+  "tablas_principales": [
+   "gen_periodo",
+   "gen_ejercicio",
+   "realp",
+   "gen_unidadcontable",
+   "gen_unidadagrupada",
+   "fin_asientofinanciamiento",
+   "fin_asiento",
+   "con_cuentanatur"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_guardar_cuenta_submayor",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Guarda/actualiza el submayor auxiliar por cuenta, entidad, trabajador u obligación.",
+  "tablas_principales": [
+   "con_cuenta",
+   "con_cuentadescrip",
+   "con_cuentanatur",
+   "fin_cuenta_submayor"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_guardar_entidad_submayor",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Guarda/actualiza el submayor auxiliar por cuenta, entidad, trabajador u obligación.",
+  "tablas_principales": [
+   "gen_entidad",
+   "fin_entidad_submayor"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_guardar_submayor_obligacion",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Guarda/actualiza el submayor auxiliar por cuenta, entidad, trabajador u obligación.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_regdocum",
+   "fin_configcobroentidad",
+   "fin_configcaducidad",
+   "gen_tasacambio",
+   "fin_submayor_obligacion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_guardar_trabajador_submayor",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Guarda/actualiza el submayor auxiliar por cuenta, entidad, trabajador u obligación.",
+  "tablas_principales": [
+   "gen_trabajador",
+   "fin_trabajador_submayor"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_guardarmovfondonoreemb",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Guarda el movimiento de un fondo (reembolsable o no reembolsable) de caja.",
+  "tablas_principales": [
+   "fin_movfondocaja"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_guardarmovfondoreemb",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Guarda el movimiento de un fondo (reembolsable o no reembolsable) de caja.",
+  "tablas_principales": [
+   "fin_movfondocaja",
+   "fin_movfondocajarembolso"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_impcontrapdoc",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Imprime el detalle de las contrapartidas de un documento (itera los procs de detalle).",
+  "tablas_principales": [
+   "fin_contrapartida",
+   "fin_concepto",
+   "fin_conceptocontrap",
+   "fin_tipocontrapartida",
+   "contrap",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_imprimirfilaagregada",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Prepara la fila agregada del flujo de caja para impresión.",
+  "tablas_principales": [
+   "fin_asientodeposito",
+   "fin_asiento",
+   "fin_criterio",
+   "fin_operacion",
+   "fin_conceptocontrap",
+   "fin_fcfilaagregada",
+   "fin_talonfcfila",
+   "cursorx"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_ins_conceptopred",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de un concepto predeterminado.",
+  "tablas_principales": [
+   "fin_conceptopredeterminado",
+   "fin_concepto"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_ins_cuentacontrolada",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de una cuenta controlada.",
+  "tablas_principales": [
+   "fin_cuentacontrolada",
+   "con_subsistemacta",
+   "fin_configgeneral",
+   "gen_subsistema"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_ins_grupocomppredet",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de un grupo de comprobantes predeterminado.",
+  "tablas_principales": [
+   "fin_grupocomppredet",
+   "con_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_inscfgpredactivconcep",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad.",
+  "tablas_principales": [
+   "fin_actividad",
+   "fin_conceptopredeterminado",
+   "fin_actividadconcep"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_inscfgpredactivdoc",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad.",
+  "tablas_principales": [
+   "fin_actividad",
+   "fin_regdocum",
+   "fin_actividaddocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_inscfgpredcompconcep",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad.",
+  "tablas_principales": [
+   "fin_grupocomppredet",
+   "fin_conceptopredeterminado",
+   "fin_criterio"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_inscfgpredcompconcepdocum",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad.",
+  "tablas_principales": [
+   "fin_grupocomppredet",
+   "fin_concepto",
+   "fin_criterio"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_inscfgpredconcepcontrap",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad.",
+  "tablas_principales": [
+   "fin_conceptopredeterminado",
+   "fin_concepto",
+   "fin_tipocontrapartida",
+   "fin_conceptocontrap"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_inscfgpredconcepdoc",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad.",
+  "tablas_principales": [
+   "fin_conceptopredeterminado",
+   "fin_concepto",
+   "fin_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_inscfgpredtipocomp",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Inserta configuraciones predeterminadas (concepto-contrapartida, actividad-documento, tipo de comprobante) para una actividad.",
+  "tablas_principales": [
+   "fin_grupocomppredet",
+   "con_contabilizacion",
+   "gen_subsistema",
+   "con_grupo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_insertaremesa",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea una remesa de crédito: genera el documento financiero (Remesa solicitada/otorgada según ingreso/egreso) y la remesa con número, fechas de aprobación/amortización, importes MN/MLC, intereses y tasa.",
+  "tablas_principales": [
+   "fin_credito",
+   "fin_tipocredito",
+   "fin_regdocum",
+   "fin_configgeneral",
+   "fin_actividad",
+   "fin_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_liquidoperant_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_liquidoperant sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_liquidoperant"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listacuentasbanco",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Listado de las cuentas bancarias de la empresa con sus depósitos.",
+  "tablas_principales": [
+   "fin_depositobanco",
+   "fin_deposito",
+   "fin_depositofondo",
+   "gen_sucursalbanco",
+   "gen_moneda",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listadepositosborrar",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Listado de depósitos bancarios/caja elegibles para borrado (sin movimientos).",
+  "tablas_principales": [
+   "fin_deposito",
+   "fin_depositobanco",
+   "depositobanco_curr",
+   "fin_talonario",
+   "fin_talonipago",
+   "fin_estadotalonario",
+   "fin_documento",
+   "fin_docemitidotalon"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listadoctalonario",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo).",
+  "tablas_principales": [
+   "fin_talonario",
+   "fin_estadotalonario",
+   "fin_talonipago",
+   "talonarios_cursor",
+   "fin_docperdidotalon",
+   "fin_documento",
+   "fin_docemitidotalon",
+   "fin_docpago"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listadoctalonarioenuso",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo).",
+  "tablas_principales": [
+   "fin_talonario",
+   "fin_estadotalonario",
+   "fin_talonipago",
+   "talonarios_cursor",
+   "fin_docperdidotalon",
+   "fin_documento",
+   "fin_docemitidotalon",
+   "fin_docpago"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listadoctalonarioenusonodeposito",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo).",
+  "tablas_principales": [
+   "fin_talonario",
+   "fin_estadotalonario",
+   "talonarios_cursor",
+   "fin_docperdidotalon",
+   "fin_documento",
+   "fin_docemitidotalon",
+   "fin_docpago",
+   "fin_doccancemision"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listadoctalonarioletra",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo).",
+  "tablas_principales": [
+   "fin_talonario",
+   "fin_estadotalonario",
+   "talonarios_cursor",
+   "fin_docperdidotalon",
+   "fin_documento",
+   "fin_docemitidotalon",
+   "fin_docletra",
+   "fin_doccancemision"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listadoctalonarioletraenuso",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo).",
+  "tablas_principales": [
+   "fin_talonario",
+   "fin_estadotalonario",
+   "talonarios_cursor",
+   "fin_docperdidotalon",
+   "fin_documento",
+   "fin_docemitidotalon",
+   "fin_docletra",
+   "fin_doccancemision"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listadoctalonarionodeposito",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Listado de talonarios de cheques/letras (en uso, por depósito, sin consecutivo).",
+  "tablas_principales": [
+   "fin_talonario",
+   "fin_estadotalonario",
+   "talonarios_cursor",
+   "fin_docperdidotalon",
+   "fin_documento",
+   "fin_docemitidotalon",
+   "fin_docpago",
+   "fin_doccancemision"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listadoctalonnoconsec",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Lista los talonarios de cheques/letras sin consecutivo asignado.",
+  "tablas_principales": [
+   "fin_talonario",
+   "fin_documento",
+   "fin_docemitidotalon",
+   "fin_docpago",
+   "fin_docletra",
+   "fin_doccancemision"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listadocumentospago",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Listado de documentos de pago para selección (pantalla de pagos).",
+  "tablas_principales": [
+   "fin_regdocum",
+   "fin_documento",
+   "fin_actividaddocum",
+   "fin_estadooperacion",
+   "fin_actividad",
+   "fin_docpago",
+   "fin_deposito",
+   "gen_moneda"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_listaobligaciones",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Listado de obligaciones (cuentas por pagar) con importes MN/MLC, pagado, estado, entidad/trabajador y concepto.",
+  "tablas_principales": [
+   "fin_obligacion",
+   "fin_obligmn",
+   "fin_obligmlc",
+   "gen_moneda",
+   "fin_documento",
+   "fin_docentidad",
+   "fin_doctrabajador",
+   "fin_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_monedasarqueo",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve las monedas disponibles para un arqueo de caja.",
+  "tablas_principales": [
+   "fin_arqueobillete",
+   "gen_monedas"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_movfondocajaoper",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Calcula el débito y crédito (entradas/salidas) de un fondo de caja en un rango de fechas a partir de los asientos.",
+  "tablas_principales": [
+   "fin_operacion",
+   "fin_operaciondoc",
+   "fin_tipoperacion",
+   "fin_asiento",
+   "fin_asientodeposito",
+   "fin_documento",
+   "fin_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_movfondovalidado",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Valida el movimiento de un fondo de caja: compara saldo inicial + ingresos − egresos contra el efectivo y anticipos del período.",
+  "tablas_principales": [
+   "fin_movfondocaja",
+   "fin_movfondocajarembolso"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_obligacionessubsistemas",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve, por subsistema y unidad, la fecha de procesamiento mínima de las obligaciones para el cierre.",
+  "tablas_principales": [
+   "fin_subsistema",
+   "cur_subs",
+   "gen_unidadcontable",
+   "cur_un",
+   "gen_subsistema",
+   "fin_obligacion",
+   "fin_documento",
+   "fin_obligpenddocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_obligmlc_cuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la cuenta contable de la obligación en MLC (último nivel).",
+  "tablas_principales": [
+   "fin_obligmlc",
+   "fin_documento",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_obligmlc_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de una obligación en MLC (importe/tasa coherentes).",
+  "tablas_principales": [
+   "fin_obligmlc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_obligmn_cuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la cuenta contable de la obligación en MN (último nivel).",
+  "tablas_principales": [
+   "fin_obligmn",
+   "fin_documento",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_obligmn_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de una obligación en MN.",
+  "tablas_principales": [
+   "fin_obligmn"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_obligpenddocummlc_cuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la cuenta contable de la obligación pendiente de documento en MLC.",
+  "tablas_principales": [
+   "fin_obligpenddocummlc",
+   "fin_documento",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_obligpenddocummlc_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de una obligación pendiente de documento en MLC.",
+  "tablas_principales": [
+   "fin_obligpenddocummlc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_obligpenddocummn_cuenta",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la cuenta contable de la obligación pendiente de documento en MN.",
+  "tablas_principales": [
+   "fin_obligpenddocummn",
+   "fin_documento",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_obligpenddocummn_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de una obligación pendiente de documento en MN.",
+  "tablas_principales": [
+   "fin_obligpenddocummn"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_operacion_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la fecha de la operación financiera contra la fecha de procesamiento de la unidad.",
+  "tablas_principales": [
+   "fin_operacion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_operacion_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea update/delete de operaciones financieras: solo se permiten inserciones (integridad del diario).",
+  "tablas_principales": [
+   "fin_operacion",
+   "fin_configgeneral",
+   "fin_documento",
+   "fin_operaciondoc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_operaciondoc_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la vinculación operación-documento.",
+  "tablas_principales": [
+   "fin_operaciondoc",
+   "fin_operacion",
+   "fin_documento",
+   "fin_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_operaciondoc_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de la vinculación operación-documento.",
+  "tablas_principales": [
+   "fin_operaciondoc",
+   "fin_configgeneral",
+   "fin_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_opercargainicial",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea la operación contable de carga inicial de la unidad (saldos de apertura).",
+  "tablas_principales": [
+   "fin_documento",
+   "operacion_cursor",
+   "o",
+   "fin_operacion",
+   "fin_operaciondoc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_oprdoccontroldisponibilidad",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Operador de documentos de control de disponibilidad según @idOp.",
+  "tablas_principales": [
+   "fin_doccontroldisponibilidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_oprdoccontroldisprango",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Operador de rangos de documentos de control de disponibilidad según @idOp.",
+  "tablas_principales": [
+   "fin_doccontroldisprangos"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_oprdoccontrolmovrango",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Operador de rangos de movimientos de documentos bajo control según @idOp.",
+  "tablas_principales": [
+   "fin_doccontrolmovrangos"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_oprmovimientodoccontrol",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Operador de movimientos de documentos bajo control según @idOp.",
+  "tablas_principales": [
+   "fin_doccontrolmovimientos"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_reconstruir_submayor_cliente_cuenta_todos_periodos",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reconstruye el submayor (cliente/cuenta u obligaciones) para todos los períodos a partir de las operaciones.",
+  "tablas_principales": [
+   "fin_submayor_obligacion",
+   "gen_periodo",
+   "fin_submayor_ultimo_en_periodo",
+   "obligperiodo",
+   "ultimasfechasoblig",
+   "ultimasoblig",
+   "obligdiastranscurridos",
+   "obligvencimiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_reconstruir_submayor_obligaciones",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reconstruye el submayor (cliente/cuenta u obligaciones) para todos los períodos a partir de las operaciones.",
+  "tablas_principales": [
+   "fin_obligmn",
+   "fin_obligmlc",
+   "fin_obligpenddocummn",
+   "fin_obligpenddocummlc",
+   "obligstotal",
+   "fin_documento",
+   "fin_asientodocumento",
+   "fin_asiento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_regdocum_all",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_regdocum (rollback con mensaje de no modificación).",
+  "tablas_principales": [
+   "fin_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_regdocumtalon_all",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_regdocumtalon (rollback con mensaje de no modificación).",
+  "tablas_principales": [
+   "fin_regdocumtalon"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_reginstpago_all",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_reginstpago (rollback con mensaje de no modificación).",
+  "tablas_principales": [
+   "fin_reginstpago"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_remesa_cargaini",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la inserción de remesas de carga inicial.",
+  "tablas_principales": [
+   "fin_remesa",
+   "fin_configgeneral",
+   "fin_credito",
+   "fin_remesacargainicial",
+   "ci"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_remesa_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de una remesa con movimientos o intereses contabilizados.",
+  "tablas_principales": [
+   "fin_remesa",
+   "fin_remesacargainicial",
+   "fin_operaciondoc",
+   "fin_operacion",
+   "d",
+   "fin_documento"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_remesa_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida las fechas de la remesa (aprobación/amortización).",
+  "tablas_principales": [
+   "fin_remesa"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_remesa_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_remesa sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_remesa"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_remesa_update",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Actualiza automáticamente el estado de la remesa (vigente/utilizada/amortizada/prorrogada/vencida) según utilizado y amortizado.",
+  "tablas_principales": [
+   "fin_remesa",
+   "r",
+   "fin_remesacargainicial",
+   "fin_remesavencida",
+   "fin_remesaprorroga"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_remesacargainicial_importe",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida que el importe en fin_remesacargainicial sea mayor o igual a cero (rollback si es negativo).",
+  "tablas_principales": [
+   "fin_remesacargainicial"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_remesaprorroga_estado",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Al registrar una prórroga, marca la remesa como prorrogada (idestado=4).",
+  "tablas_principales": [
+   "fin_remesaprorroga",
+   "r",
+   "fin_remesa"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_remesaprorroga_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida las fechas de la prórroga de remesa.",
+  "tablas_principales": [
+   "fin_remesaprorroga"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_remesavencida_estado",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Al registrar el vencimiento, marca la remesa como vencida (idestado=5).",
+  "tablas_principales": [
+   "fin_remesavencida",
+   "r",
+   "fin_remesa"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_remesavencida_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida las fechas de vencimiento de la remesa.",
+  "tablas_principales": [
+   "fin_remesavencida"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repoOperAntedades",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de operaciones anticipadas pendientes por edades.",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_configgeneral",
+   "tmpcursor",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_contrapartida",
+   "fin_dcoperant",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagoedades",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de cobros/pagos pendientes por edades (antigüedad de saldos).",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_configgeneral",
+   "tmpcursor",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_obligpenddocum",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagoedades2",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de cobros/pagos pendientes por edades (antigüedad de saldos).",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_configgeneral",
+   "tmpcursor",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_obligpenddocum",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagoedadesct",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de cobros/pagos pendientes por edades (antigüedad de saldos).",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_configgeneral",
+   "tmpcursor",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_doccontrato",
+   "fin_obligpenddocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagopendana",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar.",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_configgeneral",
+   "fin_obligmn",
+   "con_cuentanatur",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagopendconciliacion",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_configgeneral",
+   "fin_obligmn",
+   "con_cuenta",
+   "con_cuentanatur",
+   "con_aperturasubordinada"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagopendctadoc",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_configgeneral",
+   "fin_obligmn",
+   "con_cuenta",
+   "con_cuentanatur",
+   "con_aperturasubordinada"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagopenddoc",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar.",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_configgeneral",
+   "fin_obligmn",
+   "con_cuentanatur",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagopenddocPend",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar.",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligpenddocum",
+   "fin_configgeneral",
+   "fin_obligpenddocummn",
+   "con_cuentanatur",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagopendent",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar.",
+  "tablas_principales": [
+   "fin_dcobligacion",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_operaciondoc",
+   "fin_operacion",
+   "fin_docentidad",
+   "fin_obligmn",
+   "fin_obligmlc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagopendestadooblig",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_configgeneral",
+   "fin_obligmn",
+   "con_cuenta",
+   "con_cuentanatur",
+   "con_aperturasubordinada"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagopendtrab",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos de cobro/pago pendientes de contabilizar o conciliar.",
+  "tablas_principales": [
+   "gen_moneda",
+   "fin_dcobligacion",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_docpago",
+   "fin_deposito",
+   "fin_operaciondoc",
+   "fin_operacion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagorealizent",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de cobros y pagos realizados contra entidades.",
+  "tablas_principales": [
+   "fin_dcobligacion",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_operaciondoc",
+   "fin_operacion",
+   "fin_docentidad",
+   "fin_obligmn",
+   "fin_obligmlc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagosubmayor",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Submayor de cobros y pagos por cuenta, análisis, destino y documentos, con saldo inicial y movimientos del período.",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_configgeneral",
+   "t",
+   "con_cuentanatur",
+   "gen_trabajador",
+   "gen_entidad",
+   "fin_documento",
+   "fin_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocobropagpendctaana",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de pendientes de cobro/pago agrupados por cuenta de análisis.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_configgeneral",
+   "fin_obligmn",
+   "con_cuenta",
+   "con_cuentanatur",
+   "con_aperturasubordinada"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocreditoamort",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte del ciclo de créditos bancarios (amortización, aprobación, disponibilidad, submayor).",
+  "tablas_principales": [
+   "fin_remesa",
+   "fin_credito",
+   "fin_tipocredito",
+   "fin_configgeneral",
+   "fin_creditoentidad",
+   "fin_asientodocumento",
+   "fin_asiento",
+   "fin_operacion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocreditoaprob",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte del ciclo de créditos bancarios (amortización, aprobación, disponibilidad, submayor).",
+  "tablas_principales": [
+   "fin_credito",
+   "fin_tipocredito",
+   "fin_creditoentidad",
+   "gen_entidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocreditodisp",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte del ciclo de créditos bancarios (amortización, aprobación, disponibilidad, submayor).",
+  "tablas_principales": [
+   "fin_credito",
+   "fin_tipocredito",
+   "fin_creditoentidad",
+   "fin_remesa",
+   "c",
+   "gen_entidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repocreditosubmayor",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte del ciclo de créditos bancarios (amortización, aprobación, disponibilidad, submayor).",
+  "tablas_principales": [
+   "fin_remesa",
+   "fin_dcremesa",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_credito",
+   "fin_tipocredito",
+   "fin_creditoentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repodispinstpagoproc",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de disponibilidad de instrumentos de pago en proceso.",
+  "tablas_principales": [
+   "fin_docemitidotalon",
+   "fin_doccancelado",
+   "fin_talonario",
+   "fin_regdocum",
+   "fin_talonipago",
+   "fin_estadotalonario"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repodispinstpagoterm",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de disponibilidad de instrumentos de pago terminados/emitidos.",
+  "tablas_principales": [
+   "fin_doccancelado",
+   "fin_docemitidotalon",
+   "fin_documento",
+   "fin_doccanceladootras",
+   "fin_talonario",
+   "fin_regdocum",
+   "fin_talonipago",
+   "fin_estadotalonario"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repodisponefectivo",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de disponibilidad de efectivo e instrumentos de pago (efectivo y en tránsito).",
+  "tablas_principales": [
+   "fin_deposito",
+   "fin_configgeneral",
+   "fin_asientodeposito",
+   "fin_asiento",
+   "fin_operacion",
+   "fin_operaciondoc",
+   "fin_documento",
+   "fin_regdocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repodoccaducado",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito).",
+  "tablas_principales": [
+   "fin_configbanco",
+   "fin_docpago",
+   "fin_deposito",
+   "fin_documento",
+   "gen_unidadcontable",
+   "fin_talonario",
+   "fin_docentidad",
+   "gen_entidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repodoccancelado",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito).",
+  "tablas_principales": [
+   "fin_docpago",
+   "fin_documento",
+   "fin_deposito",
+   "fin_doccancelado",
+   "gen_unidadcontable",
+   "fin_docrenovado",
+   "fin_doccanceladootras",
+   "fin_causacancel"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repodocemitido",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito).",
+  "tablas_principales": [
+   "fin_docemitidotalon",
+   "fin_docpago",
+   "fin_deposito",
+   "gen_moneda",
+   "fin_documento",
+   "gen_unidadcontable",
+   "fin_talonario",
+   "t"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repodocletra",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito).",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_docletra",
+   "fin_docentidad",
+   "gen_entidad",
+   "fin_documento",
+   "fin_regdocum",
+   "gen_moneda",
+   "fin_docrecibido"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repodocrecibido",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito).",
+  "tablas_principales": [
+   "gen_moneda",
+   "fin_docpago",
+   "fin_deposito",
+   "fin_documento",
+   "fin_docentidad",
+   "fin_docrecibido",
+   "fin_docpagorecibidopor",
+   "t"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repodoctransito",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de documentos financieros por tipo y estado (emitidos, recibidos, cancelados, caducados, en tránsito).",
+  "tablas_principales": [
+   "fin_docemitidotalon",
+   "fin_docpago",
+   "fin_documento",
+   "gen_unidadcontable",
+   "fin_docentidad",
+   "gen_entidad",
+   "fin_doctrabajador",
+   "gen_trabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repoestadobligentidad",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte del estado de las obligaciones (cuentas por pagar) agrupado por entidad.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_configgeneral",
+   "fin_obligmn",
+   "con_cuenta",
+   "con_aperturasubordinada",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repofondocaja",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de los fondos de caja: saldos, movimientos y arqueos.",
+  "tablas_principales": [
+   "fin_depositocaja",
+   "fin_deposito",
+   "fin_depositofondo",
+   "gen_moneda",
+   "con_cuenta",
+   "con_cuentadescrip",
+   "gen_unidadcontable"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repoliqoperant",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de liquidaciones de operaciones anticipadas.",
+  "tablas_principales": [
+   "fin_configgeneral",
+   "con_cuenta",
+   "fin_documento",
+   "fin_docentidad",
+   "fin_regdocum",
+   "gen_unidadcontable",
+   "gen_entidad",
+   "fin_contrapartida"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repoobligcancelada",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de obligaciones (cuentas por pagar): recibidas, pagadas, canceladas.",
+  "tablas_principales": [
+   "fin_obligacion",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_doccancelado",
+   "fin_obligmn",
+   "fin_obligmlc",
+   "fin_docentidad",
+   "fin_doctrabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repoobligpagada",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de obligaciones (cuentas por pagar): recibidas, pagadas, canceladas.",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligacion",
+   "fin_operacion",
+   "fin_asientodocumento",
+   "fin_asiento",
+   "fin_operaciondoc"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repoobligrecib_emit",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de obligaciones (cuentas por pagar): recibidas, pagadas, canceladas.",
+  "tablas_principales": [
+   "fin_configgeneral",
+   "fin_obligacion",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_obligmn",
+   "fin_obligmlc",
+   "fin_docentidad",
+   "fin_doctrabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repopagadoedades",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de pagos realizados agrupados por edades/antigüedad.",
+  "tablas_principales": [
+   "fin_configgeneral",
+   "gen_moneda",
+   "tmpcursor",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_docentidad",
+   "fin_doctrabajador",
+   "fin_obligmn"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_repopagoanticipado",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Reporte de pagos anticipados pendientes de liquidar.",
+  "tablas_principales": [
+   "con_cuenta",
+   "fin_dcoperant",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_docpago",
+   "fin_docrecibido",
+   "fin_regdocum",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_reposubmayorAnticipos",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Submayor auxiliar por cuenta/análisis (anticipos, documentos en control, operaciones anticipadas).",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "fin_asiento",
+   "fin_asientoanticipo",
+   "fin_operacion",
+   "fin_operaciondoc",
+   "fin_docliquidanticipo",
+   "con_pase",
+   "con_comprobanteoperacion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_reposubmayordoccontrol",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Submayor auxiliar por cuenta/análisis (anticipos, documentos en control, operaciones anticipadas).",
+  "tablas_principales": [
+   "fin_doccontrolmovimientos",
+   "gen_usuario"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_reposubmayoroperant",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Submayor auxiliar por cuenta/análisis (anticipos, documentos en control, operaciones anticipadas).",
+  "tablas_principales": [
+   "con_cuentanatur",
+   "fin_criterio",
+   "fin_conceptocontrap",
+   "fin_tipocontrapartida",
+   "fin_dcoperant",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_saldoctaletra",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el saldo de la cuenta de letras de cambio.",
+  "tablas_principales": [
+   "fin_configcuentaletra",
+   "fin_docletra",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_docentidad",
+   "fin_doctrabajador",
+   "gen_entidad",
+   "gen_trabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_saldoctaoblig",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el saldo de la cuenta de obligaciones (cuentas por pagar).",
+  "tablas_principales": [
+   "fin_configoblig",
+   "fin_configobligmn",
+   "fin_configobligmlc",
+   "fin_obligmn",
+   "fin_documento",
+   "fin_regdocum",
+   "fin_docentidad",
+   "fin_doctrabajador"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_saldoctaoperant",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve el saldo de la cuenta de operaciones anticipadas.",
+  "tablas_principales": [
+   "fin_sccuenta",
+   "fin_sccontrap",
+   "fin_conceptocontrap",
+   "fin_tipocontrapartida",
+   "fin_dcoperant",
+   "fin_contrapartida",
+   "fin_documento",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvarchequecertif",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un cheque certificado (fin_documento + fin_chequecertif).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_docpago",
+   "fin_docemitidotalon",
+   "fin_chequecertif",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocanticipo",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un documento de anticipo entregado (fin_documento + fin_docanticipo).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_docpago",
+   "fin_docanticipo",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardoccompventmon",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza una operación de compra-venta de moneda (fin_documento + fin_doccompventmon).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_doccompventmon",
+   "fin_doctrabajador",
+   "fin_docentidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocletracambio",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza una letra de cambio (fin_documento + fin_docletra: aceptación, vencimiento, talonario, tasa).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_docletra",
+   "fin_docrecibido",
+   "fin_docemitidotalon",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocliquidanticipo",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza la liquidación de un anticipo (fin_documento + fin_docliquidanticipo).",
+  "tablas_principales": [
+   "fin_dcanticipo",
+   "fin_contrapartida",
+   "fin_estado_egresocaja_documento",
+   "fin_documento",
+   "fin_docpago",
+   "fin_docliquidanticipo",
+   "fin_docliquidanticipocta"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocpago",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un documento de pago (cheque/transferencia/efectivo) en fin_documento + fin_docpago, registrando en fin_docrenovado si renueva un pago anterior.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_docpago",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocpagoenttrab",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un documento de pago entregado a un trabajador (fin_docpago + fin_doctrabajador).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_docpago",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocpagoenttrabfecharecep",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un pago entregado a trabajador registrando la fecha de recepción del documento.",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_docpago",
+   "fin_docrecibido",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocpagoenttrabgastofin",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un pago a trabajador contra gastos financieros (fin_docpago + fin_docpagogastofin).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_docpago",
+   "fin_docpagogastofin",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocpagoenttrabotro",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un pago a trabajador de concepto diverso (fin_docpago + fin_doctrabajador).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_docpago",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docfavorotro",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocpagoenttrabtalon",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un pago a trabajador emitido desde talonario de cheques (fin_docpago + talón).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_docpago",
+   "fin_docemitidotalon",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocpagootro",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un documento de pago de otro tipo en fin_documento + detalle de pago.",
+  "tablas_principales": [
+   "fin_docfavorotro"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocreciboingreso",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un recibo de ingreso/cobro (fin_documento + fin_docreciboingreso).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_docpago",
+   "fin_docemitidotalon",
+   "fin_docpagorecibidopor",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docfavorotro",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvardocumliquid",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza un documento de liquidación de operaciones anticipadas con su detalle contable (fin_documento + fin_documliquid).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_documliquid",
+   "fin_documliquidconcepto",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrenovado"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvarobligfactura",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza una obligación de pago por factura con importes en MN y MLC, cuenta contable, entidad/trabajador, fecha de vencimiento y contrato (fin_obligacion + fin_obligmn/mlc).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_obligacion",
+   "fin_obligmn",
+   "fin_obligmlc",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrecibido",
+   "fin_obligacion_fecha_vencim"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvarobligpenddocum",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza una obligación pendiente de documento (factura aún no recibida) en MN/MLC (fin_obligpenddocum + fin_obligpenddocummn/mlc).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_obligpenddocum",
+   "fin_obligpenddocummn",
+   "fin_obligpenddocummlc",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrecibido",
+   "fin_obligacion_fecha_vencim"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvarobligpresup",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza una obligación de pago al presupuesto del Estado (fin_obligacion + detalle presupuestario).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_obligacion",
+   "fin_obligmn",
+   "fin_obligmlc",
+   "fin_obligacion_fecha_vencim"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvarobligreclamacion",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza una obligación por reclamación de terceros (fin_obligacion + detalle).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_obligacion",
+   "fin_obligmn",
+   "fin_obligmlc",
+   "fin_doctrabajador",
+   "fin_docentidad",
+   "fin_docrecibido",
+   "fin_obligacion_fecha_vencim"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_salvarobligtrab",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Crea o actualiza una obligación de pago a un trabajador (fin_obligacion + fin_doctrabajador).",
+  "tablas_principales": [
+   "fin_documento",
+   "fin_obligacion",
+   "fin_obligmn",
+   "fin_obligmlc",
+   "fin_doctrabajador",
+   "fin_docrecibido",
+   "fin_obligacion_fecha_vencim"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_scfinanciamiento_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Borrado en cascada: al eliminar un subconcepto de financiamiento elimina sus contrapartidas.",
+  "tablas_principales": [
+   "fin_scfinanciamiento",
+   "fin_sccontrap"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_selctatipodoc",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve las cuentas por tipo de documento.",
+  "tablas_principales": [
+   "fin_configoblig",
+   "fin_configobligcuenta",
+   "fin_configobligmlc",
+   "fin_configcuentaletra",
+   "fin_conceptocontrap",
+   "fin_sccontrap",
+   "fin_sccuenta",
+   "fin_tipocontrapartida"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_seldoccontroldisponibilidad",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve los documentos de control de disponibilidad (por tipo/unidad o por id).",
+  "tablas_principales": [
+   "fin_doccontroldisponibilidad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_seldoccontroldisprango",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve los rangos de documentos de control de disponibilidad.",
+  "tablas_principales": [
+   "fin_doccontroldisprangos"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_seldoccontrolmovrango",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve los rangos de movimientos de documentos bajo control.",
+  "tablas_principales": [
+   "fin_doccontrolmovrangos"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_seldoctipocta",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve los documentos por tipo de cuenta.",
+  "tablas_principales": [
+   "fin_obligmn",
+   "fin_documento",
+   "fin_configoblig",
+   "fin_obligmlc",
+   "fin_obligpenddocummn",
+   "fin_obligpenddocummlc",
+   "fin_docletra",
+   "fin_dcoperant"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_seldoctipomon",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve los documentos por tipo de moneda.",
+  "tablas_principales": [
+   "fin_obligmn",
+   "fin_documento",
+   "fin_obligacion",
+   "fin_obligmlc",
+   "fin_obligpenddocummn",
+   "fin_obligpenddocum",
+   "fin_obligpenddocummlc",
+   "fin_actividad"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_selmovimientodoccontrol",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Devuelve los movimientos de un documento bajo control.",
+  "tablas_principales": [
+   "fin_doccontrolmovimientos"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_talonario_delete",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea el borrado de un talonario con documentos emitidos y de más de un talonario a la vez.",
+  "tablas_principales": [
+   "fin_talonario",
+   "fin_docemitidotalon"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_talonario_fecha",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida las fechas del talonario de cheques/letras.",
+  "tablas_principales": [
+   "fin_talonario"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_tipocontrapartida_all",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_tipocontrapartida (rollback con mensaje de no modificación).",
+  "tablas_principales": [
+   "fin_tipocontrapartida"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_tipocontrapartida_noedit",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Bloquea la edición de tipos de contrapartida del sistema.",
+  "tablas_principales": [
+   "fin_tipocontrapartida"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_tipocredcta_cuentas",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida las cuentas asociadas al tipo de cuenta de crédito.",
+  "tablas_principales": [
+   "fin_tipocredcta",
+   "con_aperturasubordinada",
+   "con_apertura"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_tipoperacion_all",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_tipoperacion (rollback con mensaje de no modificación).",
+  "tablas_principales": [
+   "fin_tipoperacion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_toperacioncontrap_all",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_toperacioncontrap (rollback con mensaje de no modificación).",
+  "tablas_principales": [
+   "fin_toperacioncontrap"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_toperaciondocum_all",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Trigger de solo lectura: bloquea cualquier insert/update/delete en fin_toperaciondocum (rollback con mensaje de no modificación).",
+  "tablas_principales": [
+   "fin_toperaciondocum"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_upd_cuentacontrolada",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Valida la actualización de una cuenta controlada.",
+  "tablas_principales": [
+   "fin_cuentacontrolada"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_valuacionCredito",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Inscribe un crédito bancario en la operación de valuación cambiaria del día.",
+  "tablas_principales": [
+   "fin_operacion",
+   "fin_operacionvaluacion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_valuaciondeposito",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Inscribe un depósito en la operación de valuación cambiaria del día.",
+  "tablas_principales": [
+   "fin_operacion",
+   "fin_operacionvaluacion",
+   "fin_operacionvaluaciondeposito",
+   "fin_operacionvaluaciondepositofondo"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_valuaciondocumento",
+  "tipo": "procedure",
+  "modulo": "fin",
+  "descripcion": "Inscribe un documento en una operación de valuación (revaluación cambiaria): crea la operación de valuación del día/tasa si no existe y vincula el documento.",
+  "tablas_principales": [
+   "fin_operacion",
+   "fin_operacionvaluacion"
+  ]
+ },
+ {
+  "nombre": "dbo.fin_vistafinanciamiento_insert",
+  "tipo": "trigger",
+  "modulo": "fin",
+  "descripcion": "Al insertar una vista de financiamiento, genera automáticamente su configuración por concepto/unidad/columna.",
+  "tablas_principales": [
+   "fin_vistafinanciamiento",
+   "fin_conceptofinanciamiento",
+   "fin_configvistafinanciamiento"
+  ]
+ }
+]

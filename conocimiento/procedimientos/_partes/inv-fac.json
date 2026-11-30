@@ -1,0 +1,2565 @@
+[
+  {
+    "nombre": "dbo.fac_Comercial1",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Análisis comercial por producto: compras, ventas, traslados, rotación e inventarios inicial/final (identifica los tipos de documento por GUID).",
+    "tablas_principales": [
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_movimientocmp",
+      "inv_documentocomp",
+      "gen_tasacambio",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "gen_producto",
+      "gen_medida",
+      "inv_categoria"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_Comercial2",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Variante del análisis comercial por cantidades: compras, ventas y traslados por producto.",
+    "tablas_principales": [
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "gen_producto",
+      "gen_medida",
+      "inv_categoria"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_Comercial3",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Análisis comercial financiero: importes comprados, facturados, cobrados y pagados por producto.",
+    "tablas_principales": [
+      "inv_obligacion",
+      "inv_documento",
+      "fin_documento",
+      "fin_obligmn",
+      "fin_obligmlc",
+      "fac_obligacion",
+      "fac_factura",
+      "inv_movimiento",
+      "inv_documentocomp",
+      "gen_tasacambio",
+      "inv_movimientocmp",
+      "fac_detallebs",
+      "fac_detallebsi",
+      "gen_producto"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ConfigGeneral_insert",
+    "tipo": "trigger",
+    "modulo": "fac",
+    "descripcion": "Al crear la configuración de facturación genera automáticamente las filas de configuración por unidad y tipo de factura.",
+    "tablas_principales": [
+      "fac_configfactunidad",
+      "inserted",
+      "fac_configimpresion"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ElementosFactura",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Elementos de una factura: producto, almacén, categoría, lote y cantidad por línea.",
+    "tablas_principales": [
+      "fac_detallebs",
+      "fac_detallebsi",
+      "fac_detallebslote"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ElementosPFactura",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Elementos de una prefactura con cantidades agregadas por producto/almacén/lote.",
+    "tablas_principales": [
+      "fac_pfdetallebs",
+      "fac_pfdetallebsi"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_EsPosibleCerrarPer",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Indica si se puede cerrar el periodo de facturación: exige estar en el periodo contable, amortización hecha y todas las facturas confirmadas.",
+    "tablas_principales": [
+      "con_periodo",
+      "fac_factura",
+      "fac_periodo"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ExistProdAlmacen",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Disponibilidad real de un producto/lote en almacén descontando las cantidades comprometidas en facturas en proceso.",
+    "tablas_principales": [
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existencia_lote",
+      "inv_movimiento",
+      "inv_movimientolote",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_FactNoContrato",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Facturas emitidas sin contrato asociado, por entidad y periodo.",
+    "tablas_principales": [
+      "gen_moneda",
+      "fac_factura",
+      "fac_detallebs",
+      "fac_contratofactura",
+      "fac_monedafac",
+      "gen_entidad"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_GenerarNumConsecutivo",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Genera un identificador único aleatorio (hash MD5 de un GUID nuevo) para numeración interna.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.fac_ProdProcesoFactura",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Cantidades de un producto ya comprometidas en otras facturas en proceso (estado 1), por lote.",
+    "tablas_principales": [
+      "fac_factura",
+      "fac_detallebs",
+      "fac_detallebsi",
+      "fac_detallebslote"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ProductosAFacturar",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Productos con existencia en un almacén disponibles para facturar, con precios MN/MLC.",
+    "tablas_principales": [
+      "gen_producto",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ReportCalculate",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Ejecuta reportes de facturación parametrizados mediante SQL dinámico.",
+    "tablas_principales": [
+      "gen_producto",
+      "fac_codservicios",
+      "mb_activo",
+      "fac_factura",
+      "fac_detallebs",
+      "fac_detallebsi",
+      "fac_detallebss",
+      "fac_detallebsa",
+      "fac_talonregistro",
+      "fac_talon",
+      "gen_almacen",
+      "gen_entidad",
+      "fac_ctocontrap",
+      "fac_conceptoventa"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ReservaCliente",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Reservas de productos por cliente provenientes de prefacturas activas.",
+    "tablas_principales": [
+      "fac_prefactura",
+      "fac_pfdetallebs",
+      "fac_pfdetallebsi",
+      "gen_entidad",
+      "gen_producto",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ReservaClienteProd",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Variante de las reservas de productos por cliente desde prefacturas.",
+    "tablas_principales": [
+      "fac_prefactura",
+      "fac_pfdetallebs",
+      "fac_pfdetallebsi",
+      "gen_entidad",
+      "gen_producto",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ReservarPFactura",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Crea, actualiza o elimina la reserva de existencias de una prefactura en inv_existenciareserva (MERGE) y lanza error si no hay disponibilidad.",
+    "tablas_principales": [
+      "fac_prefactura",
+      "fac_pfdetallebs",
+      "fac_pfdetallebsi",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existenciareserva",
+      "gen_conversion",
+      "gen_producto"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_SubmayorContrato",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Submayor de facturación por contrato y entidad en un periodo.",
+    "tablas_principales": [
+      "gen_moneda",
+      "fac_factura",
+      "fac_detallebs",
+      "fac_contratofactura",
+      "fac_monedafac",
+      "fac_contratomoneda",
+      "gen_entidad",
+      "fac_contrato"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ValidarContratoMC",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Valida que la factura no exceda los importes pactados en el contrato en moneda contable, por grupo de producción/servicio.",
+    "tablas_principales": [
+      "fac_factura",
+      "fac_contratofactura",
+      "fac_detallebs",
+      "fac_detallebsi",
+      "fac_producciongrupo",
+      "fac_contratodetalle",
+      "fac_contratodetallegsurtido",
+      "fac_detallebss",
+      "fac_serviciogrupo",
+      "fac_contratodetallegservicio"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ValidarContratoOM",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Valida que la factura no exceda los importes pactados en el contrato en otra moneda.",
+    "tablas_principales": [
+      "fac_factura",
+      "fac_contratofactura",
+      "fac_monedafac",
+      "fac_detallebs",
+      "fac_detallebsi",
+      "fac_producciongrupo",
+      "fac_contratodetalle",
+      "fac_contratodetallegsurtido",
+      "fac_detallebss",
+      "fac_serviciogrupo",
+      "fac_contratodetallegservicio",
+      "fac_contratodetallesurtido",
+      "fac_contratodetalleservicio"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_VentaRInv",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Reporte de ventas de productos de inventario por periodo, unidad, empresa y almacén.",
+    "tablas_principales": [
+      "fac_factura",
+      "fac_detallebs",
+      "fac_detallebsi",
+      "gen_producto",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_VentaRSer",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Reporte de ventas de servicios por periodo, unidad y empresa.",
+    "tablas_principales": [
+      "fac_factura",
+      "fac_detallebs",
+      "fac_detallebss",
+      "fac_codservicios",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_cerrarPeriodo",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Cierra el periodo de facturación: avanza la unidad al siguiente periodo y lo registra como procesado.",
+    "tablas_principales": [
+      "fac_periodo",
+      "con_periodo",
+      "gen_periodo",
+      "fac_periodoprocesado"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_checkventas",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lista las líneas de una factura cuyo importe total es menor o igual a cero (posibles errores de precio).",
+    "tablas_principales": [
+      "fac_detallebs",
+      "fac_detallebsi",
+      "gen_almacen",
+      "gen_producto",
+      "fac_detallebss",
+      "fac_codservicios",
+      "producto",
+      "servicio"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_configfactunidad_insert",
+    "tipo": "trigger",
+    "modulo": "fac",
+    "descripcion": "Al crear la configuración de facturación por unidad genera automáticamente los tipos de factura.",
+    "tablas_principales": [
+      "fac_configtipo",
+      "inserted"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_existectaindocinv",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Devuelve los documentos de inventario vinculados a una factura que no tienen cuenta contable asignada (bloquean su contabilización).",
+    "tablas_principales": [
+      "inv_configgeneral",
+      "fac_documentoinv",
+      "inv_documentocta"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_getpreciocostoinicial",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Precio de costo inicial de un producto en un almacén (campo preciocostoi de la existencia).",
+    "tablas_principales": [
+      "inv_existencia",
+      "inv_existenciaalm"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ins_DetalleBSI",
+    "tipo": "trigger",
+    "modulo": "fac",
+    "descripcion": "Al insertar o modificar el detalle de producto de la factura copia el PrecioIden desde el catálogo de producción.",
+    "tablas_principales": [
+      "d",
+      "fac_detallebs",
+      "inserted",
+      "fac_codproduccion"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_ins_numero_prefactura",
+    "tipo": "trigger",
+    "modulo": "fac",
+    "descripcion": "Numera automáticamente cada prefactura nueva con el siguiente consecutivo del ejercicio.",
+    "tablas_principales": [
+      "co",
+      "fac_prefactura",
+      "fac_periodo",
+      "gen_ejercicio",
+      "inserted"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_mod_Estado_fac_factura",
+    "tipo": "trigger",
+    "modulo": "fac",
+    "descripcion": "Bloquea la confirmación de la factura si la obligación en Finanzas o los documentos de inventario vinculados no están confirmados.",
+    "tablas_principales": [
+      "fac_obligacion",
+      "inserted",
+      "fin_documento",
+      "fac_documentoinv",
+      "inv_documento"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_mod_inv_configgeneral",
+    "tipo": "trigger",
+    "modulo": "fac",
+    "descripcion": "Controla los cambios de fecha en la configuración general de inventario cuando se modifican desde facturación.",
+    "tablas_principales": [
+      "sysobjects",
+      "fac_periodo",
+      "inserted",
+      "fac_configgeneral",
+      "fac_configfactunidad",
+      "fac_configtipo"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConceptoVenta",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de conceptos de venta: código, descripción, concepto financiero y cuenta contable (idOp 0=insertar, 1=modificar, 2=eliminar).",
+    "tablas_principales": [
+      "fac_conceptoventa",
+      "fac_conceptoventamoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConceptoVentaMoneda",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de la cuenta contable por moneda de un concepto de venta.",
+    "tablas_principales": [
+      "fac_conceptoventamoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigAdeudo",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de la configuración de adeudo (obligación a generar) con concepto y cuenta de contrapartida.",
+    "tablas_principales": [
+      "fac_configadeudo",
+      "fac_configadeudocontrapmoneda",
+      "fac_configadeudomoneda",
+      "fac_configadeudocontrap"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigAdeudoContrap",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de las contrapartidas contables del adeudo.",
+    "tablas_principales": [
+      "fac_configadeudocontrap"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigAdeudoContrapMoneda",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de las contrapartidas del adeudo por moneda.",
+    "tablas_principales": [
+      "fac_configadeudocontrapmoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigAdeudoFondo",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de la configuración de adeudo con fondo.",
+    "tablas_principales": [
+      "fac_configadeudofondo",
+      "fac_configadeudofondocontrapmoneda",
+      "fac_configadeudofondomoneda",
+      "fac_configadeudofondocontrap"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigAdeudoFondoContrap",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de las contrapartidas del adeudo con fondo.",
+    "tablas_principales": [
+      "fac_configadeudofondocontrap"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigAdeudoFondoContrapMoneda",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de las contrapartidas del adeudo con fondo por moneda.",
+    "tablas_principales": [
+      "fac_configadeudofondocontrapmoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigAdeudoFondoMoneda",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de las monedas del adeudo con fondo.",
+    "tablas_principales": [
+      "fac_configadeudofondomoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigAdeudoMoneda",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de las monedas del adeudo.",
+    "tablas_principales": [
+      "fac_configadeudomoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigArancel",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD del arancel (porciento por moneda) de la configuración de facturación.",
+    "tablas_principales": [
+      "fac_configarancel"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigContab",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de criterios contables por tipo de factura (crea el criterio en con_criterio del subsistema de facturación).",
+    "tablas_principales": [
+      "gen_subsistema",
+      "con_criterio",
+      "fac_configtipocontab"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigContabDebajoCosto",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de las cuentas contables a usar cuando la venta se hace por debajo del costo.",
+    "tablas_principales": [
+      "fac_configtipodebajocosto"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigContabEnsimaCosto",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de las cuentas contables a usar cuando la venta se hace por encima del costo.",
+    "tablas_principales": [
+      "fac_configtipoensimacosto"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigImpresion",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de la configuración de impresión de la factura (dimensiones y orientación).",
+    "tablas_principales": [
+      "fac_configimpresion"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigTipoMonedaDebajo",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de la cuenta por tipo de moneda para ventas por debajo del costo.",
+    "tablas_principales": [
+      "fac_configtipomonedadebajo"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfigTipoMonedaEnsima",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de la cuenta por tipo de moneda para ventas por encima del costo.",
+    "tablas_principales": [
+      "fac_configtipomonedaensima"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprConfiguracion",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de la configuración general de facturación por unidad (monedas, arancel, creación de adeudos).",
+    "tablas_principales": [
+      "fac_configgeneral",
+      "fac_configimpresion"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcOprMonedaCuenta",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD genérico de moneda-cuenta despachado por clase Delphi (dispatcher).",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.fac_prcOprTipoFactura",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "CRUD de tipos de factura por unidad: formato y si genera documento de inventario.",
+    "tablas_principales": [
+      "fac_configfactunidad",
+      "fac_configtipo"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConceptoVenta",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee conceptos de venta, por identificador o por configuración.",
+    "tablas_principales": [
+      "fac_conceptoventa"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConceptoVentaMoneda",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee las cuentas por moneda de un concepto de venta.",
+    "tablas_principales": [
+      "fac_conceptoventamoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigAdeudo",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee la configuración de adeudo.",
+    "tablas_principales": [
+      "fac_configadeudo"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigAdeudoContrap",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee las contrapartidas del adeudo.",
+    "tablas_principales": [
+      "fac_configadeudocontrap"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigAdeudoContrapMoneda",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee las contrapartidas del adeudo por moneda.",
+    "tablas_principales": [
+      "fac_configadeudocontrapmoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigAdeudoFondo",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee la configuración de adeudo con fondo.",
+    "tablas_principales": [
+      "fac_configadeudofondo"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigAdeudoFondoContrap",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee las contrapartidas del adeudo con fondo.",
+    "tablas_principales": [
+      "fac_configadeudofondocontrap"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigAdeudoFondoContrapMoneda",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee las contrapartidas del adeudo con fondo por moneda.",
+    "tablas_principales": [
+      "fac_configadeudofondocontrapmoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigAdeudoFondoMoneda",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee las monedas del adeudo con fondo.",
+    "tablas_principales": [
+      "fac_configadeudofondomoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigAdeudoMoneda",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee las monedas del adeudo.",
+    "tablas_principales": [
+      "fac_configadeudomoneda"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigArancel",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee el arancel configurado.",
+    "tablas_principales": [
+      "fac_configarancel"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigContab",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee los criterios contables por tipo de factura.",
+    "tablas_principales": [
+      "fac_configtipocontab"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigContabDebajoCosto",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee las cuentas para ventas por debajo del costo.",
+    "tablas_principales": [
+      "fac_configtipodebajocosto"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigContabEnsimaCosto",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee las cuentas para ventas por encima del costo.",
+    "tablas_principales": [
+      "fac_configtipoensimacosto"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigImpresion",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee la configuración de impresión de la factura.",
+    "tablas_principales": [
+      "fac_configimpresion"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigTipoMonedaDebajo",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee la cuenta por tipo de moneda para ventas bajo costo.",
+    "tablas_principales": [
+      "fac_configtipomonedadebajo"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfigTipoMonedaEnsima",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee la cuenta por tipo de moneda para ventas sobre costo.",
+    "tablas_principales": [
+      "fac_configtipomonedaensima"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelConfiguracion",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee la configuración general de facturación de la unidad.",
+    "tablas_principales": [
+      "fac_configgeneral"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelMonedaAlternativa",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Devuelve la moneda alternativa configurada para facturación.",
+    "tablas_principales": [
+      "fac_configmonedaalternativa"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelMonedaCont",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Devuelve la moneda contable configurada para facturación.",
+    "tablas_principales": [
+      "fac_configmonedacontable"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelMonedaCuenta",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Dispatcher de lectura de moneda-cuenta según la clase Delphi que lo invoca.",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.fac_prcSelProducto",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Selector de productos de una prefactura para el formulario (usa la última fecha de documento de inventario).",
+    "tablas_principales": [
+      "inv_documento",
+      "inv_documentoalm",
+      "fac_prefactura",
+      "fac_pfdetallebs",
+      "fac_pfdetallebsi",
+      "gen_almacen",
+      "fac_factura",
+      "fac_detallebs",
+      "fac_detallebsi",
+      "inv_movimiento",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_existencia",
+      "inv_existenciaalm"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_prcSelTipoFactura",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Lee los tipos de factura de una configuración.",
+    "tablas_principales": [
+      "fac_configfactunidad",
+      "fac_configtipo"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_preciocostoinicial",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Precio de costo inicial en MN y MLC de un producto en un almacén.",
+    "tablas_principales": [
+      "inv_existencia",
+      "inv_existenciaalm"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_reservaPF",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Prefacturas con reserva de productos filtradas por unidad, almacén, entidad y fecha.",
+    "tablas_principales": [
+      "fac_prefactura",
+      "fac_pfdetallebs",
+      "fac_pfdetallebsi",
+      "gen_entidad"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_reservaprod",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Productos reservados por prefacturas activas (estado 1) con marca de reserva.",
+    "tablas_principales": [
+      "fac_prefactura",
+      "fac_pfdetallebs",
+      "fac_pfdetallebsi",
+      "gen_entidad",
+      "gen_producto",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_resumenvta_para_agregacion",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Resumen de ventas por factura (con arancel y detalles) para la agregación entre unidades.",
+    "tablas_principales": [
+      "gen_grupounidad",
+      "gen_moneda",
+      "fac_factura",
+      "fac_talonregistro",
+      "fac_talon",
+      "gen_entidad",
+      "gen_unidadagrupada",
+      "factura",
+      "fac_arancel",
+      "fac_detallebs",
+      "fac_detallebsi",
+      "gen_producto",
+      "fac_detallebss",
+      "fac_codservicios"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_resumenvtadetalles_para_agregacion",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Detalle por línea de las ventas para la agregación entre unidades.",
+    "tablas_principales": [
+      "gen_grupounidad",
+      "gen_moneda",
+      "fac_factura",
+      "fac_talonregistro",
+      "fac_talon",
+      "gen_entidad",
+      "gen_unidadagrupada",
+      "factura",
+      "fac_arancel",
+      "fac_detallebs",
+      "fac_detallebsi",
+      "gen_producto",
+      "fac_detallebss",
+      "fac_codservicios"
+    ]
+  },
+  {
+    "nombre": "dbo.fac_selcontrato",
+    "tipo": "procedure",
+    "modulo": "fac",
+    "descripcion": "Contratos vigentes de una entidad a una fecha dada.",
+    "tablas_principales": [
+      "fac_contrato"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_CHK_existenciadesgaste",
+    "tipo": "trigger",
+    "modulo": "inv",
+    "descripcion": "Impide registrar cantidades, importes o existencias negativas en las existencias en poder de terceros (desgaste/custodia).",
+    "tablas_principales": [
+      "inserted"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_DestinosEjercicio",
+    "tipo": "function",
+    "modulo": "inv",
+    "descripcion": "Calcula la cantidad destinada (consumida) de un producto en el ejercicio hasta un periodo, usando los destinos de producción (cos_ac).",
+    "tablas_principales": [
+      "gen_periodo",
+      "cos_ac_configuracion",
+      "inv_movimiento",
+      "inv_documento",
+      "cos_ac_productodestinoconcepto",
+      "cos_ac_productodestino",
+      "cos_ac_productounidad",
+      "cos_ac_productosurtido"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_DocHojaInventario",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Genera la hoja de inventario físico de un almacén: existencias teóricas, conteos y diferencias para el conteo.",
+    "tablas_principales": [
+      "inv_inventario",
+      "inv_inventarioconteo",
+      "inv_inventarioalm",
+      "inv_inventariocons",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existenciaconsig",
+      "gen_producto",
+      "gen_medida",
+      "gen_almacen",
+      "con_cuenta",
+      "inv_inventariodifer"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_DocHojaInventarioCust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Genera la hoja de inventario físico de un custodio (existencias en poder de terceros) con conteos y diferencias.",
+    "tablas_principales": [
+      "inv_existencia",
+      "inv_existenciacust",
+      "gen_producto",
+      "gen_medida",
+      "gen_custodio",
+      "con_cuenta",
+      "inv_inventarioconteo",
+      "inv_inventariodifer"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_DocumPorGrupo",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Lista los tipos de documento (inv_regdocum) incluidos en un grupo de consecutividad.",
+    "tablas_principales": [
+      "inv_grupo_docum",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_EliminarDocumGrupo",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Quita un tipo de documento de un grupo de consecutividad.",
+    "tablas_principales": [
+      "inv_grupo_docum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_EliminarGrupoCons",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Elimina un grupo de consecutividad y sus tipos de documento asociados.",
+    "tablas_principales": [
+      "inv_grupo_docum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_ExistenciaEjercicio",
+    "tipo": "function",
+    "modulo": "inv",
+    "descripcion": "Devuelve la existencia (cantidad) de un producto al cierre de un periodo del ejercicio.",
+    "tablas_principales": [
+      "gen_periodo",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_GenNumCtrl",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Genera el número de control del documento según el grupo de consecutividad, almacén/custodio, tipo de operación y fecha.",
+    "tablas_principales": [
+      "inv_grupo_docum",
+      "inv_grupoconsecutividad",
+      "gen_periodo",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_documentocust",
+      "gen_ejercicio"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_GruposSelProc",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Lista los grupos de consecutividad de almacenes o de custodios.",
+    "tablas_principales": [
+      "inv_grupoconsecutividad"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_ImporteMLCProducto",
+    "tipo": "function",
+    "modulo": "inv",
+    "descripcion": "Devuelve el importe en MLC de la existencia de un producto hasta un periodo dado.",
+    "tablas_principales": [
+      "gen_periodo",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "inv_movimientomlc",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_ImporteMNProducto",
+    "tipo": "function",
+    "modulo": "inv",
+    "descripcion": "Devuelve el importe en MN de la existencia de un producto hasta un periodo dado.",
+    "tablas_principales": [
+      "gen_periodo",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_ImporteProdTerminadaInicioEjercicio",
+    "tipo": "function",
+    "modulo": "inv",
+    "descripcion": "Importe en MN de la producción terminada al inicio del ejercicio.",
+    "tablas_principales": [
+      "inv_categoria",
+      "gen_periodo",
+      "cos_ac_producto",
+      "cos_ac_productosurtido",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_ImporteProdTerminadaInicioEjercicioMLC",
+    "tipo": "function",
+    "modulo": "inv",
+    "descripcion": "Importe en MLC de la producción terminada al inicio del ejercicio.",
+    "tablas_principales": [
+      "inv_categoria",
+      "gen_periodo",
+      "cos_ac_producto",
+      "cos_ac_productosurtido",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_InsertarCuentasInv",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Amarra cuentas contables a un almacén o custodio por categoría (recibe una cadena con formato) y crea el vínculo de consignación cuando la categoría lo requiere.",
+    "tablas_principales": [
+      "con_cuenta",
+      "gen_almacen",
+      "inv_cuentasalm",
+      "gen_entidad",
+      "inv_cuentasconsig",
+      "gen_custodio",
+      "inv_cuentascust",
+      "inv_cuentadesgaste"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_InsertarDocumGrupo",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Asigna tipos de documento a un grupo de consecutividad a partir de una lista separada por delimitador.",
+    "tablas_principales": [
+      "inv_grupo_docum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_InventProdTerminadaInicioEjercicio",
+    "tipo": "function",
+    "modulo": "inv",
+    "descripcion": "Cantidad de producción terminada al inicio del ejercicio para un producto y unidad.",
+    "tablas_principales": [
+      "inv_categoria",
+      "gen_periodo",
+      "cos_ac_producto",
+      "cos_ac_productosurtido",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_LeerPeriocidad",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Lee el indicador de periodicidad (EP) de un grupo de consecutividad.",
+    "tablas_principales": [
+      "inv_grupoconsecutividad"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_PTEntradaPeriodo",
+    "tipo": "function",
+    "modulo": "inv",
+    "descripcion": "Entradas de producción terminada de un producto en un periodo para un concepto dado.",
+    "tablas_principales": [
+      "gen_periodo",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_ProdTerminadaEjercicio",
+    "tipo": "function",
+    "modulo": "inv",
+    "descripcion": "Suma neta de movimientos de producción terminada en el ejercicio (usa los GUID de tipos de documento de entrada/salida de producción).",
+    "tablas_principales": [
+      "inv_categoria",
+      "cos_ac_producto",
+      "cos_ac_productosurtido",
+      "gen_periodo",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_ReconPasesOnOff",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Stub sin lógica real: devuelve siempre \"1\" (interruptor de la reconciliación de pases).",
+    "tablas_principales": []
+  },
+  {
+    "nombre": "dbo.inv_RepGrupoConsecutividad",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Reporte de los grupos de consecutividad y los tipos de documento que agrupan.",
+    "tablas_principales": [
+      "inv_grupoconsecutividad",
+      "inv_grupo_docum",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_ServiciosInsProc",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Inserta o actualiza los servicios asociados a un documento de inventario (inv_documentoServ).",
+    "tablas_principales": [
+      "inv_documentoserv"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_SetearPeriocidad",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Activa o desactiva la periodicidad (EP) de un grupo de consecutividad.",
+    "tablas_principales": [
+      "inv_grupoconsecutividad"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_TiposDocumDisp",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Tipos de documento disponibles (no asignados a ningún grupo de consecutividad) por almacén/custodio y entrada/salida.",
+    "tablas_principales": [
+      "inv_regdocum",
+      "inv_grupo_docum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_actualizartransfrec",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Sincroniza el documento de transferencia recibido con el emitido: ajusta importes y totales cuando difieren.",
+    "tablas_principales": [
+      "inv_documento",
+      "inv_documentotransfrec",
+      "inv_movimiento",
+      "inv_documentomlc",
+      "inv_movimientomlc",
+      "m",
+      "d"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_agrclave",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Resuelve la cuenta contable de último nivel correspondiente a la clave de un almacén, para la agregación entre unidades.",
+    "tablas_principales": [
+      "gen_almacen",
+      "con_cuenta",
+      "con_apertura",
+      "con_aperturasubordinada"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_agrcontrapartida",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Resuelve la cuenta contrapartida de agregación de un almacén usando con_transAgr.",
+    "tablas_principales": [
+      "gen_almacen",
+      "con_cuenta",
+      "con_transagr"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_agregacion",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Consolida movimientos entre unidades contables: exporta entradas/salidas por tipo con GUID de agregación, o genera la carga inicial de saldos.",
+    "tablas_principales": [
+      "gen_unidadagrupada",
+      "gen_unidadcontable",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_documentocomp",
+      "gen_tasacambio",
+      "gen_almacen",
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_movimientocmp",
+      "inv_movimientocmpmlc",
+      "inv_existencia"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_almacen_mod",
+    "tipo": "trigger",
+    "modulo": "inv",
+    "descripcion": "Controla la modificación de almacenes en gen_almacen (cambios de código/unidad) y su efecto en las existencias.",
+    "tablas_principales": [
+      "inserted",
+      "deleted",
+      "inv_existencia",
+      "inv_existenciaalm"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_balancealmacen",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Balance de comprobación por almacén: saldos por cuenta contable en un periodo (existencias + movimientos + asientos).",
+    "tablas_principales": [
+      "inv_asiento",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_documentoalm",
+      "con_pase",
+      "con_cuenta",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_documentocta",
+      "inv_documentomlc",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "con_cuentanatur"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_balancecustodio",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Balance de comprobación por custodio: saldos por cuenta contable en un periodo.",
+    "tablas_principales": [
+      "inv_asiento",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_documentocust",
+      "con_pase",
+      "con_cuenta",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_documentocta",
+      "inv_documentomlc",
+      "inv_existencia",
+      "inv_existenciacust",
+      "gen_custodio",
+      "con_cuentanatur"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_calcular_sumactrldoc",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Recalcula los totales de control del documento (cantidad e importe) sumando sus movimientos, con MERGE.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_movimientomlc"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_cambiotcaalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Reporte de movimientos de almacén con la tasa de cambio aplicada a cada operación.",
+    "tablas_principales": [
+      "gen_producto",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_movimientocta",
+      "con_cuenta",
+      "gen_medida",
+      "inv_documentocta",
+      "gen_almacen",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_cambiotcacust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Reporte de movimientos de custodio con la tasa de cambio aplicada.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_movimientocta",
+      "con_cuenta",
+      "gen_producto",
+      "gen_medida",
+      "inv_documento",
+      "inv_documentocta",
+      "inv_documentocust",
+      "gen_custodio",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_cambioumalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Reporte de movimientos de almacén con conversión de unidades de medida.",
+    "tablas_principales": [
+      "inv_existenciaalm",
+      "inv_existencia",
+      "inv_cambios_um_alm",
+      "gen_almacen",
+      "gen_producto",
+      "inv_categoria",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_cambioumcust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Reporte de movimientos de custodio con conversión de unidades de medida.",
+    "tablas_principales": [
+      "inv_existencia",
+      "inv_cambios_um_cust",
+      "gen_producto",
+      "gen_medida",
+      "inv_existenciacust",
+      "gen_custodio"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_compraventa",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Listado de documentos de compra y venta con sus movimientos en un periodo.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_documentoajuste",
+      "inv_documentoentidad",
+      "gen_entidad",
+      "gen_producto",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_concepto_delete",
+    "tipo": "trigger",
+    "modulo": "inv",
+    "descripcion": "Al eliminar un concepto de inventario borra también sus criterios contables asociados (con_grupocriterios).",
+    "tablas_principales": [
+      "con_grupocriterios",
+      "deleted",
+      "con_criterio"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_concepto_mod",
+    "tipo": "trigger",
+    "modulo": "inv",
+    "descripcion": "Bloquea cambiar la categoría o el tipo de documento de un concepto que ya tiene documentos operados.",
+    "tablas_principales": [
+      "inv_documento",
+      "inserted",
+      "deleted"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_conciliarsaldos",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Concilia los saldos de las cuentas de inventario contra la contabilidad: documentos confirmados, carga inicial y pases de con_comprobante.",
+    "tablas_principales": [
+      "inv_cuentasalm",
+      "gen_almacen",
+      "inv_cuentascust",
+      "gen_custodio",
+      "inv_cuentadesgaste",
+      "inv_documento",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existenciacust",
+      "inv_existenciadesgaste",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_movimiento",
+      "inv_movimientomlc"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_configgeneral_mod",
+    "tipo": "trigger",
+    "modulo": "inv",
+    "descripcion": "Impide retroceder la fecha de proceso de inventario por debajo de la fecha del documento confirmado más antiguo o del inicio del periodo contable.",
+    "tablas_principales": [
+      "inserted",
+      "inv_documento",
+      "gen_unidadcontable",
+      "gen_periodo",
+      "con_periodo"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_consumomaterial",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Reporte de consumo de materiales por área y centro de costo, desde los documentos de gasto (inv_documentogasto).",
+    "tablas_principales": [
+      "gen_area",
+      "cos_centro",
+      "inv_movimiento",
+      "gen_producto",
+      "inv_movimientomlc",
+      "inv_movimientogasto",
+      "inv_movimientogastomlc",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_documentogasto",
+      "cos_areacentro",
+      "inv_concepto",
+      "inv_regdocum",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_conteosalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Consulta los conteos físicos de inventario de un producto en un almacén.",
+    "tablas_principales": [
+      "inv_inventarioconteo",
+      "inv_inventarioalm",
+      "inv_inventario",
+      "gen_medida",
+      "inv_inventarioestado",
+      "inv_inventariocons",
+      "inv_inventariodifer"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_conteoscust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Consulta los conteos físicos de inventario de un producto en un custodio.",
+    "tablas_principales": [
+      "inv_inventario",
+      "inv_inventarioconteo",
+      "gen_medida",
+      "inv_inventarioestado",
+      "inv_inventariocust",
+      "inv_inventariodifer"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_cuentassub",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Determina la longitud de subcuenta del clasificador contable (para validar cuentas de último nivel).",
+    "tablas_principales": [
+      "con_clasificador",
+      "con_apertura",
+      "gen_mascara",
+      "inv_cuentasalm",
+      "con_cuenta",
+      "inv_cuentascust",
+      "inv_cuentadesgaste",
+      "con_cuentanat"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_custodio_mod",
+    "tipo": "trigger",
+    "modulo": "inv",
+    "descripcion": "Controla la modificación de custodios en gen_custodio y su efecto en las existencias.",
+    "tablas_principales": [
+      "inserted",
+      "deleted",
+      "inv_existencia",
+      "inv_existenciacust"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_desglosesaldoalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Desglosa el saldo de una cuenta contable por producto dentro de un almacén.",
+    "tablas_principales": [
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existenciaconsig",
+      "gen_almacen",
+      "inv_categoria",
+      "gen_unidadcontable",
+      "gen_producto",
+      "gen_entidad"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_desglosesaldocust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Desglosa el saldo de una cuenta contable por producto dentro de un custodio.",
+    "tablas_principales": [
+      "inv_existencia",
+      "inv_existenciacust",
+      "gen_custodio",
+      "gen_unidadcontable",
+      "gen_producto"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_diferenciasexistencismovimientos",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Detecta diferencias entre las existencias registradas y las calculadas desde los movimientos, por almacén.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "gen_producto",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_documentoentidad",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_movimientomlc",
+      "inv_documentocust",
+      "inv_existencia",
+      "inv_existenciacust",
+      "gen_custodio",
+      "inv_existenciaalm",
+      "inv_existenciaconsig"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_documento_calccolexit",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Simula la existencia resultante de aplicar cada movimiento del documento (cálculo previo a la confirmación).",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_documentoentidad",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existenciaconsig",
+      "m",
+      "d"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_documento_calccolexitcust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Simula la existencia resultante de aplicar cada movimiento de un documento de custodio.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_documento",
+      "inv_documentocust",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_existencia",
+      "inv_existenciacust",
+      "m",
+      "d"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_documentocta_insert",
+    "tipo": "trigger",
+    "modulo": "inv",
+    "descripcion": "Valida que las contrapartidas contables del documento sean cuentas de último nivel y no estén controladas por subsistemas.",
+    "tablas_principales": [
+      "inserted",
+      "inv_documento",
+      "con_aperturasubordinada",
+      "con_apertura",
+      "con_subsistemacta",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_documentodesgctagasto_ins",
+    "tipo": "trigger",
+    "modulo": "inv",
+    "descripcion": "Valida las cuentas de gasto de los documentos de desgaste: último nivel y no controladas por subsistemas.",
+    "tablas_principales": [
+      "inserted",
+      "inv_documento",
+      "con_aperturasubordinada",
+      "con_apertura",
+      "con_subsistemacta",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_eliminarTRD",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Elimina un documento de transferencia recibida generado automáticamente, con todos sus movimientos y registros relacionados (cascada controlada).",
+    "tablas_principales": [
+      "inv_documentotransfrec",
+      "inv_documento",
+      "inv_movimiento",
+      "inv_movimientotrfrmargen"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_emparejardocumalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Recuadra los totales del documento (sumaimporte MN/MLC) sumando sus movimientos.",
+    "tablas_principales": [
+      "inv_documento",
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_documentomlc"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_estadoproccust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Estado del procesamiento de documentos de custodio por concepto: con error, ok y confirmados.",
+    "tablas_principales": [
+      "inv_documento",
+      "inv_documentocust",
+      "inv_documentomlc",
+      "gen_custodio",
+      "inv_regdocum",
+      "inv_concepto"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_existalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Reporte maestro de existencias de almacén: cantidades, importes, lotes, ubicación y cuentas contables.",
+    "tablas_principales": [
+      "gen_producto",
+      "inv_existenciaalm",
+      "inv_existencia_lote",
+      "inv_existencia",
+      "con_cuenta",
+      "inv_existenciaconsig",
+      "inv_existenciasubcategoria",
+      "inv_existenciaorigenpartida",
+      "inv_lote",
+      "inv_lotefechavenc",
+      "gen_almacen",
+      "gen_medida",
+      "inv_documento",
+      "inv_documentoalm"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_existcons",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Reporte de existencias en consignación por almacén.",
+    "tablas_principales": [
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existenciaconsig",
+      "inv_existencia_lote",
+      "gen_almacen",
+      "gen_medida",
+      "gen_producto",
+      "con_cuenta",
+      "inv_inventarioconteo",
+      "inv_inventario",
+      "inv_inventarioalm",
+      "inv_inventariocons"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_existcust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Reporte maestro de existencias en poder de custodios.",
+    "tablas_principales": [
+      "inv_existencia",
+      "inv_existenciacust",
+      "gen_custodio",
+      "gen_medida",
+      "gen_producto",
+      "con_cuenta",
+      "inv_existenciadesgaste",
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_documento",
+      "inv_documentocust",
+      "inv_concepto",
+      "inv_regdocum",
+      "gen_conversion"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_existencias_para_agregacion",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Existencias preparadas para agregar/consolidar entre unidades contables a una fecha de corte.",
+    "tablas_principales": [
+      "gen_clasificadorprod",
+      "gen_unidadagrupada",
+      "gen_grupounidad",
+      "gen_unidadcontable",
+      "tabsplitstring",
+      "gen_almacen",
+      "inv_existencia",
+      "almacenes",
+      "inv_existenciaalm",
+      "con_cuenta",
+      "inv_categoria",
+      "gen_producto",
+      "gen_medida",
+      "existencia"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_existencias_producto_alm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Existencia de un producto en un almacén a una fecha, con opción de incluir solo documentos confirmados.",
+    "tablas_principales": [
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "existencia",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "gen_conversion",
+      "movimientos"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_insertaconceptopredunidades",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Crea el grupo y criterio contable del subsistema de inventario para la unidad (registro en con_contabilizacion).",
+    "tablas_principales": [
+      "gen_subsistema",
+      "gen_unidadcontable",
+      "unidades",
+      "con_contabilizacion",
+      "con_grupo",
+      "con_grupocriterios"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_insertaconcptospredeterminados",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Carga masiva de conceptos de inventario predeterminados a partir de una cadena de claves.",
+    "tablas_principales": [
+      "gen_subsistema",
+      "inv_conceppred",
+      "con_criterio",
+      "con_tipocomppred",
+      "inv_regdocum",
+      "inv_concepto",
+      "inv_conceptoajusinv"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_insertar_Prod_almacen",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Da de alta un producto en un almacén con su cuenta contable y unidad de medida.",
+    "tablas_principales": [
+      "gen_medida",
+      "inv_existencia",
+      "inv_existenciaalm"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_listalmacen",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Almacenes visibles para un usuario según sus permisos y el estado activo.",
+    "tablas_principales": [
+      "inv_usuariosalm",
+      "gen_almacen",
+      "gen_unidadcontable",
+      "inv_documento",
+      "inv_documentoalm"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_lotefechafabricacion",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Lotes con fecha de fabricación dentro de un rango de fechas.",
+    "tablas_principales": [
+      "inv_configgeneral",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existencia_lote",
+      "inv_lote",
+      "inv_lotefechavenc",
+      "inv_lotefechafabric",
+      "gen_producto",
+      "gen_almacen",
+      "inv_categoria",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_lotenovence",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Lotes que no tienen fecha de vencimiento.",
+    "tablas_principales": [
+      "inv_configgeneral",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existencia_lote",
+      "inv_lote",
+      "inv_lotefechavenc",
+      "inv_lotefechafabric",
+      "gen_producto",
+      "gen_almacen",
+      "inv_categoria",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_loteproximovencer",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Lotes próximos a vencer en un número dado de días.",
+    "tablas_principales": [
+      "inv_configgeneral",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existencia_lote",
+      "inv_lote",
+      "inv_lotefechavenc",
+      "inv_lotefechafabric",
+      "gen_producto",
+      "gen_almacen",
+      "inv_categoria",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_lotevencido",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Lotes ya vencidos a la fecha de consulta.",
+    "tablas_principales": [
+      "inv_configgeneral",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existencia_lote",
+      "inv_lote",
+      "inv_lotefechavenc",
+      "inv_lotefechafabric",
+      "gen_producto",
+      "gen_almacen",
+      "inv_categoria",
+      "gen_medida"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_med_agregarproducto",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Crea un producto con su medida, nivel jerárquico y cuenta contable dentro de un almacén.",
+    "tablas_principales": [
+      "gen_medida",
+      "gen_almacen",
+      "con_cuenta",
+      "inv_cuentasalm",
+      "cos_subelementogasto",
+      "gen_producto",
+      "inv_productosubelementomn",
+      "inv_existencia",
+      "inv_existenciaalm"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_movimalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Kardex de movimientos de almacén: filtra por producto, concepto, fechas, tipo de documento y criterios contables.",
+    "tablas_principales": [
+      "inv_cambios_um_alm",
+      "gen_producto",
+      "inv_documentoalm",
+      "inv_documento",
+      "inv_existenciaalm",
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_movimientocmp",
+      "inv_movimientocmpmlc",
+      "inv_movimientolote",
+      "inv_lote",
+      "inv_existencia",
+      "gen_medida",
+      "inv_documentocta"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_movimalm1",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Variante del kardex de movimientos de almacén con criterios de selección distintos.",
+    "tablas_principales": [
+      "inv_cambios_um_alm",
+      "inv_documentoalm",
+      "inv_documento",
+      "inv_documentocta",
+      "inv_documentomlc",
+      "inv_documentogasto",
+      "inv_documentocomp",
+      "gen_tasacambio",
+      "inv_documentoorden",
+      "gen_almacen",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_documentoserv",
+      "gen_moneda"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_movimcust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Kardex de movimientos de custodio por producto, concepto y fechas.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_existencia",
+      "inv_existenciacust",
+      "gen_producto",
+      "gen_medida",
+      "inv_documento",
+      "inv_documentocust",
+      "inv_documentocta",
+      "gen_custodio",
+      "inv_concepto",
+      "inv_regdocum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_movimiento_insert",
+    "tipo": "trigger",
+    "modulo": "inv",
+    "descripcion": "Impide cantidades, importes o existencias negativas en los movimientos de inventario.",
+    "tablas_principales": [
+      "inserted"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_movimientomlc_insert",
+    "tipo": "trigger",
+    "modulo": "inv",
+    "descripcion": "Impide importes negativos en los movimientos en moneda libremente convertible (MLC).",
+    "tablas_principales": [
+      "inserted"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_movimientos_para_agregacion",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Movimientos de un grupo de unidades listos para agregar en un periodo.",
+    "tablas_principales": [
+      "gen_moneda",
+      "tabsplitstring",
+      "gen_grupounidad",
+      "gen_unidadagrupada",
+      "gen_unidadcontable",
+      "inv_documento",
+      "gpounidad",
+      "inv_documentoalm",
+      "gen_almacen",
+      "inv_concepto",
+      "inv_regdocum",
+      "documento",
+      "inv_movimiento",
+      "gen_producto"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_obligaciones",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Obligaciones de pago (fin_obligacion) vinculadas a documentos de inventario, para almacenes o custodios.",
+    "tablas_principales": [
+      "fin_documento",
+      "inv_documentoalm",
+      "fin_obligacion",
+      "fin_regdocum",
+      "gen_subsistema",
+      "inv_obligacion",
+      "inv_documento",
+      "gen_almacen",
+      "fin_obligmn",
+      "fin_obligmlc",
+      "inv_documentocust",
+      "gen_custodio"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_operacionesalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Operaciones de entrada/salida de un producto en un almacén dentro de un periodo.",
+    "tablas_principales": [
+      "inv_documentoalm",
+      "inv_documento",
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_movimientocmp",
+      "inv_movimientocmpmlc",
+      "inv_documentocomp",
+      "gen_tasacambio",
+      "inv_documentoentidad",
+      "inv_concepto",
+      "inv_regdocum",
+      "gen_medida",
+      "inv_categoria"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_operacionescust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Operaciones de entrada/salida de un producto en un custodio dentro de un periodo.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_documento",
+      "inv_documentocust",
+      "inv_concepto",
+      "inv_regdocum",
+      "gen_medida",
+      "inv_documentoalm",
+      "inv_documentomovcust"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_procfecha",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Devuelve la fecha de proceso actual de la unidad en el módulo de inventarios.",
+    "tablas_principales": [
+      "inv_configgeneral"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_reporteporelem",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Importes de movimientos agrupados por subelemento de gasto en un periodo.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_movimientogasto",
+      "inv_documento",
+      "inv_movimientomlc",
+      "inv_movimientogastomlc",
+      "cos_subelementogasto",
+      "gen_producto"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_resumenalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Resumen de movimientos de almacén por periodo (entradas y salidas valorizadas).",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_movimientocmp",
+      "inv_movimientocmpmlc",
+      "inv_documentocomp",
+      "gen_tasacambio",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_regdocumcargainic",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_resumencust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Resumen de movimientos de custodio por periodo.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_movimientomlc",
+      "inv_documento",
+      "inv_documentocust",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_existencia",
+      "inv_existenciacust",
+      "gen_custodio",
+      "sacum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_saldocuenta",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Saldo de una cuenta de inventario a una fecha: existencias más movimientos y asientos del periodo.",
+    "tablas_principales": [
+      "con_cuenta",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "inv_asiento",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_regdocum",
+      "con_pase",
+      "inv_movimientomlc",
+      "sacum"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_submayores",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Submayor de cuentas de inventario en un periodo, por lista de cuentas.",
+    "tablas_principales": [
+      "con_cuenta",
+      "con_apertura",
+      "con_aperturasubordinada",
+      "inv_asiento",
+      "inv_movimiento",
+      "inv_documento",
+      "con_pase",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "gen_almacen",
+      "inv_existenciacust",
+      "gen_custodio",
+      "con_cuentanatur",
+      "inv_existenciadesgaste"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validardocumentocargaalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida un documento de carga inicial de almacén (delega en la validación base de almacén).",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_documentoentidad",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existenciaconsig",
+      "inv_movimientomlc",
+      "inv_cuentasalm",
+      "con_cuenta",
+      "inv_cuentasconsig"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validardocumentocargaconsig",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida un documento de carga inicial de productos en consignación.",
+    "tablas_principales": [
+      "inv_documentoalm",
+      "inv_documentoentidad",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_regdocumconsig",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_existenciaconsig",
+      "inv_movimientomlc",
+      "inv_cuentasconsig",
+      "inv_cuentasalm",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validardocumentocargacust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida un documento de carga inicial de custodio.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_documento",
+      "inv_documentocust",
+      "inv_existencia",
+      "inv_existenciacust",
+      "inv_movimientomlc",
+      "inv_cuentascust",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validardocumentocargacust50porc",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida la carga inicial de custodio con la regla adicional del 50% sobre las cuentas de desgaste.",
+    "tablas_principales": [
+      "inv_movimiento",
+      "inv_documento",
+      "inv_documentocust",
+      "inv_existencia",
+      "inv_existenciacust",
+      "inv_existenciadesgaste",
+      "inv_movimientomlc",
+      "inv_cuentadesgaste",
+      "con_cuenta"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validardocumentocompra",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida un documento de compra: cuadre de recargos/descuentos distribuidos, bultos y obligaciones generadas en Finanzas; actualiza el estado del documento.",
+    "tablas_principales": [
+      "inv_documento",
+      "inv_configgeneral",
+      "inv_documentocomp",
+      "inv_movimiento",
+      "inv_movimientocmp",
+      "inv_documentocompmlc",
+      "inv_movimientocmpmlc",
+      "inv_movimientobulto",
+      "gen_producto",
+      "inv_obligacion",
+      "fin_documento",
+      "fin_obligacion",
+      "fin_concepto",
+      "fin_obligmn"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validardocumentotransfrec",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida un documento de transferencia recibida de almacén.",
+    "tablas_principales": [
+      "inv_documentotransfrec",
+      "inv_documento",
+      "inv_configgeneral",
+      "inv_documentomlc"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validardocumentotransfreccust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida un documento de transferencia recibida de custodio.",
+    "tablas_principales": [
+      "inv_documentotransfreccust",
+      "inv_documento",
+      "inv_configgeneral",
+      "inv_documentomlc"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validardocumentoventa",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida un documento de venta de almacén.",
+    "tablas_principales": [
+      "inv_documento",
+      "inv_configgeneral",
+      "inv_obligacion",
+      "fin_documento",
+      "fin_obligacion",
+      "fin_concepto",
+      "fin_obligmn",
+      "fin_obligmlc",
+      "fin_docentidad",
+      "fin_obligpenddocum",
+      "fin_regdocum",
+      "fin_obligpenddocummn",
+      "fin_obligpenddocummlc",
+      "inv_documentomlc"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validardocumentoventatrab",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida un documento de venta a trabajadores.",
+    "tablas_principales": [
+      "inv_documento",
+      "inv_configgeneral",
+      "inv_obligacion",
+      "fin_documento",
+      "fin_obligacion",
+      "fin_concepto",
+      "fin_obligmn",
+      "fin_obligmlc",
+      "fin_docentidad",
+      "fin_obligpenddocum",
+      "fin_regdocum",
+      "fin_obligpenddocummn",
+      "fin_obligpenddocummlc",
+      "inv_documentomlc"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validarexistenciaalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Simula el efecto del documento sobre la existencia: bloquea saldos negativos y exige que las cuentas estén declaradas como cuentas de inventario del almacén.",
+    "tablas_principales": [
+      "inv_documento",
+      "inv_documentocta",
+      "inv_documentoalm",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_existencia",
+      "inv_existenciaconsig",
+      "inv_existenciaalm",
+      "inv_cuentasalm",
+      "inv_cuentasconsig",
+      "con_cuenta",
+      "gen_producto",
+      "inv_movimiento",
+      "inv_movimientolote"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validarinventario",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida un inventario físico: recalcula diferencias y deja el inventario en estado procesado.",
+    "tablas_principales": [
+      "dp",
+      "inv_inventariodiferparte",
+      "inv_inventarioconteo",
+      "d",
+      "inv_inventariodifer",
+      "inv_inventarioalm",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_movimiento",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_inventarioajuste"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validarinventarioalm",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida el inventario físico de un almacén comparando conteos contra existencias.",
+    "tablas_principales": [
+      "inv_inventarioconteo",
+      "inv_inventarioalm",
+      "inv_inventario",
+      "d",
+      "inv_inventariodifer",
+      "inv_inventariocons",
+      "inv_documento",
+      "inv_documentoalm",
+      "inv_existencia",
+      "inv_existenciaalm",
+      "inv_movimiento",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_documentoentidad"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validarinventariocons",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida el inventario físico de los productos en consignación.",
+    "tablas_principales": [
+      "d",
+      "inv_inventariodifer",
+      "inv_inventarioconteo",
+      "inv_inventarioalm",
+      "inv_inventario",
+      "inv_inventariocons",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_documentoalm",
+      "inv_documentoentidad",
+      "inv_inventarioajuste",
+      "inv_existencia"
+    ]
+  },
+  {
+    "nombre": "dbo.inv_validarinventariocust",
+    "tipo": "procedure",
+    "modulo": "inv",
+    "descripcion": "Valida el inventario físico de un custodio.",
+    "tablas_principales": [
+      "d",
+      "inv_inventariodiferparte",
+      "inv_inventarioconteo",
+      "inv_inventariodifer",
+      "inv_inventariocust",
+      "inv_inventario",
+      "inv_movimiento",
+      "inv_documento",
+      "inv_concepto",
+      "inv_regdocum",
+      "inv_documentocust",
+      "inv_inventarioajuste",
+      "inv_existencia",
+      "inv_existenciacust"
+    ]
+  }
+]
