@@ -1,0 +1,17 @@
+Cierre=NO
+Numero=999
+Descrip=Ejemplo - Pago de servicios con centro de costo (número: 999 unidad: 001)
+Fecha=12/11/2026
+Unidad=001
+Subsistema=Contabilidad
+SumaClaves=801.29...
+Debitos=85000
+Creditos=85000
+Comentario=Ejemplo con todos los detalles que admite el formato .cmp
+[Pases]
+7000020,85000
+(
+002,110113,85000
+
+)
+1010009,-85000
